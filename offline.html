@@ -1,0 +1,4298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#eef1f4">
+  <meta name="description" content="Reframe Ask — 110 sharp, non-preachy questions paired with psychology and decision frameworks on one quiet index card. Offline-ready with zero uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reframe Ask">
+  <meta property="og:description" content="No answers, no lectures — 110 sharp questions that interrupt rumination and pivot a stuck mind. Works offline with zero uploads.">
+  <title>Reframe Ask</title>
+  <meta name="robots" content="noindex">
+  <style>
+/* Reframe Ask — cool archival index-card aesthetic (TASTE.md compliant, zero CDN). */
+:root {
+  --bg: #eef1f4;
+  --surface: #fbfcfd;
+  --surface-alt: #e3e8ee;
+  --ink: #182028;
+  --ink-muted: #4a5562;
+  --ink-soft: #586371;
+  --accent: #254b62;
+  --accent-hover: #1b394b;
+  --accent-ink: #fbfcfd;
+  --bookmark: #a6563b;
+  --line: rgba(24, 32, 40, 0.12);
+  --line-strong: rgba(24, 32, 40, 0.24);
+  --radius: 12px;
+  --radius-sm: 10px;
+  --tap-min: 44px;
+  --top-gap: 10px;
+  --shadow-card: 0 1px 2px rgba(24, 32, 40, 0.05), 0 14px 34px rgba(24, 32, 40, 0.06);
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif TC", "Songti TC", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle index-card paper surface using pure CSS gradients (zero external assets) */
+body {
+  background-image:
+    radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.58), transparent 58%),
+    radial-gradient(ellipse at 85% 100%, rgba(37, 75, 98, 0.05), transparent 52%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(24, 32, 40, 0.01) 0px,
+      rgba(24, 32, 40, 0.01) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+.shell {
+  min-height: 100dvh;
+  max-width: 780px;
+  margin: 0 auto;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+    max(16px, env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + 18px)
+    max(16px, env(safe-area-inset-left, 0px));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(14px, 2.6vh, 28px);
+}
+
+/* --- Top Header --- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--tap-min);
+}
+
+.brand-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.app-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.version-line {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  user-select: text;
+  font-variant-numeric: tabular-nums;
+}
+
+.version-line small {
+  font-size: inherit;
+}
+
+.byline {
+  opacity: 0.88;
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#language {
+  min-height: var(--tap-min);
+  min-width: 112px;
+  max-width: 164px;
+  padding-inline: 12px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.icon-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.icon-btn:hover, #language:hover {
+  border-color: var(--line-strong);
+  background-color: #ffffff;
+}
+
+/* --- Main Index Card --- */
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.paper-card {
+  width: 100%;
+  min-height: clamp(320px, 54dvh, 490px);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: clamp(18px, 3vw, 28px) clamp(20px, 4.5vw, 48px) clamp(28px, 5vw, 48px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.paper-card.is-turning {
+  opacity: 0;
+  transform: translateY(7px);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: var(--tap-min);
+}
+
+.card-index {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-tag {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--accent);
+  border: 1px solid rgba(37, 75, 98, 0.24);
+  background-color: rgba(37, 75, 98, 0.06);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.bookmark-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  margin-inline-end: -10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.bookmark-btn:hover {
+  color: var(--ink);
+  background-color: rgba(24, 32, 40, 0.05);
+}
+
+.bookmark-btn[aria-pressed="true"] {
+  color: var(--bookmark);
+}
+
+.bookmark-btn[aria-pressed="true"] svg {
+  fill: var(--bookmark);
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(22px, 5vh, 46px) 0 clamp(14px, 3vh, 26px);
+}
+
+.ask-text {
+  margin: 0;
+  max-width: 24em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.38rem, 3.6vw, 2.02rem);
+  line-height: 1.48;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.ask-text-alt {
+  margin: 14px 0 0;
+  max-width: 34em;
+  font-size: clamp(0.92rem, 2vw, 1.02rem);
+  line-height: 1.62;
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+.hairline {
+  width: 34px;
+  height: 1px;
+  background-color: var(--line-strong);
+  margin: clamp(20px, 3.4vh, 30px) auto clamp(16px, 2.6vh, 22px);
+}
+
+.frame-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.96rem, 2vw, 1.08rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.frame-source {
+  margin: 5px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.frame-source:empty {
+  display: none;
+}
+
+/* --- Bottom Thumb Action Dock --- */
+.dock {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.93rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--line-strong);
+  background-color: #ffffff;
+}
+
+.arrow-out {
+  font-size: 0.9em;
+  opacity: 0.74;
+}
+
+/* --- Focus rings (WCAG visible focus) --- */
+:is(button, a, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- Non-shifting Toast --- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+  transform: translateX(-50%);
+  background-color: var(--ink);
+  color: var(--surface);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(24, 32, 40, 0.24);
+  z-index: 40;
+  max-width: calc(100vw - 32px);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.toast-undo {
+  border: 0;
+  background: transparent;
+  color: #f0b89e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 2px;
+  min-height: 28px;
+}
+
+/* --- Global Error Escape Banner --- */
+.error-banner {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  background-color: var(--surface);
+  border: 1px solid #9f4b3e;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 32px rgba(24, 32, 40, 0.16);
+  z-index: 60;
+}
+
+.error-banner[hidden] {
+  display: none;
+}
+
+.error-banner p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+.error-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.error-actions button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* --- Help / Bookmarks / Preferences Dialog --- */
+dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 20px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(24, 32, 40, 0.22);
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background-color: rgba(24, 32, 40, 0.36);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-head h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.dialog-section {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-section h3 {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.section-head h3 {
+  margin: 0;
+}
+
+.count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  background: rgba(37, 75, 98, 0.09);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.muted-text, .muted-small {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.muted-small {
+  font-size: 0.81rem;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.bookmark-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bookmark-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 6px 6px 12px;
+  background: var(--bg);
+}
+
+.bookmark-jump {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.bookmark-jump strong {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.bookmark-jump span {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bookmark-del {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.bookmark-del:hover {
+  color: #8f3a2e;
+  background-color: rgba(143, 58, 46, 0.08);
+}
+
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--tap-min);
+}
+
+.pref-select {
+  min-height: 40px;
+  max-width: 58%;
+  padding-inline: 10px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.chip-btn {
+  min-height: 40px;
+  min-width: 84px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.chip-btn[aria-pressed="true"] {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.full-btn {
+  width: 100%;
+  min-height: var(--tap-min);
+  margin-bottom: 10px;
+}
+
+#update[hidden] {
+  display: none;
+}
+
+#updateStatus {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--accent);
+  margin-top: 6px;
+}
+
+.guide-p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.guide-p:last-child {
+  margin-bottom: 0;
+}
+
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--tap-min);
+  margin: 10px 0 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.download-link small {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.install-section h3 {
+  margin-top: 14px;
+}
+
+#versions {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--bg);
+}
+
+#versions summary {
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.current-version {
+  font-size: 0.84rem;
+  margin-top: 6px;
+}
+
+#pastVersions {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+#pastVersions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+}
+
+#pastVersions li div, #pastVersions li span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#pastVersions a {
+  color: var(--accent);
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dialog-footer {
+  padding-top: 16px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.footer-links a {
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.86rem;
+}
+
+dialog details pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+/* --- Mobile Portrait --- */
+@media (max-width: 640px) {
+  #language {
+    min-width: 7.4rem;
+    max-width: 8.6rem;
+    font-size: 0.84rem;
+  }
+
+  .brand-group {
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .dock {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btn-primary {
+    grid-column: 1 / -1;
+    min-height: 52px;
+  }
+
+  .btn-secondary {
+    min-height: 48px;
+    font-size: 0.87rem;
+    padding: 0 10px;
+  }
+
+  .paper-card {
+    min-height: clamp(310px, 52dvh, 460px);
+    padding: 14px 20px 26px;
+  }
+
+  .ask-text {
+    font-size: clamp(1.26rem, 5.2vw, 1.56rem);
+    line-height: 1.5;
+  }
+}
+
+/* --- Mobile Landscape (e.g. 844x390) --- */
+@media (max-height: 500px) and (min-width: 560px) {
+  .shell {
+    gap: 10px;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  }
+
+  .paper-card {
+    min-height: 220px;
+    padding: 10px 26px 16px;
+  }
+
+  .card-body {
+    padding: 10px 0 6px;
+  }
+
+  .ask-text {
+    font-size: clamp(1.12rem, 2.8vw, 1.48rem);
+    line-height: 1.38;
+  }
+
+  .hairline {
+    margin: 12px auto 10px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}
+
+/* --- Respect Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .paper-card, .btn, .icon-btn, .bookmark-btn {
+    transition: none;
+  }
+  .paper-card.is-turning {
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <strong id="appTitle" class="app-title">Reframe Ask</strong>
+        <span class="version-line" dir="ltr"><small id="version">v001 · Beta</small> <span class="byline">by TaiOne</span></span>
+      </div>
+      <div class="top-controls">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <article id="card" class="paper-card" aria-live="polite" aria-atomic="true">
+        <div class="card-head">
+          <span id="cardIndex" class="card-index" dir="ltr">001 / 110</span>
+          <div class="card-meta">
+            <span id="cardTag" class="card-tag"></span>
+            <button id="bookmarkBtn" type="button" class="bookmark-btn" aria-label="Save bookmark" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.5 4.5h11a1 1 0 0 1 1 1v14l-6.5-4-6.5 4v-14a1 1 0 0 1 1-1Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <h1 id="askText" class="ask-text" dir="auto">How will this decision look 10 minutes from now, 10 months from now, and 10 years from now?</h1>
+          <p id="askTextAlt" class="ask-text-alt" dir="auto" hidden></p>
+          <div class="hairline" aria-hidden="true"></div>
+          <p id="frameName" class="frame-name" dir="auto">10-10-10 Rule</p>
+          <p id="frameSource" class="frame-source" dir="auto">Suzy Welch, 2009</p>
+        </div>
+      </article>
+    </main>
+
+    <nav class="dock" aria-label="Card actions">
+      <button id="nextBtn" type="button" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h4l3 5-3 5H4"></path>
+          <path d="M20 7h-4l-2 3.2"></path>
+          <path d="M16 17h4"></path>
+          <path d="M18 5l2 2-2 2"></path>
+          <path d="M18 15l2 2-2 2"></path>
+        </svg>
+        <span data-text="nextCard">Next question</span>
+      </button>
+      <a id="searchBtn" class="btn btn-secondary" href="#search" target="_blank" rel="noopener noreferrer">
+        <span data-text="searchGoogle">Explore on Google</span>
+        <span class="arrow-out" aria-hidden="true">↗</span>
+      </a>
+      <button id="shareBtn" type="button" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5v11"></path>
+          <path d="M8 7.5l4-4 4 4"></path>
+          <path d="M5 13.5v5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-5"></path>
+        </svg>
+        <span data-text="shareCard">Share prompt</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="bookmarkUndo">Undo</button>
+  </div>
+
+  <div id="errorBanner" class="error-banner" role="alert" hidden>
+    <p data-text="errorFallback">Something unexpected happened. Your saved questions remain untouched.</p>
+    <div class="error-actions">
+      <button id="errorReload" type="button" data-text="errorReload">Reload</button>
+      <button id="errorReset" type="button" data-text="errorReset">Reset settings</button>
+    </div>
+  </div>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" class="icon-btn" aria-label="Close">×</button>
+    </form>
+
+    <section class="dialog-section">
+      <div class="section-head">
+        <h3 data-text="bookmarkTitle">Saved questions</h3>
+        <span id="bookmarkCount" class="count-pill" dir="ltr">0</span>
+      </div>
+      <p id="bookmarkEmpty" class="muted-text" data-text="bookmarkEmpty"></p>
+      <ul id="bookmarkList" class="bookmark-list"></ul>
+    </section>
+
+    <section class="dialog-section">
+      <h3 data-text="prefsTitle">Preferences</h3>
+      <div class="pref-row">
+        <label for="deckFilter" data-text="deckLabel">Deck focus</label>
+        <select id="deckFilter" class="pref-select" aria-label="Deck focus">
+          <option value="all" data-text="cat_all">All (110)</option>
+          <option value="detachment" data-text="cat_detachment">Self-detachment</option>
+          <option value="decision" data-text="cat_decision">Decision anxiety</option>
+          <option value="boundary" data-text="cat_boundary">Boundaries</option>
+          <option value="creative" data-text="cat_creative">Creative block</option>
+          <option value="time" data-text="cat_time">Time perspective</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <span data-text="soundLabel">Index card sound</span>
+        <button id="soundToggle" type="button" class="chip-btn" aria-pressed="true">On</button>
+      </div>
+      <div class="pref-row">
+        <span data-text="bilingualLabel">Question language</span>
+        <button id="bilingualToggle" type="button" class="chip-btn" aria-pressed="false">Single</button>
+      </div>
+      <p class="muted-small" data-text="glossNote"></p>
+    </section>
+
+    <section class="dialog-section">
+      <h3 data-text="guideTitle">How to use</h3>
+      <p class="guide-p" data-text="guideShuffle"></p>
+      <p class="guide-p" data-text="guideBookmark"></p>
+      <p class="guide-p" data-text="guideShare"></p>
+      <p class="guide-p" data-text="guideShortcuts"></p>
+      <p class="guide-p" data-text="guidePrivacy"></p>
+    </section>
+
+    <p class="guide-p" data-text="fixedVersion"></p>
+
+    <footer class="dialog-footer">
+      <p class="muted-small" data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&amp;v=v001&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore other apps by TaiOne ↗</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+const messages = {
+  "en": {
+    "name": "English",
+    "appName": "Reframe Ask",
+    "appDesc": "No answers, no lectures — 110 sharp questions paired with psychology and decision frameworks on one quiet index card. Offline-ready with zero uploads.",
+    "nextCard": "Next question",
+    "searchGoogle": "Explore on Google",
+    "shareCard": "Share prompt",
+    "bookmarkAdd": "Save bookmark",
+    "bookmarkRemove": "Remove bookmark",
+    "bookmarkTitle": "Saved questions",
+    "bookmarkEmpty": "No saved questions yet. Tap the bookmark icon on any card to keep it here locally.",
+    "bookmarkRemoveLabel": "Remove",
+    "bookmarkUndo": "Undo",
+    "savedBookmark": "Saved to local bookmarks.",
+    "removedBookmark": "Removed from bookmarks.",
+    "prefsTitle": "Preferences",
+    "deckLabel": "Deck focus",
+    "cat_all": "All (110)",
+    "cat_detachment": "Self-detachment",
+    "cat_decision": "Decision anxiety",
+    "cat_boundary": "Boundaries",
+    "cat_creative": "Creative block",
+    "cat_time": "Time perspective",
+    "soundLabel": "Index card sound",
+    "soundOn": "On",
+    "soundOff": "Off",
+    "bilingualLabel": "Question language",
+    "bilingualSingle": "Single",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Questions and framework notes are crafted in Traditional Chinese and English; interface controls support 18 languages. No answers, no lectures.",
+    "guideTitle": "How to use",
+    "guideShuffle": "Tap Next question to move through all 110 prompts (or a single category) in a shuffled deck with no repeats until every card has appeared.",
+    "guideBookmark": "Bookmark favorites on the card corner and revisit them anytime right here. Everything stays only on this device.",
+    "guideShare": "Share prompt locks a link with #id so anyone opening it lands directly on the exact same question.",
+    "guideShortcuts": "Keyboard: Space / → / N draws next, B toggles bookmark, S shares, ? opens Help, Esc closes, Ctrl/⌘+S saves offline HTML.",
+    "guidePrivacy": "Zero accounts, zero tracking of saved cards or clicks, zero external CDNs. Works offline anytime.",
+    "otherApps": "Explore other apps by TaiOne ↗",
+    "otherAppsAria": "Explore other apps by TaiOne (opens in a new tab)",
+    "copied": "Link copied.",
+    "shareFailed": "Could not copy link. Copy the address bar URL instead.",
+    "cycleDone": "Deck complete — freshly shuffled.",
+    "errorFallback": "Something unexpected happened. Your saved questions remain untouched.",
+    "errorReload": "Reload",
+    "errorReset": "Reset settings",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "clear": "Clear",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "appName": "換個問法",
+    "appDesc": "不給答案、不說教。收錄 110 則切斷內耗與轉彎思考的極簡提問卡，每則對應心理學與決策框架，可完全離線使用。",
+    "nextCard": "抽下一問",
+    "searchGoogle": "Google 深挖",
+    "shareCard": "分享這一問",
+    "bookmarkAdd": "加入書籤",
+    "bookmarkRemove": "取消書籤",
+    "bookmarkTitle": "本機書籤收藏",
+    "bookmarkEmpty": "還沒有收藏任何問句。點選卡片右上角的書籤圖示，就會安靜保存在這台裝置裡。",
+    "bookmarkRemoveLabel": "移除",
+    "bookmarkUndo": "復原",
+    "savedBookmark": "已收藏至本機書籤。",
+    "removedBookmark": "已移除書籤。",
+    "prefsTitle": "偏好設定",
+    "deckLabel": "抽牌範圍",
+    "cat_all": "全部（110）",
+    "cat_detachment": "自我抽離",
+    "cat_decision": "決策焦慮",
+    "cat_boundary": "關係邊界",
+    "cat_creative": "創作卡關",
+    "cat_time": "時間視角",
+    "soundLabel": "切卡音效",
+    "soundOn": "開啟",
+    "soundOff": "靜音",
+    "bilingualLabel": "提問顯示語言",
+    "bilingualSingle": "單語",
+    "bilingualBoth": "繁中 + EN",
+    "glossNote": "提問與框架來源以繁體中文及英文撰寫；系統說明、分享與安裝介面支援 18 種語系。不給答案，也不說教。",
+    "guideTitle": "使用方式",
+    "guideShuffle": "按「抽下一問」會以整副洗牌順序閱讀全部 110 則提問（或單一類別），抽完一輪前絕不重複。",
+    "guideBookmark": "輕點卡片右上角的書籤即可收藏，所有書籤都在這裡管理，隨時點選即可跳回原卡。",
+    "guideShare": "「分享這一問」會將目前問句鎖定在網址 #id，對方打開就能直接看見同一張問句卡。",
+    "guideShortcuts": "鍵盤快捷鍵：空白鍵 / → / N 抽下一問、B 收藏、S 分享、? 開啟說明、Esc 關閉、Ctrl/⌘+S 下載離線版。",
+    "guidePrivacy": "零帳號、零上傳、零外部 CDN，不追蹤你的閱讀與書籤，斷網也能完整使用。",
+    "otherApps": "查看 TaiOne 的其他應用程式 ↗",
+    "otherAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
+    "copied": "已複製該問專屬連結。",
+    "shareFailed": "無法自動複製，請直接複製網址列。",
+    "cycleDone": "一輪抽完，已重新洗牌。",
+    "errorFallback": "發生非預期錯誤，你的書籤與資料仍然安全。",
+    "errorReload": "重新載入",
+    "errorReset": "重設設定",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "feedback": "回報問題／建議／敲碗",
+    "clear": "清除",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。"
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "appName": "换个问法",
+    "appDesc": "不给答案、不说教。收录 110 则切断内耗与转换视角的极简提问卡，每则对应心理学与决策框架，可完全离线使用。",
+    "nextCard": "抽下一问",
+    "searchGoogle": "Google 深挖",
+    "shareCard": "分享这一问",
+    "bookmarkAdd": "加入书签",
+    "bookmarkRemove": "取消书签",
+    "bookmarkTitle": "本地书签收藏",
+    "bookmarkEmpty": "暂无收藏。点击卡片右上角书签图标即可保存在本机。",
+    "bookmarkRemoveLabel": "移除",
+    "bookmarkUndo": "撤销",
+    "savedBookmark": "已加入本地书签。",
+    "removedBookmark": "已移除书签。",
+    "prefsTitle": "偏好设置",
+    "deckLabel": "抽牌范围",
+    "cat_all": "全部（110）",
+    "cat_detachment": "自我抽离",
+    "cat_decision": "决策焦虑",
+    "cat_boundary": "关系边界",
+    "cat_creative": "创作卡关",
+    "cat_time": "时间视角",
+    "soundLabel": "切卡音效",
+    "soundOn": "开启",
+    "soundOff": "静音",
+    "bilingualLabel": "提问语言",
+    "bilingualSingle": "单语",
+    "bilingualBoth": "繁中 + EN",
+    "glossNote": "提问与框架说明以繁体中文与英文编写；界面、说明、分享与安装支持 18 种语言。",
+    "guideTitle": "使用方式",
+    "guideShuffle": "点击“抽下一问”，按洗牌顺序浏览全部 110 则提问（或单一分类），一轮内不重复。",
+    "guideBookmark": "点击卡片右上角书签即可收藏，全部书签仅保存于本机。",
+    "guideShare": "“分享这一问”会以 #id 锁定当前卡片，打开即可直达。",
+    "guideShortcuts": "快捷键：空格 / → / N 下一问、B 收藏、S 分享、? 帮助、Esc 关闭、Ctrl/⌘+S 下载离线版。",
+    "guidePrivacy": "无账号、零上传、无外部 CDN，离线即可完整使用。",
+    "otherApps": "查看 TaiOne 的其他应用 ↗",
+    "otherAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
+    "copied": "已复制该问链接。",
+    "shareFailed": "无法自动复制，请复制地址栏链接。",
+    "cycleDone": "一轮已看完，已重新洗牌。",
+    "errorFallback": "发生意外错误，你的书签仍安全保存在本机。",
+    "errorReload": "重新加载",
+    "errorReset": "重置设置",
+    "pastTitle": "历史版本",
+    "pastCurrent": "当前版本",
+    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
+    "openPast": "打开",
+    "savePast": "下载",
+    "pastAll": "显示全部版本",
+    "pastLoading": "正在加载…",
+    "pastEmpty": "暂无可用的旧版。",
+    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
+    "language": "语言",
+    "auto": "自动检测",
+    "help": "使用说明",
+    "close": "关闭",
+    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
+    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
+    "download": "下载离线版 HTML",
+    "browserUpdates": "浏览器每次打开时自动检查并更新。",
+    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
+    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
+    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "feedback": "反馈问题／建议／许愿",
+    "clear": "清除",
+    "checkUpdate": "检查更新并安装",
+    "checking": "检查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下载，下次打开时生效。",
+    "updateFailed": "更新失败，请检查网络后重试。"
+  },
+  "ja": {
+    "name": "日本語",
+    "appName": "問いの角度",
+    "appDesc": "答えも説教もなし。思考の堂々巡りを断ち切る110の鋭い問いを、心理学・意思決定フレームとともに1枚のカードに。",
+    "nextCard": "次の問い",
+    "searchGoogle": "Google で調べる",
+    "shareCard": "この問いを共有",
+    "bookmarkAdd": "しおりに保存",
+    "bookmarkRemove": "しおりを外す",
+    "bookmarkTitle": "保存した問い",
+    "bookmarkEmpty": "まだ保存されていません。カード右上のしおりアイコンで端末内に保存できます。",
+    "bookmarkRemoveLabel": "削除",
+    "bookmarkUndo": "元に戻す",
+    "savedBookmark": "しおりに保存しました。",
+    "removedBookmark": "しおりを外しました。",
+    "prefsTitle": "設定",
+    "deckLabel": "対象カテゴリ",
+    "cat_all": "すべて（110）",
+    "cat_detachment": "自己距離化",
+    "cat_decision": "意思決定",
+    "cat_boundary": "境界線",
+    "cat_creative": "創作の停滞",
+    "cat_time": "時間軸",
+    "soundLabel": "カード音",
+    "soundOn": "オン",
+    "soundOff": "オフ",
+    "bilingualLabel": "問いの表示言語",
+    "bilingualSingle": "単一",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "問いとフレーム解説は英語・繁体字中国語で収録しています。操作・案内は18言語に対応します。",
+    "guideTitle": "使い方",
+    "guideShuffle": "「次の問い」で全110問（または選択カテゴリ）を重複なくシャッフル順にめくれます。",
+    "guideBookmark": "カード右上のしおりで保存し、ここからいつでも見返せます。保存先は端末内のみです。",
+    "guideShare": "「この問いを共有」は #id 付きURLで同じカードに直接開けるリンクを作ります。",
+    "guideShortcuts": "Space / → / N 次へ、B しおり、S 共有、? ヘルプ、Esc 閉じる、Ctrl/⌘+S オフライン保存。",
+    "guidePrivacy": "アカウント不要・送信ゼロ・外部CDNなし。オフラインでも動作します。",
+    "otherApps": "TaiOne の他のアプリを見る ↗",
+    "otherAppsAria": "TaiOne の他のアプリを見る（新しいタブで開く）",
+    "copied": "リンクをコピーしました。",
+    "shareFailed": "コピーできませんでした。アドレスバーからコピーしてください。",
+    "cycleDone": "全問を表示したためシャッフルし直しました。",
+    "errorFallback": "予期しないエラーが発生しましたが、保存データは安全です。",
+    "errorReload": "再読み込み",
+    "errorReset": "設定を初期化",
+    "pastTitle": "バージョン履歴",
+    "pastCurrent": "現在のバージョン",
+    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。現在の版には影響しません。HTML ファイルもダウンロードできます。",
+    "openPast": "開く",
+    "savePast": "ダウンロード",
+    "pastAll": "すべてのバージョンを表示",
+    "pastLoading": "読み込み中…",
+    "pastEmpty": "利用できる旧版はありません。",
+    "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "language": "言語",
+    "auto": "自動",
+    "help": "使い方",
+    "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
+    "installAndroid": "Chrome で「⋮」をタップし、「インストール」または「ホーム画面に追加」を選んで画面の指示に従います。",
+    "download": "オフライン版 HTML を保存",
+    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
+    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新され、次回起動時に反映されます。",
+    "downloadHelp": "現在の版をオフライン用 HTML として保存します。インストール版は更新されません。更新後に再度ダウンロードしてください。",
+    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版を使うには再度ダウンロードしてください。",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "feedback": "不具合報告・ご提案・リクエスト",
+    "clear": "クリア",
+    "checkUpdate": "更新を確認してインストール",
+    "checking": "確認中…",
+    "latest": "最新のバージョンです。",
+    "updated": "次回起動時に新しいバージョンが適用されます。",
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+  },
+  "ko": {
+    "name": "한국어",
+    "appName": "질문 바꾸기",
+    "appDesc": "정답도 훈계도 없이, 생각의 고리를 끊어 주는 110개의 질문과 심리·사고 프레임워크 카드.",
+    "nextCard": "다음 질문",
+    "searchGoogle": "Google 검색",
+    "shareCard": "이 질문 공유",
+    "bookmarkAdd": "북마크 저장",
+    "bookmarkRemove": "북마크 해제",
+    "bookmarkTitle": "저장한 질문",
+    "bookmarkEmpty": "아직 저장한 질문이 없습니다. 카드 오른쪽 위 북마크 아이콘으로 기기에 보관하세요.",
+    "bookmarkRemoveLabel": "삭제",
+    "bookmarkUndo": "실행 취소",
+    "savedBookmark": "북마크에 저장했습니다.",
+    "removedBookmark": "북마크에서 삭제했습니다.",
+    "prefsTitle": "환경설정",
+    "deckLabel": "질문 범위",
+    "cat_all": "전체 (110)",
+    "cat_detachment": "자기 거리두기",
+    "cat_decision": "결정 불안",
+    "cat_boundary": "관계 경계",
+    "cat_creative": "창작 정체",
+    "cat_time": "시간 관점",
+    "soundLabel": "카드 소리",
+    "soundOn": "켜기",
+    "soundOff": "끄기",
+    "bilingualLabel": "질문 언어",
+    "bilingualSingle": "단일",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "질문과 프레임 설명은 영어와 번체 중국어로 제공되며, 화면과 안내는 18개 언어를 지원합니다.",
+    "guideTitle": "사용 방법",
+    "guideShuffle": "‘다음 질문’으로 110개 질문(또는 선택 분류)을 중복 없이 셔플 순서대로 봅니다.",
+    "guideBookmark": "카드 오른쪽 위 북마크에 저장하고 여기서 언제든 다시 열 수 있습니다.",
+    "guideShare": "‘이 질문 공유’는 #id 링크로 같은 카드를 바로 열 수 있게 해 줍니다.",
+    "guideShortcuts": "단축키: Space / → / N 다음, B 북마크, S 공유, ? 도움말, Esc 닫기, Ctrl/⌘+S 오프라인 저장.",
+    "guidePrivacy": "계정 없음, 업로드 없음, 외부 CDN 없음. 오프라인에서도 작동합니다.",
+    "otherApps": "TaiOne의 다른 앱 보기 ↗",
+    "otherAppsAria": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
+    "copied": "링크를 복사했습니다.",
+    "shareFailed": "복사하지 못했습니다. 주소창의 URL을 복사하세요.",
+    "cycleDone": "모든 질문을 보았습니다. 다시 섞었습니다.",
+    "errorFallback": "예상치 못한 오류가 발생했지만 저장한 질문은 안전합니다.",
+    "errorReload": "새로고침",
+    "errorReset": "설정 초기화",
+    "pastTitle": "버전 기록",
+    "pastCurrent": "현재 버전",
+    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
+    "openPast": "열기",
+    "savePast": "다운로드",
+    "pastAll": "모든 버전 표시",
+    "pastLoading": "불러오는 중…",
+    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
+    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
+    "language": "언어",
+    "auto": "자동",
+    "help": "도움말",
+    "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
+    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
+    "download": "오프라인 HTML 다운로드",
+    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
+    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
+    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
+    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청",
+    "clear": "초기화",
+    "checkUpdate": "업데이트 확인 및 설치",
+    "checking": "확인 중…",
+    "latest": "최신 버전입니다.",
+    "updated": "새 버전은 다음에 열 때 적용됩니다.",
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+  },
+  "es": {
+    "name": "Español",
+    "appName": "Otra Pregunta",
+    "appDesc": "Sin respuestas ni sermones: 110 preguntas precisas con marcos de psicología y decisión, listas para usar sin conexión.",
+    "nextCard": "Siguiente pregunta",
+    "searchGoogle": "Explorar en Google",
+    "shareCard": "Compartir",
+    "bookmarkAdd": "Guardar marcador",
+    "bookmarkRemove": "Quitar marcador",
+    "bookmarkTitle": "Preguntas guardadas",
+    "bookmarkEmpty": "Aún no has guardado preguntas. Toca el marcador en la tarjeta para conservarla en este dispositivo.",
+    "bookmarkRemoveLabel": "Quitar",
+    "bookmarkUndo": "Deshacer",
+    "savedBookmark": "Guardada en marcadores locales.",
+    "removedBookmark": "Quitada de marcadores.",
+    "prefsTitle": "Preferencias",
+    "deckLabel": "Categoría",
+    "cat_all": "Todas (110)",
+    "cat_detachment": "Autodistancia",
+    "cat_decision": "Decisiones",
+    "cat_boundary": "Límites",
+    "cat_creative": "Bloqueo creativo",
+    "cat_time": "Tiempo",
+    "soundLabel": "Sonido de tarjeta",
+    "soundOn": "Activado",
+    "soundOff": "Silencio",
+    "bilingualLabel": "Idioma del texto",
+    "bilingualSingle": "Simple",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Las preguntas y marcos están en inglés y chino tradicional; la interfaz admite 18 idiomas.",
+    "guideTitle": "Cómo usarlo",
+    "guideShuffle": "Pulsa Siguiente pregunta para recorrer las 110 entradas barajadas (o una categoría) sin repetir.",
+    "guideBookmark": "Guarda favoritas en la esquina de la tarjeta. Todo permanece solo en tu dispositivo.",
+    "guideShare": "Compartir crea un enlace con #id para abrir directamente la misma pregunta.",
+    "guideShortcuts": "Atajos: Espacio / → / N siguiente, B marcador, S compartir, ? ayuda, Esc cerrar, Ctrl/⌘+S guardar HTML.",
+    "guidePrivacy": "Sin cuentas, sin envíos ni CDN externos. Funciona sin conexión.",
+    "otherApps": "Ver otras apps de TaiOne ↗",
+    "otherAppsAria": "Ver otras apps de TaiOne (abre una nueva pestaña)",
+    "copied": "Enlace copiado.",
+    "shareFailed": "No se pudo copiar. Copia la dirección del navegador.",
+    "cycleDone": "Mazo completado: barajado de nuevo.",
+    "errorFallback": "Ocurrió un error inesperado, pero tus preguntas guardadas siguen intactas.",
+    "errorReload": "Recargar",
+    "errorReset": "Restablecer ajustes",
+    "pastTitle": "Historial de versiones",
+    "pastCurrent": "Versión actual",
+    "pastHint": "Abre una versión fija en otra pestaña con ajustes independientes o descarga el archivo HTML. La versión actual no cambia.",
+    "openPast": "Abrir",
+    "savePast": "Descargar",
+    "pastAll": "Ver todas las versiones",
+    "pastLoading": "Cargando…",
+    "pastEmpty": "No hay versiones anteriores disponibles.",
+    "pastUnavailable": "Comprueba la conexión y vuelve a abrir el historial.",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ayuda",
+    "close": "Cerrar",
+    "installApple": "En Safari, toca Compartir → Añadir a pantalla de inicio → Añadir.",
+    "installAndroid": "En Chrome, abre el menú ⋮, elige Instalar o Añadir a la pantalla de inicio y sigue las instrucciones.",
+    "download": "Descargar HTML sin conexión",
+    "browserUpdates": "El navegador busca actualizaciones al abrir la página.",
+    "updates": "Para actualizar la aplicación instalada, pulsa «Buscar e instalar actualizaciones». El cambio se aplicará al volver a abrirla.",
+    "downloadHelp": "Guarda la versión actual como HTML sin conexión. La descarga no actualiza la aplicación instalada. Vuelve a descargar el archivo tras actualizar.",
+    "fixedVersion": "El archivo HTML no se actualiza automáticamente, ni siquiera con conexión. Vuelve a descargarlo para obtener una versión nueva.",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "feedback": "Reportar problema / sugerencia / idea",
+    "clear": "Borrar",
+    "checkUpdate": "Buscar e instalar actualizaciones",
+    "checking": "Buscando…",
+    "latest": "Ya tienes la última versión.",
+    "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+  },
+  "pt": {
+    "name": "Português",
+    "appName": "Outra Pergunta",
+    "appDesc": "Sem respostas nem sermões: 110 perguntas diretas com modelos de psicologia e decisão, funcionando offline.",
+    "nextCard": "Próxima pergunta",
+    "searchGoogle": "Explorar no Google",
+    "shareCard": "Compartilhar",
+    "bookmarkAdd": "Salvar favorito",
+    "bookmarkRemove": "Remover favorito",
+    "bookmarkTitle": "Perguntas salvas",
+    "bookmarkEmpty": "Nenhuma pergunta salva ainda. Toque no marcador no cartão para guardar neste dispositivo.",
+    "bookmarkRemoveLabel": "Remover",
+    "bookmarkUndo": "Desfazer",
+    "savedBookmark": "Salvo nos favoritos locais.",
+    "removedBookmark": "Removido dos favoritos.",
+    "prefsTitle": "Preferências",
+    "deckLabel": "Categoria",
+    "cat_all": "Todas (110)",
+    "cat_detachment": "Distanciamento",
+    "cat_decision": "Decisões",
+    "cat_boundary": "Limites",
+    "cat_creative": "Bloqueio criativo",
+    "cat_time": "Tempo",
+    "soundLabel": "Som de cartão",
+    "soundOn": "Ligado",
+    "soundOff": "Silencioso",
+    "bilingualLabel": "Idioma do texto",
+    "bilingualSingle": "Único",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "As perguntas e referências estão em inglês e chinês tradicional; a interface tem 18 idiomas.",
+    "guideTitle": "Como usar",
+    "guideShuffle": "Toque em Próxima pergunta para percorrer as 110 perguntas embaralhadas (ou uma categoria) sem repetir.",
+    "guideBookmark": "Salve suas preferidas no canto do cartão. Tudo fica somente neste aparelho.",
+    "guideShare": "Compartilhar cria um link #id que abre exatamente o mesmo cartão.",
+    "guideShortcuts": "Atalhos: Espaço / → / N próxima, B favorito, S compartilhar, ? ajuda, Esc fechar, Ctrl/⌘+S salvar HTML.",
+    "guidePrivacy": "Sem conta, sem envio de dados e sem CDNs externos. Funciona offline.",
+    "otherApps": "Ver outros apps de TaiOne ↗",
+    "otherAppsAria": "Ver outros apps de TaiOne (abre nova aba)",
+    "copied": "Link copiado.",
+    "shareFailed": "Não foi possível copiar. Copie o endereço manualmente.",
+    "cycleDone": "Ciclo completo — embaralhado novamente.",
+    "errorFallback": "Algo inesperado aconteceu, mas seus favoritos estão seguros.",
+    "errorReload": "Recarregar",
+    "errorReset": "Redefinir ajustes",
+    "pastTitle": "Histórico de versões",
+    "pastCurrent": "Versão atual",
+    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas ou baixe o arquivo HTML. A versão atual não muda.",
+    "openPast": "Abrir",
+    "savePast": "Baixar",
+    "pastAll": "Ver todas as versões",
+    "pastLoading": "Carregando…",
+    "pastEmpty": "Não há versões anteriores disponíveis.",
+    "pastUnavailable": "Confira a conexão e abra o histórico novamente.",
+    "language": "Idioma",
+    "auto": "Automático",
+    "help": "Ajuda",
+    "close": "Fechar",
+    "installApple": "No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar.",
+    "installAndroid": "No Chrome, abra o menu ⋮, escolha Instalar ou Adicionar à tela inicial e siga as instruções.",
+    "download": "Baixar HTML para uso offline",
+    "browserUpdates": "O navegador procura atualizações ao abrir a página.",
+    "updates": "Para atualizar o aplicativo instalado, toque em “Verificar e instalar atualizações”. A nova versão será usada na próxima abertura.",
+    "downloadHelp": "Salva a versão atual como HTML offline. O download não atualiza o aplicativo instalado. Baixe o arquivo novamente após atualizar.",
+    "fixedVersion": "O arquivo HTML não se atualiza sozinho, mesmo com internet. Baixe-o novamente para obter uma versão mais recente.",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "feedback": "Relatar problema / sugestão / ideia",
+    "clear": "Limpar",
+    "checkUpdate": "Verificar e instalar atualizações",
+    "checking": "Verificando…",
+    "latest": "Você já tem a versão mais recente.",
+    "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+  },
+  "fr": {
+    "name": "Français",
+    "appName": "Autre Question",
+    "appDesc": "Ni réponses ni leçons : 110 questions précises reliées à des cadres de psychologie et de décision, hors ligne.",
+    "nextCard": "Question suivante",
+    "searchGoogle": "Explorer sur Google",
+    "shareCard": "Partager",
+    "bookmarkAdd": "Ajouter aux favoris",
+    "bookmarkRemove": "Retirer des favoris",
+    "bookmarkTitle": "Questions enregistrées",
+    "bookmarkEmpty": "Aucune question enregistrée. Touchez l’icône de signet sur une carte pour la garder sur cet appareil.",
+    "bookmarkRemoveLabel": "Retirer",
+    "bookmarkUndo": "Annuler",
+    "savedBookmark": "Enregistré dans les favoris locaux.",
+    "removedBookmark": "Retiré des favoris.",
+    "prefsTitle": "Préférences",
+    "deckLabel": "Catégorie",
+    "cat_all": "Toutes (110)",
+    "cat_detachment": "Recul sur soi",
+    "cat_decision": "Décisions",
+    "cat_boundary": "Limites",
+    "cat_creative": "Blocage créatif",
+    "cat_time": "Temps",
+    "soundLabel": "Son de carte",
+    "soundOn": "Activé",
+    "soundOff": "Silencieux",
+    "bilingualLabel": "Langue du texte",
+    "bilingualSingle": "Simple",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Les questions et références sont en anglais et chinois traditionnel ; l’interface est disponible en 18 langues.",
+    "guideTitle": "Mode d’emploi",
+    "guideShuffle": "Touchez Question suivante pour parcourir les 110 questions mélangées (ou une catégorie) sans doublon.",
+    "guideBookmark": "Ajoutez vos coups de cœur depuis le coin de la carte. Tout reste localement sur l’appareil.",
+    "guideShare": "Partager crée un lien #id ouvrant directement la même carte.",
+    "guideShortcuts": "Clavier : Espace / → / N suivant, B signet, S partager, ? aide, Échap fermer, Ctrl/⌘+S enregistrer HTML.",
+    "guidePrivacy": "Sans compte, sans envoi de données ni CDN externe. Utilisable hors ligne.",
+    "otherApps": "Voir les autres apps de TaiOne ↗",
+    "otherAppsAria": "Voir les autres apps de TaiOne (nouvel onglet)",
+    "copied": "Lien copié.",
+    "shareFailed": "Copie impossible. Copiez l’URL depuis la barre d’adresse.",
+    "cycleDone": "Paquet terminé — mélangé de nouveau.",
+    "errorFallback": "Une erreur inattendue est survenue, vos favoris restent intacts.",
+    "errorReload": "Recharger",
+    "errorReset": "Réinitialiser",
+    "pastTitle": "Historique des versions",
+    "pastCurrent": "Version actuelle",
+    "pastHint": "Ouvrez une version fixe dans un nouvel onglet avec ses propres réglages ou téléchargez le fichier HTML. La version actuelle reste inchangée.",
+    "openPast": "Ouvrir",
+    "savePast": "Télécharger",
+    "pastAll": "Voir toutes les versions",
+    "pastLoading": "Chargement…",
+    "pastEmpty": "Aucune version antérieure disponible.",
+    "pastUnavailable": "Vérifiez votre connexion et rouvrez l’historique.",
+    "language": "Langue",
+    "auto": "Automatique",
+    "help": "Aide",
+    "close": "Fermer",
+    "installApple": "Dans Safari, touchez Partager → Sur l’écran d’accueil → Ajouter.",
+    "installAndroid": "Dans Chrome, ouvrez le menu ⋮, choisissez Installer ou Ajouter à l’écran d’accueil, puis suivez les instructions.",
+    "download": "Télécharger le fichier HTML hors ligne",
+    "browserUpdates": "Le navigateur recherche les mises à jour à chaque ouverture.",
+    "updates": "Pour mettre à jour l’application installée, choisissez « Rechercher et installer les mises à jour ». La mise à jour prendra effet à la prochaine ouverture.",
+    "downloadHelp": "Enregistre la version actuelle en HTML hors ligne sans mettre à jour l’application installée. Téléchargez à nouveau le fichier après la mise à jour.",
+    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne. Téléchargez-le à nouveau pour obtenir une version plus récente.",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "feedback": "Signaler un bug / suggestion / idée",
+    "clear": "Effacer",
+    "checkUpdate": "Rechercher et installer les mises à jour",
+    "checking": "Vérification…",
+    "latest": "La version est à jour.",
+    "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+  },
+  "de": {
+    "name": "Deutsch",
+    "appName": "Anders Fragen",
+    "appDesc": "Keine Antworten, keine Belehrungen: 110 präzise Fragen mit Psychologie- und Denkmodellen, offline nutzbar.",
+    "nextCard": "Nächste Frage",
+    "searchGoogle": "Bei Google suchen",
+    "shareCard": "Teilen",
+    "bookmarkAdd": "Merken",
+    "bookmarkRemove": "Entfernen",
+    "bookmarkTitle": "Gemerkte Fragen",
+    "bookmarkEmpty": "Noch keine Fragen gemerkt. Tippe auf das Lesezeichen einer Karte, um sie lokal zu speichern.",
+    "bookmarkRemoveLabel": "Entfernen",
+    "bookmarkUndo": "Rückgängig",
+    "savedBookmark": "Lokal gemerkt.",
+    "removedBookmark": "Lesezeichen entfernt.",
+    "prefsTitle": "Einstellungen",
+    "deckLabel": "Kategorie",
+    "cat_all": "Alle (110)",
+    "cat_detachment": "Selbstdistanz",
+    "cat_decision": "Entscheidungen",
+    "cat_boundary": "Grenzen",
+    "cat_creative": "Kreativblockade",
+    "cat_time": "Zeitperspektive",
+    "soundLabel": "Kartengeräusch",
+    "soundOn": "Ein",
+    "soundOff": "Aus",
+    "bilingualLabel": "Textsprache",
+    "bilingualSingle": "Einfach",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Die Fragen und Modelle sind auf Englisch und traditionellem Chinesisch verfasst; die Oberfläche umfasst 18 Sprachen.",
+    "guideTitle": "Bedienung",
+    "guideShuffle": "Tippe auf Nächste Frage, um alle 110 Fragen (oder eine Kategorie) gemischt und ohne Wiederholung zu lesen.",
+    "guideBookmark": "Speichere Favoriten direkt an der Karte. Alles bleibt ausschließlich auf diesem Gerät.",
+    "guideShare": "Teilen erzeugt einen Link mit #id, der genau diese Karte öffnet.",
+    "guideShortcuts": "Tasten: Leertaste / → / N weiter, B Lesezeichen, S teilen, ? Hilfe, Esc schließen, Strg/⌘+S offline speichern.",
+    "guidePrivacy": "Ohne Konto, ohne Uploads, ohne externe CDNs. Funktioniert offline.",
+    "otherApps": "Weitere Apps von TaiOne ↗",
+    "otherAppsAria": "Weitere Apps von TaiOne (neuer Tab)",
+    "copied": "Link kopiert.",
+    "shareFailed": "Kopieren fehlgeschlagen. Kopiere die URL aus der Adressleiste.",
+    "cycleDone": "Durchlauf beendet – neu gemischt.",
+    "errorFallback": "Ein unerwarteter Fehler ist aufgetreten; deine Lesezeichen bleiben erhalten.",
+    "errorReload": "Neu laden",
+    "errorReset": "Einstellungen zurücksetzen",
+    "pastTitle": "Versionsverlauf",
+    "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version mit eigenen Einstellungen in einem neuen Tab oder lade die HTML-Datei herunter. Die aktuelle Version bleibt unverändert.",
+    "openPast": "Öffnen",
+    "savePast": "Herunterladen",
+    "pastAll": "Alle Versionen anzeigen",
+    "pastLoading": "Wird geladen…",
+    "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Prüfe die Internetverbindung und öffne den Versionsverlauf erneut.",
+    "language": "Sprache",
+    "auto": "Automatisch",
+    "help": "Hilfe",
+    "close": "Schließen",
+    "installApple": "In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen.",
+    "installAndroid": "Öffne in Chrome das Menü ⋮, wähle „Installieren“ oder „Zum Startbildschirm hinzufügen“ und folge den Anweisungen.",
+    "download": "HTML für die Offline-Nutzung laden",
+    "browserUpdates": "Der Browser sucht bei jedem Öffnen nach Updates.",
+    "updates": "Zum Aktualisieren der installierten App „Updates suchen und installieren“ wählen. Die neue Version wird beim nächsten Öffnen aktiv.",
+    "downloadHelp": "Speichert die aktuelle Version als Offline-HTML. Die installierte App bleibt unverändert. Nach einem Update die Datei erneut herunterladen.",
+    "fixedVersion": "Die HTML-Datei wird auch mit Internetverbindung nicht automatisch aktualisiert. Lade sie für eine neuere Version erneut herunter.",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "feedback": "Problem melden / Vorschlag / Wunsch",
+    "clear": "Löschen",
+    "checkUpdate": "Updates suchen und installieren",
+    "checking": "Suche läuft…",
+    "latest": "Die Version ist aktuell.",
+    "updated": "Das Update wird beim nächsten Öffnen wirksam.",
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+  },
+  "it": {
+    "name": "Italiano",
+    "appName": "Altra Domanda",
+    "appDesc": "Niente risposte né prediche: 110 domande mirate con modelli di psicologia e decisione, utilizzabili anche offline.",
+    "nextCard": "Prossima domanda",
+    "searchGoogle": "Esplora su Google",
+    "shareCard": "Condividi",
+    "bookmarkAdd": "Salva nei preferiti",
+    "bookmarkRemove": "Rimuovi dai preferiti",
+    "bookmarkTitle": "Domande salvate",
+    "bookmarkEmpty": "Nessuna domanda salvata. Tocca il segnalibro sulla scheda per conservarla in locale.",
+    "bookmarkRemoveLabel": "Rimuovi",
+    "bookmarkUndo": "Annulla",
+    "savedBookmark": "Salvata nei preferiti locali.",
+    "removedBookmark": "Rimossa dai preferiti.",
+    "prefsTitle": "Preferenze",
+    "deckLabel": "Categoria",
+    "cat_all": "Tutte (110)",
+    "cat_detachment": "Distacco",
+    "cat_decision": "Decisioni",
+    "cat_boundary": "Confini",
+    "cat_creative": "Blocco creativo",
+    "cat_time": "Tempo",
+    "soundLabel": "Suono scheda",
+    "soundOn": "Attivo",
+    "soundOff": "Silenzioso",
+    "bilingualLabel": "Lingua del testo",
+    "bilingualSingle": "Singola",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Le domande e i modelli sono in inglese e cinese tradizionale; l’interfaccia è in 18 lingue.",
+    "guideTitle": "Come si usa",
+    "guideShuffle": "Tocca Prossima domanda per sfogliare tutte le 110 domande mescolate (o una categoria) senza ripetizioni.",
+    "guideBookmark": "Salva le preferite nell’angolo della scheda. Tutto resta solo su questo dispositivo.",
+    "guideShare": "Condividi crea un link #id che apre esattamente la stessa scheda.",
+    "guideShortcuts": "Tasti: Spazio / → / N avanti, B segnalibro, S condividi, ? guida, Esc chiudi, Ctrl/⌘+S salva HTML.",
+    "guidePrivacy": "Zero account, zero invii dati, zero CDN esterni. Funziona offline.",
+    "otherApps": "Scopri altre app di TaiOne ↗",
+    "otherAppsAria": "Scopri altre app di TaiOne (nuova scheda)",
+    "copied": "Link copiato.",
+    "shareFailed": "Impossibile copiare. Copia l’indirizzo dalla barra.",
+    "cycleDone": "Mazzo completato: rimescolato.",
+    "errorFallback": "Si è verificato un errore imprevisto; i segnalibri sono al sicuro.",
+    "errorReload": "Ricarica",
+    "errorReset": "Ripristina impostazioni",
+    "pastTitle": "Cronologia versioni",
+    "pastCurrent": "Versione attuale",
+    "pastHint": "Apri una versione fissa in una nuova scheda con impostazioni separate o scarica il file HTML. La versione attuale non cambia.",
+    "openPast": "Apri",
+    "savePast": "Scarica",
+    "pastAll": "Mostra tutte le versioni",
+    "pastLoading": "Caricamento…",
+    "pastEmpty": "Nessuna versione precedente disponibile.",
+    "pastUnavailable": "Controlla la connessione e riapri la cronologia.",
+    "language": "Lingua",
+    "auto": "Automatica",
+    "help": "Guida",
+    "close": "Chiudi",
+    "installApple": "In Safari tocca Condividi → Aggiungi alla schermata Home → Aggiungi.",
+    "installAndroid": "In Chrome, apri il menu ⋮, scegli Installa o Aggiungi a schermata Home e segui le istruzioni.",
+    "download": "Scarica HTML per l’uso offline",
+    "browserUpdates": "Il browser cerca aggiornamenti a ogni apertura.",
+    "updates": "Per aggiornare l’app installata, seleziona «Cerca e installa aggiornamenti». La nuova versione sarà attiva alla prossima apertura.",
+    "downloadHelp": "Salva la versione attuale come HTML offline senza aggiornare l’app installata. Scarica di nuovo il file dopo l’aggiornamento.",
+    "fixedVersion": "Il file HTML non si aggiorna da solo, nemmeno online. Scaricalo di nuovo per ottenere una versione più recente.",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "feedback": "Segnala problema / suggerimento / idea",
+    "clear": "Azzera",
+    "checkUpdate": "Cerca e installa aggiornamenti",
+    "checking": "Verifica in corso…",
+    "latest": "Hai già la versione più recente.",
+    "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+  },
+  "ru": {
+    "name": "Русский",
+    "appName": "Другой вопрос",
+    "appDesc": "Ни ответов, ни нотаций: 110 точных вопросов с моделями психологии и решений, работает офлайн.",
+    "nextCard": "Следующий вопрос",
+    "searchGoogle": "Искать в Google",
+    "shareCard": "Поделиться",
+    "bookmarkAdd": "В закладки",
+    "bookmarkRemove": "Убрать закладку",
+    "bookmarkTitle": "Сохранённые вопросы",
+    "bookmarkEmpty": "Закладок пока нет. Нажмите на значок закладки в углу карточки.",
+    "bookmarkRemoveLabel": "Удалить",
+    "bookmarkUndo": "Отменить",
+    "savedBookmark": "Сохранено локально.",
+    "removedBookmark": "Удалено из закладок.",
+    "prefsTitle": "Настройки",
+    "deckLabel": "Категория",
+    "cat_all": "Все (110)",
+    "cat_detachment": "Дистанция",
+    "cat_decision": "Решения",
+    "cat_boundary": "Границы",
+    "cat_creative": "Творческий тупик",
+    "cat_time": "Время",
+    "soundLabel": "Звук карточки",
+    "soundOn": "Вкл.",
+    "soundOff": "Выкл.",
+    "bilingualLabel": "Язык текста",
+    "bilingualSingle": "Один",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Вопросы и описания моделей даны на английском и традиционном китайском; интерфейс переведён на 18 языков.",
+    "guideTitle": "Как пользоваться",
+    "guideShuffle": "Нажимайте «Следующий вопрос», чтобы пройти все 110 карточек (или одну категорию) без повторов.",
+    "guideBookmark": "Сохраняйте понравившиеся карточки — данные хранятся только на этом устройстве.",
+    "guideShare": "Кнопка «Поделиться» закрепляет ссылку через #id на текущей карточке.",
+    "guideShortcuts": "Клавиши: Пробел / → / N далее, B закладка, S поделиться, ? справка, Esc закрыть, Ctrl/⌘+S скачать HTML.",
+    "guidePrivacy": "Без аккаунтов, отправки данных и внешних CDN. Работает офлайн.",
+    "otherApps": "Другие приложения TaiOne ↗",
+    "otherAppsAria": "Другие приложения TaiOne (новая вкладка)",
+    "copied": "Ссылка скопирована.",
+    "shareFailed": "Не удалось скопировать. Скопируйте адрес вручную.",
+    "cycleDone": "Колода пройдена и перемешана заново.",
+    "errorFallback": "Произошла ошибка, но ваши закладки в безопасности.",
+    "errorReload": "Перезагрузить",
+    "errorReset": "Сбросить настройки",
+    "pastTitle": "История версий",
+    "pastCurrent": "Текущая версия",
+    "pastHint": "Откройте фиксированную версию в новой вкладке с отдельными настройками или скачайте HTML. Текущая версия не изменится.",
+    "openPast": "Открыть",
+    "savePast": "Скачать",
+    "pastAll": "Показать все версии",
+    "pastLoading": "Загрузка…",
+    "pastEmpty": "Предыдущих версий пока нет.",
+    "pastUnavailable": "Проверьте подключение и снова откройте историю версий.",
+    "language": "Язык",
+    "auto": "Авто",
+    "help": "Справка",
+    "close": "Закрыть",
+    "installApple": "В Safari нажмите «Поделиться» → «На экран „Домой“» → «Добавить».",
+    "installAndroid": "В Chrome откройте меню ⋮, выберите «Установить» или «Добавить на главный экран» и следуйте инструкциям.",
+    "download": "Скачать HTML для офлайн-работы",
+    "browserUpdates": "Браузер проверяет обновления при каждом открытии страницы.",
+    "updates": "Чтобы обновить установленное приложение, нажмите «Проверить и установить обновления». Обновление вступит в силу при следующем открытии.",
+    "downloadHelp": "Сохраняет текущую версию как офлайн-HTML, не обновляя установленное приложение. Скачайте файл заново после обновления.",
+    "fixedVersion": "Файл HTML не обновляется сам, даже при подключении к интернету. Для новой версии скачайте его заново.",
+    "author": "TaiOne созвучно слову «Тайвань». Если вам понравятся эти небольшие инструменты, надеюсь, и Тайвань станет вам чуть ближе.",
+    "feedback": "Сообщить об ошибке / идея / пожелание",
+    "clear": "Очистить",
+    "checkUpdate": "Проверить и установить обновления",
+    "checking": "Проверка…",
+    "latest": "У вас уже последняя версия.",
+    "updated": "Обновление вступит в силу при следующем открытии.",
+    "updateFailed": "Не удалось обновить. Проверьте соединение и повторите."
+  },
+  "tr": {
+    "name": "Türkçe",
+    "appName": "Başka Bir Soru",
+    "appDesc": "Cevap yok, öğüt yok: psikoloji ve karar modelleriyle eşleştirilmiş 110 keskin soru kartı. Çevrimdışı çalışır.",
+    "nextCard": "Sonraki soru",
+    "searchGoogle": "Google’da ara",
+    "shareCard": "Paylaş",
+    "bookmarkAdd": "Kaydet",
+    "bookmarkRemove": "Kaldır",
+    "bookmarkTitle": "Kaydedilen sorular",
+    "bookmarkEmpty": "Henüz kaydedilen soru yok. Karttaki yer imi simgesiyle cihazınızda saklayabilirsiniz.",
+    "bookmarkRemoveLabel": "Kaldır",
+    "bookmarkUndo": "Geri al",
+    "savedBookmark": "Yerel yer imlerine kaydedildi.",
+    "removedBookmark": "Yer imlerinden kaldırıldı.",
+    "prefsTitle": "Tercihler",
+    "deckLabel": "Kategori",
+    "cat_all": "Tümü (110)",
+    "cat_detachment": "Kendinden uzaklaşma",
+    "cat_decision": "Karar kaygısı",
+    "cat_boundary": "Sınırlar",
+    "cat_creative": "Yaratıcı tıkanıklık",
+    "cat_time": "Zaman perspektifi",
+    "soundLabel": "Kart sesi",
+    "soundOn": "Açık",
+    "soundOff": "Sessiz",
+    "bilingualLabel": "Metin dili",
+    "bilingualSingle": "Tek",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Sorular ve model notları İngilizce ve Geleneksel Çince hazırlanmıştır; arayüz 18 dili destekler.",
+    "guideTitle": "Kullanım",
+    "guideShuffle": "Sonraki soru ile 110 kartı (veya seçili kategoriyi) tekrar etmeden karıştırılmış sırayla okuyun.",
+    "guideBookmark": "Favori kartları köşedeki simgeyle kaydedin; tüm kayıtlar yalnızca bu cihazda kalır.",
+    "guideShare": "Paylaş seçeneği aynı kartı doğrudan açan #id bağlantısı oluşturur.",
+    "guideShortcuts": "Kısayollar: Boşluk / → / N sonraki, B yer imi, S paylaş, ? yardım, Esc kapat, Ctrl/⌘+S HTML kaydet.",
+    "guidePrivacy": "Hesap yok, veri gönderimi yok, harici CDN yok. Çevrimdışı çalışır.",
+    "otherApps": "TaiOne’ın diğer uygulamaları ↗",
+    "otherAppsAria": "TaiOne’ın diğer uygulamaları (yeni sekmede açılır)",
+    "copied": "Bağlantı kopyalandı.",
+    "shareFailed": "Kopyalanamadı. Adres çubuğundan kopyalayın.",
+    "cycleDone": "Deste tamamlandı — yeniden karıştırıldı.",
+    "errorFallback": "Beklenmeyen bir hata oluştu; kayıtlı sorularınız güvende.",
+    "errorReload": "Yenile",
+    "errorReset": "Ayarları sıfırla",
+    "pastTitle": "Sürüm geçmişi",
+    "pastCurrent": "Geçerli sürüm",
+    "pastHint": "Sabit bir sürümü ayrı ayarlarla yeni sekmede açın veya HTML dosyasını indirin. Mevcut uygulama değişmez.",
+    "openPast": "Aç",
+    "savePast": "İndir",
+    "pastAll": "Tüm sürümleri göster",
+    "pastLoading": "Yükleniyor…",
+    "pastEmpty": "Önceki sürüm yok.",
+    "pastUnavailable": "Bağlantınızı kontrol edip sürüm geçmişini yeniden açın.",
+    "language": "Dil",
+    "auto": "Otomatik",
+    "help": "Yardım",
+    "close": "Kapat",
+    "installApple": "Safari’de Paylaş → Ana Ekrana Ekle → Ekle’ye dokunun.",
+    "installAndroid": "Chrome’da ⋮ menüsünü açın, Yükle veya Ana ekrana ekle seçeneğini seçin ve talimatları izleyin.",
+    "download": "Çevrimdışı HTML indir",
+    "browserUpdates": "Tarayıcı sayfayı her açtığınızda güncellemeleri kontrol eder.",
+    "updates": "Yüklü uygulamayı güncellemek için “Güncellemeleri kontrol et ve yükle” seçeneğine dokunun. Yeni sürüm bir sonraki açılışta etkinleşir.",
+    "downloadHelp": "Geçerli sürümü çevrimdışı HTML olarak kaydeder. İndirme, yüklü uygulamayı güncellemez. Güncelledikten sonra dosyayı yeniden indirin.",
+    "fixedVersion": "HTML dosyası çevrimiçi olsa bile kendini otomatik güncellemez. Yeni sürüm için yeniden indirin.",
+    "author": "TaiOne, Tayvan anlamına gelen Taiwan gibi okunur. Bu küçük araçları beğenirseniz Tayvan’ı da biraz daha sevmenizi umarım.",
+    "feedback": "Sorun bildir / öneri / istek",
+    "clear": "Temizle",
+    "checkUpdate": "Güncellemeleri kontrol et ve yükle",
+    "checking": "Kontrol ediliyor…",
+    "latest": "Zaten güncel.",
+    "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
+    "updateFailed": "Güncellenemedi. Bağlantıyı kontrol edip tekrar deneyin."
+  },
+  "ar": {
+    "name": "العربية",
+    "appName": "سؤال آخر",
+    "appDesc": "بلا إجابات وبلا وعظ: 110 أسئلة دقيقة مرتبطة بأُطر نفسية وعقلية على بطاقة هادئة تعمل دون اتصال.",
+    "nextCard": "السؤال التالي",
+    "searchGoogle": "استكشف على Google",
+    "shareCard": "مشاركة السؤال",
+    "bookmarkAdd": "حفظ إشارة",
+    "bookmarkRemove": "إزالة الإشارة",
+    "bookmarkTitle": "الأسئلة المحفوظة",
+    "bookmarkEmpty": "لا توجد أسئلة محفوظة بعد. اضغط على أيقونة الإشارة لحفظها على هذا الجهاز.",
+    "bookmarkRemoveLabel": "إزالة",
+    "bookmarkUndo": "تراجع",
+    "savedBookmark": "تم الحفظ محلياً.",
+    "removedBookmark": "تمت الإزالة من المحفوظات.",
+    "prefsTitle": "التفضيلات",
+    "deckLabel": "التصنيف",
+    "cat_all": "الكل (110)",
+    "cat_detachment": "التجرّد الذاتي",
+    "cat_decision": "قلق القرار",
+    "cat_boundary": "الحدود",
+    "cat_creative": "انسداد الإبداع",
+    "cat_time": "منظور الوقت",
+    "soundLabel": "صوت البطاقة",
+    "soundOn": "مفعّل",
+    "soundOff": "صامت",
+    "bilingualLabel": "لغة السؤال",
+    "bilingualSingle": "واحدة",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "الأسئلة والمراجع متاحة بالإنجليزية والصينية التقليدية؛ والواجهة مترجمة إلى 18 لغة.",
+    "guideTitle": "طريقة الاستخدام",
+    "guideShuffle": "اضغط على السؤال التالي لتصفح جميع الأسئلة الـ 110 (أو تصنيف واحد) بترتيب عشوائي دون تكرار.",
+    "guideBookmark": "احفظ البطاقات المفضلة في زاوية البطاقة. تبقى جميع البيانات على جهازك فقط.",
+    "guideShare": "تنشئ المشاركة رابطاً يتضمن #id لفتح البطاقة نفسها مباشرة.",
+    "guideShortcuts": "الاختصارات: Space / → / N التالي، B حفظ، S مشاركة، ? مساعدة، Esc إغلاق، Ctrl/⌘+S تنزيل HTML.",
+    "guidePrivacy": "بلا حسابات، وبلا رفع بيانات، وبلا CDN خارجية. يعمل دون اتصال.",
+    "otherApps": "تطبيقات أخرى من TaiOne ↗",
+    "otherAppsAria": "تطبيقات أخرى من TaiOne (يفتح في تبويب جديد)",
+    "copied": "تم نسخ الرابط.",
+    "shareFailed": "تعذر النسخ. انسخ الرابط من شريط العنوان.",
+    "cycleDone": "انتهت المجموعة وتمت إعادة الخلط.",
+    "errorFallback": "حدث خطأ غير متوقع، لكن محفوظاتك ما زالت آمنة.",
+    "errorReload": "إعادة التحميل",
+    "errorReset": "إعادة ضبط الإعدادات",
+    "pastTitle": "سجل الإصدارات",
+    "pastCurrent": "الإصدار الحالي",
+    "pastHint": "افتح إصداراً ثابتاً في تبويب جديد بإعدادات منفصلة أو نزّل ملف HTML. يبقى تطبيقك الحالي كما هو.",
+    "openPast": "فتح",
+    "savePast": "تنزيل",
+    "pastAll": "عرض كل الإصدارات",
+    "pastLoading": "جارٍ التحميل…",
+    "pastEmpty": "لا توجد إصدارات سابقة متاحة.",
+    "pastUnavailable": "تحقق من الاتصال ثم أعد فتح سجل الإصدارات.",
+    "language": "اللغة",
+    "auto": "تلقائي",
+    "help": "مساعدة",
+    "close": "إغلاق",
+    "installApple": "في Safari اضغط مشاركة ← إضافة إلى الشاشة الرئيسية ← إضافة.",
+    "installAndroid": "في Chrome افتح القائمة ⋮ واختر التثبيت أو الإضافة إلى الشاشة الرئيسية ثم اتبع التعليمات.",
+    "download": "تنزيل ملف HTML للعمل دون اتصال",
+    "browserUpdates": "يتحقق المتصفح من التحديثات عند فتح هذه الصفحة.",
+    "updates": "لتحديث التطبيق المثبّت اضغط على «التحقق من التحديثات وتثبيتها». سيُطبّق التحديث عند الفتح التالي.",
+    "downloadHelp": "يحفظ الإصدار الحالي كملف HTML دون اتصال. لا يحدّث التنزيل التطبيق المثبّت. أعد التنزيل بعد التحديث.",
+    "fixedVersion": "لا يحدّث ملف HTML نفسه تلقائياً حتى عند الاتصال. نزّله مجدداً للحصول على إصدار أحدث.",
+    "author": "يُلفظ TaiOne بطريقة تشبه اسم تايوان. أتمنى أن تنال هذه الأدوات البسيطة إعجابك وأن تجعل تايوان أقرب إلى قلبك.",
+    "feedback": "إبلاغ عن مشكلة / اقتراح / طلب",
+    "clear": "مسح",
+    "checkUpdate": "التحقق من التحديثات وتثبيتها",
+    "checking": "جارٍ التحقق…",
+    "latest": "لديك أحدث إصدار بالفعل.",
+    "updated": "سيُطبّق التحديث عند فتح التطبيق في المرة القادمة.",
+    "updateFailed": "تعذر التحديث. تحقق من الاتصال وحاول مجدداً."
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "appName": "दूसरा सवाल",
+    "appDesc": "कोई जवाब नहीं, कोई उपदेश नहीं: मनोविज्ञान और निर्णय फ़्रेमवर्क के साथ 110 सटीक सवाल, ऑफ़लाइन उपयोग हेतु।",
+    "nextCard": "अगला सवाल",
+    "searchGoogle": "Google पर खोजें",
+    "shareCard": "साझा करें",
+    "bookmarkAdd": "बुकमार्क सहेजें",
+    "bookmarkRemove": "बुकमार्क हटाएँ",
+    "bookmarkTitle": "सहेजे गए सवाल",
+    "bookmarkEmpty": "अभी कोई सवाल सहेजा नहीं गया है। कार्ड के कोने में बुकमार्क आइकन दबाएँ।",
+    "bookmarkRemoveLabel": "हटाएँ",
+    "bookmarkUndo": "पूर्ववत करें",
+    "savedBookmark": "स्थानीय बुकमार्क में सहेजा गया।",
+    "removedBookmark": "बुकमार्क हटाया गया।",
+    "prefsTitle": "प्राथमिकताएँ",
+    "deckLabel": "श्रेणी",
+    "cat_all": "सभी (110)",
+    "cat_detachment": "स्वयं से दूरी",
+    "cat_decision": "निर्णय चिंता",
+    "cat_boundary": "सीमाएँ",
+    "cat_creative": "रचनात्मक अवरोध",
+    "cat_time": "समय दृष्टि",
+    "soundLabel": "कार्ड ध्वनि",
+    "soundOn": "चालू",
+    "soundOff": "बंद",
+    "bilingualLabel": "प्रश्न भाषा",
+    "bilingualSingle": "एकल",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "सवाल और फ़्रेमवर्क नोट्स अंग्रेज़ी और पारंपरिक चीनी में हैं; इंटरफ़ेस 18 भाषाओं में उपलब्ध है।",
+    "guideTitle": "उपयोग कैसे करें",
+    "guideShuffle": "‘अगला सवाल’ दबाकर सभी 110 सवाल (या एक श्रेणी) बिना दोहराव के फेरबदल क्रम में देखें।",
+    "guideBookmark": "कार्ड के कोने से पसंदीदा सहेजें। सब कुछ केवल आपके डिवाइस पर रहता है।",
+    "guideShare": "साझा करें बटन #id लिंक बनाता है जो सीधे उसी कार्ड को खोलता है।",
+    "guideShortcuts": "शॉर्टकट: Space / → / N अगला, B बुकमार्क, S शेयर, ? मदद, Esc बंद, Ctrl/⌘+S HTML सहेजें।",
+    "guidePrivacy": "कोई खाता नहीं, कोई डेटा अपलोड नहीं, कोई बाहरी CDN नहीं। ऑफ़लाइन काम करता है।",
+    "otherApps": "TaiOne के अन्य ऐप देखें ↗",
+    "otherAppsAria": "TaiOne के अन्य ऐप देखें (नए टैब में खुलता है)",
+    "copied": "लिंक कॉपी हो गया।",
+    "shareFailed": "कॉपी नहीं हो सका। पता बार से लिंक कॉपी करें।",
+    "cycleDone": "डेक पूरा हुआ — फिर से मिला दिया गया।",
+    "errorFallback": "अनपेक्षित त्रुटि हुई, लेकिन आपके सहेजे गए सवाल सुरक्षित हैं।",
+    "errorReload": "पुनः लोड करें",
+    "errorReset": "सेटिंग्स रीसेट करें",
+    "pastTitle": "संस्करण इतिहास",
+    "pastCurrent": "वर्तमान संस्करण",
+    "pastHint": "किसी स्थिर पुराने संस्करण को अलग सेटिंग के साथ नए टैब में खोलें या HTML डाउनलोड करें। वर्तमान ऐप नहीं बदलेगा।",
+    "openPast": "खोलें",
+    "savePast": "डाउनलोड करें",
+    "pastAll": "सभी संस्करण दिखाएँ",
+    "pastLoading": "लोड हो रहा है…",
+    "pastEmpty": "कोई पुराना संस्करण उपलब्ध नहीं है।",
+    "pastUnavailable": "इंटरनेट जाँचें और इतिहास फिर से खोलें।",
+    "language": "भाषा",
+    "auto": "स्वचालित",
+    "help": "सहायता",
+    "close": "बंद करें",
+    "installApple": "Safari में शेयर → होम स्क्रीन पर जोड़ें → जोड़ें पर टैप करें।",
+    "installAndroid": "Chrome में ⋮ मेनू खोलें, इंस्टॉल करें या होम स्क्रीन में जोड़ें चुनें और निर्देशों का पालन करें।",
+    "download": "ऑफ़लाइन HTML डाउनलोड करें",
+    "browserUpdates": "ब्राउज़र हर बार खुलने पर अपडेट जाँचता है।",
+    "updates": "इंस्टॉल ऐप को अपडेट करने के लिए “अपडेट जाँचें और इंस्टॉल करें” चुनें। नया संस्करण अगली बार खुलने पर लागू होगा।",
+    "downloadHelp": "वर्तमान संस्करण को ऑफ़लाइन HTML के रूप में सहेजता है। इससे इंस्टॉल ऐप अपडेट नहीं होता। अपडेट के बाद फिर से डाउनलोड करें।",
+    "fixedVersion": "HTML फ़ाइल ऑनलाइन होने पर भी अपने-आप अपडेट नहीं होती। नए संस्करण के लिए फिर से डाउनलोड करें।",
+    "author": "TaiOne का उच्चारण Taiwan जैसा है। अगर ये छोटे उपकरण आपको पसंद आएँ, तो आशा है आपको ताइवान भी थोड़ा और अच्छा लगेगा।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / अनुरोध",
+    "clear": "हटाएँ",
+    "checkUpdate": "अपडेट जाँचें और इंस्टॉल करें",
+    "checking": "जाँचा जा रहा है…",
+    "latest": "यह नवीनतम संस्करण है।",
+    "updated": "नया संस्करण अगली बार खोलने पर लागू होगा।",
+    "updateFailed": "अपडेट विफल रहा। कनेक्शन जाँचें और फिर प्रयास करें।"
+  },
+  "bn": {
+    "name": "বাংলা",
+    "appName": "অন্য প্রশ্ন",
+    "appDesc": "কোনো উত্তর বা উপদেশ নয়: মনোবিজ্ঞান ও সিদ্ধান্ত কাঠামোসহ ১১০টি তীক্ষ্ণ প্রশ্ন, অফলাইনে ব্যবহারযোগ্য।",
+    "nextCard": "পরের প্রশ্ন",
+    "searchGoogle": "Google-এ খুঁজুন",
+    "shareCard": "শেয়ার করুন",
+    "bookmarkAdd": "বুকমার্ক করুন",
+    "bookmarkRemove": "বুকমার্ক সরান",
+    "bookmarkTitle": "সংরক্ষিত প্রশ্ন",
+    "bookmarkEmpty": "এখনো কোনো প্রশ্ন সংরক্ষিত নেই। কার্ডের কোণে বুকমার্ক আইকনে ট্যাপ করুন।",
+    "bookmarkRemoveLabel": "সরান",
+    "bookmarkUndo": "পূর্বাবস্থায় ফেরান",
+    "savedBookmark": "লোকাল বুকমার্কে সংরক্ষিত হয়েছে।",
+    "removedBookmark": "বুকমার্ক থেকে সরানো হয়েছে।",
+    "prefsTitle": "পছন্দসমূহ",
+    "deckLabel": "বিভাগ",
+    "cat_all": "সব (110)",
+    "cat_detachment": "আত্ম-দূরত্ব",
+    "cat_decision": "সিদ্ধান্তের উদ্বেগ",
+    "cat_boundary": "সীমানা",
+    "cat_creative": "সৃজনশীল জট",
+    "cat_time": "সময়ের দৃষ্টিভঙ্গি",
+    "soundLabel": "কার্ডের শব্দ",
+    "soundOn": "চালু",
+    "soundOff": "বন্ধ",
+    "bilingualLabel": "প্রশ্নের ভাষা",
+    "bilingualSingle": "একক",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "প্রশ্ন ও কাঠামোর নোট ইংরেজি এবং ঐতিহ্যবাহী চীনা ভাষায় দেওয়া; ইন্টারফেস ১৮টি ভাষা সমর্থন করে।",
+    "guideTitle": "ব্যবহারবিধি",
+    "guideShuffle": "‘পরের প্রশ্ন’ চেপে ১১০টি প্রশ্ন (বা একটি বিভাগ) পুনরাবৃত্তি ছাড়াই এলোমেলো ক্রমে পড়ুন।",
+    "guideBookmark": "কার্ডের কোণ থেকে প্রিয় প্রশ্ন সংরক্ষণ করুন। সবকিছু কেবল এই ডিভাইসেই থাকে।",
+    "guideShare": "শেয়ার বাটন #id লিংক তৈরি করে যা সরাসরি একই কার্ড খোলে।",
+    "guideShortcuts": "শর্টকাট: Space / → / N পরেরটি, B বুকমার্ক, S শেয়ার, ? সাহায্য, Esc বন্ধ, Ctrl/⌘+S HTML সংরক্ষণ।",
+    "guidePrivacy": "অ্যাকাউন্ট নেই, ডেটা আপলোড নেই, বাহ্যিক CDN নেই। অফলাইনে কাজ করে।",
+    "otherApps": "TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗",
+    "otherAppsAria": "TaiOne-এর অন্যান্য অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)",
+    "copied": "লিংক কপি হয়েছে।",
+    "shareFailed": "কপি করা যায়নি। অ্যাড্রেস বার থেকে কপি করুন।",
+    "cycleDone": "সব কার্ড শেষ — আবার সাজানো হয়েছে।",
+    "errorFallback": "অপ্রত্যাশিত ত্রুটি হয়েছে, তবে আপনার সংরক্ষিত প্রশ্ন নিরাপদ আছে।",
+    "errorReload": "পুনরায় লোড করুন",
+    "errorReset": "সেটিংস রিসেট করুন",
+    "pastTitle": "সংস্করণ ইতিহাস",
+    "pastCurrent": "বর্তমান সংস্করণ",
+    "pastHint": "আলাদা সেটিংসসহ নতুন ট্যাবে স্থির পুরনো সংস্করণ খুলুন বা HTML ডাউনলোড করুন। বর্তমান অ্যাপ অপরিবর্তিত থাকে।",
+    "openPast": "খুলুন",
+    "savePast": "ডাউনলোড",
+    "pastAll": "সব সংস্করণ দেখান",
+    "pastLoading": "লোড হচ্ছে…",
+    "pastEmpty": "কোনো আগের সংস্করণ নেই।",
+    "pastUnavailable": "সংযোগ পরীক্ষা করে আবার খুলুন।",
+    "language": "ভাষা",
+    "auto": "স্বয়ংক্রিয়",
+    "help": "সহায়তা",
+    "close": "বন্ধ করুন",
+    "installApple": "Safari-এ শেয়ার → হোম স্ক্রিনে যোগ করুন → যোগ করুন ট্যাপ করুন।",
+    "installAndroid": "Chrome-এ ⋮ মেনু খুলে ইনস্টল বা হোম স্ক্রিনে যোগ করুন নির্বাচন করুন এবং নির্দেশনা অনুসরণ করুন।",
+    "download": "অফলাইন HTML ডাউনলোড করুন",
+    "browserUpdates": "ব্রাউজার প্রতিবার খোলার সময় আপডেট পরীক্ষা করে।",
+    "updates": "ইনস্টল করা অ্যাপ আপডেট করতে “আপডেট পরীক্ষা করে ইনস্টল করুন” নির্বাচন করুন। পরের বার খোলার সময় নতুন সংস্করণ চালু হবে।",
+    "downloadHelp": "বর্তমান সংস্করণকে অফলাইন HTML হিসেবে সংরক্ষণ করে। এতে ইনস্টল করা অ্যাপ আপডেট হয় না। আপডেটের পর আবার ডাউনলোড করুন।",
+    "fixedVersion": "অনলাইনে থাকলেও HTML ফাইল নিজে থেকে আপডেট হয় না। নতুন সংস্করণের জন্য আবার ডাউনলোড করুন।",
+    "author": "TaiOne-এর উচ্চারণ Taiwan-এর মতো। এই ছোট টুলগুলো ভালো লাগলে আশা করি তাইওয়ানকেও আরেকটু ভালো লাগবে।",
+    "feedback": "সমস্যা জানান / পরামর্শ / অনুরোধ",
+    "clear": "মুছুন",
+    "checkUpdate": "আপডেট পরীক্ষা করে ইনস্টল করুন",
+    "checking": "পরীক্ষা হচ্ছে…",
+    "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
+    "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
+    "updateFailed": "আপডেট ব্যর্থ হয়েছে। সংযোগ দেখে আবার চেষ্টা করুন।"
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "appName": "Tanya Ulang",
+    "appDesc": "Tanpa jawaban dan tanpa ceramah: 110 pertanyaan tajam berbasis kerangka psikologi dan keputusan, siap offline.",
+    "nextCard": "Pertanyaan berikutnya",
+    "searchGoogle": "Telusuri di Google",
+    "shareCard": "Bagikan",
+    "bookmarkAdd": "Simpan markah",
+    "bookmarkRemove": "Hapus markah",
+    "bookmarkTitle": "Pertanyaan tersimpan",
+    "bookmarkEmpty": "Belum ada yang disimpan. Ketuk ikon markah di sudut kartu untuk menyimpan secara lokal.",
+    "bookmarkRemoveLabel": "Hapus",
+    "bookmarkUndo": "Urungkan",
+    "savedBookmark": "Tersimpan di markah lokal.",
+    "removedBookmark": "Dihapus dari markah.",
+    "prefsTitle": "Preferensi",
+    "deckLabel": "Kategori",
+    "cat_all": "Semua (110)",
+    "cat_detachment": "Jarak diri",
+    "cat_decision": "Keputusan",
+    "cat_boundary": "Batasan",
+    "cat_creative": "Buntu kreatif",
+    "cat_time": "Perspektif waktu",
+    "soundLabel": "Suara kartu",
+    "soundOn": "Aktif",
+    "soundOff": "Senyap",
+    "bilingualLabel": "Bahasa teks",
+    "bilingualSingle": "Tunggal",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Pertanyaan dan catatan kerangka ditulis dalam bahasa Inggris dan Mandarin Tradisional; antarmuka mendukung 18 bahasa.",
+    "guideTitle": "Cara pakai",
+    "guideShuffle": "Ketuk Pertanyaan berikutnya untuk membaca 110 kartu (atau satu kategori) secara acak tanpa pengulangan.",
+    "guideBookmark": "Simpan favorit di sudut kartu. Semua data hanya tersimpan di perangkat ini.",
+    "guideShare": "Bagikan membuat tautan #id yang langsung membuka kartu yang sama.",
+    "guideShortcuts": "Pintasan: Space / → / N berikutnya, B markah, S bagikan, ? bantuan, Esc tutup, Ctrl/⌘+S simpan HTML.",
+    "guidePrivacy": "Tanpa akun, tanpa unggah data, tanpa CDN eksternal. Berfungsi offline.",
+    "otherApps": "Lihat aplikasi TaiOne lainnya ↗",
+    "otherAppsAria": "Lihat aplikasi TaiOne lainnya (tab baru)",
+    "copied": "Tautan disalin.",
+    "shareFailed": "Gagal menyalin. Salin alamat dari bilah browser.",
+    "cycleDone": "Dek selesai — diacak kembali.",
+    "errorFallback": "Terjadi kesalahan tak terduga, namun markah Anda tetap aman.",
+    "errorReload": "Muat ulang",
+    "errorReset": "Atur ulang setelan",
+    "pastTitle": "Riwayat versi",
+    "pastCurrent": "Versi saat ini",
+    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh berkas HTML. Aplikasi saat ini tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Unduh",
+    "pastAll": "Tampilkan semua versi",
+    "pastLoading": "Memuat…",
+    "pastEmpty": "Belum ada versi sebelumnya.",
+    "pastUnavailable": "Periksa koneksi lalu buka kembali riwayat versi.",
+    "language": "Bahasa",
+    "auto": "Otomatis",
+    "help": "Bantuan",
+    "close": "Tutup",
+    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
+    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuk.",
+    "download": "Unduh HTML offline",
+    "browserUpdates": "Browser memeriksa pembaruan setiap kali halaman dibuka.",
+    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan pasang pembaruan”. Versi baru aktif saat aplikasi dibuka kembali.",
+    "downloadHelp": "Menyimpan versi ini sebagai HTML offline tanpa memperbarui aplikasi terinstal. Unduh ulang setelah pembaruan.",
+    "fixedVersion": "Berkas HTML tidak pernah memperbarui dirinya sendiri, bahkan saat daring. Unduh ulang untuk versi terbaru.",
+    "author": "TaiOne terdengar seperti Taiwan. Jika alat kecil ini terasa membantu, semoga Anda juga makin menyukai Taiwan.",
+    "feedback": "Laporkan masalah / saran / ide",
+    "clear": "Hapus",
+    "checkUpdate": "Periksa dan pasang pembaruan",
+    "checking": "Memeriksa…",
+    "latest": "Sudah versi terbaru.",
+    "updated": "Pembaruan berlaku saat aplikasi dibuka berikutnya.",
+    "updateFailed": "Pembaruan gagal. Periksa koneksi lalu coba lagi."
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "appName": "Hỏi Cách Khác",
+    "appDesc": "Không đáp án, không giảng giải: 110 câu hỏi sắc gọn gắn với khung tâm lý và ra quyết định, chạy ngoại tuyến.",
+    "nextCard": "Câu tiếp theo",
+    "searchGoogle": "Tìm trên Google",
+    "shareCard": "Chia sẻ",
+    "bookmarkAdd": "Lưu dấu trang",
+    "bookmarkRemove": "Bỏ lưu",
+    "bookmarkTitle": "Câu hỏi đã lưu",
+    "bookmarkEmpty": "Chưa có mục nào được lưu. Chạm vào biểu tượng dấu trang trên thẻ để lưu cục bộ.",
+    "bookmarkRemoveLabel": "Xóa",
+    "bookmarkUndo": "Hoàn tác",
+    "savedBookmark": "Đã lưu vào dấu trang cục bộ.",
+    "removedBookmark": "Đã xóa khỏi dấu trang.",
+    "prefsTitle": "Tùy chọn",
+    "deckLabel": "Danh mục",
+    "cat_all": "Tất cả (110)",
+    "cat_detachment": "Tách mình",
+    "cat_decision": "Quyết định",
+    "cat_boundary": "Ranh giới",
+    "cat_creative": "Bí ý tưởng",
+    "cat_time": "Thời gian",
+    "soundLabel": "Âm thẻ giấy",
+    "soundOn": "Bật",
+    "soundOff": "Tắt",
+    "bilingualLabel": "Ngôn ngữ câu hỏi",
+    "bilingualSingle": "Đơn ngữ",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "Câu hỏi và ghi chú khung tư duy được biên soạn bằng tiếng Anh và tiếng Trung phồn thể; giao diện hỗ trợ 18 ngôn ngữ.",
+    "guideTitle": "Cách sử dụng",
+    "guideShuffle": "Nhấn Câu tiếp theo để xem ngẫu nhiên cả 110 thẻ (hoặc một danh mục) không lặp lại.",
+    "guideBookmark": "Lưu thẻ yêu thích ở góc thẻ. Mọi dữ liệu chỉ nằm trên thiết bị này.",
+    "guideShare": "Chia sẻ tạo liên kết #id mở trực tiếp đúng thẻ này.",
+    "guideShortcuts": "Phím tắt: Space / → / N tiếp, B lưu, S chia sẻ, ? hướng dẫn, Esc đóng, Ctrl/⌘+S lưu HTML.",
+    "guidePrivacy": "Không tài khoản, không gửi dữ liệu, không CDN ngoài. Dùng được khi ngoại tuyến.",
+    "otherApps": "Xem ứng dụng khác của TaiOne ↗",
+    "otherAppsAria": "Xem ứng dụng khác của TaiOne (tab mới)",
+    "copied": "Đã sao chép liên kết.",
+    "shareFailed": "Không thể sao chép. Hãy sao chép từ thanh địa chỉ.",
+    "cycleDone": "Đã hết bộ — đã xáo lại.",
+    "errorFallback": "Đã xảy ra lỗi ngoài ý muốn, nhưng dữ liệu đã lưu vẫn an toàn.",
+    "errorReload": "Tải lại",
+    "errorReset": "Đặt lại cài đặt",
+    "pastTitle": "Lịch sử phiên bản",
+    "pastCurrent": "Phiên bản hiện tại",
+    "pastHint": "Mở phiên bản cố định ở thẻ mới với cài đặt riêng hoặc tải tệp HTML. Ứng dụng hiện tại không thay đổi.",
+    "openPast": "Mở",
+    "savePast": "Tải xuống",
+    "pastAll": "Hiện tất cả phiên bản",
+    "pastLoading": "Đang tải…",
+    "pastEmpty": "Chưa có phiên bản cũ nào.",
+    "pastUnavailable": "Kiểm tra mạng rồi mở lại lịch sử phiên bản.",
+    "language": "Ngôn ngữ",
+    "auto": "Tự động",
+    "help": "Hướng dẫn",
+    "close": "Đóng",
+    "installApple": "Trong Safari, chạm Chia sẻ → Thêm vào Màn hình chính → Thêm.",
+    "installAndroid": "Trong Chrome, mở menu ⋮, chọn Cài đặt hoặc Thêm vào màn hình chính rồi làm theo hướng dẫn.",
+    "download": "Tải HTML ngoại tuyến",
+    "browserUpdates": "Trình duyệt kiểm tra cập nhật mỗi khi mở trang.",
+    "updates": "Để cập nhật ứng dụng đã cài, chọn “Kiểm tra và cài đặt cập nhật”. Phiên bản mới có hiệu lực vào lần mở tiếp theo.",
+    "downloadHelp": "Lưu phiên bản hiện tại thành tệp HTML ngoại tuyến. Việc tải không cập nhật ứng dụng đã cài. Hãy tải lại sau khi cập nhật.",
+    "fixedVersion": "Tệp HTML không tự cập nhật ngay cả khi có mạng. Tải lại để có phiên bản mới.",
+    "author": "TaiOne nghe gần giống Taiwan. Nếu bạn thích những công cụ nhỏ này, mong bạn cũng thêm yêu Đài Loan một chút.",
+    "feedback": "Báo lỗi / góp ý / đề xuất",
+    "clear": "Xóa",
+    "checkUpdate": "Kiểm tra và cài đặt cập nhật",
+    "checking": "Đang kiểm tra…",
+    "latest": "Bạn đang dùng bản mới nhất.",
+    "updated": "Bản cập nhật sẽ áp dụng ở lần mở tiếp theo.",
+    "updateFailed": "Cập nhật thất bại. Kiểm tra kết nối và thử lại."
+  },
+  "th": {
+    "name": "ไทย",
+    "appName": "ถามมุมใหม่",
+    "appDesc": "ไม่มีคำตอบ ไม่มีคำสั่งสอน: 110 คำถามคมชัดพร้อมกรอบจิตวิทยาและการตัดสินใจ ใช้ออฟไลน์ได้เต็มที่",
+    "nextCard": "คำถามถัดไป",
+    "searchGoogle": "ค้นหาใน Google",
+    "shareCard": "แชร์",
+    "bookmarkAdd": "บันทึกบุ๊กมาร์ก",
+    "bookmarkRemove": "ลบบุ๊กมาร์ก",
+    "bookmarkTitle": "คำถามที่บันทึกไว้",
+    "bookmarkEmpty": "ยังไม่มีรายการที่บันทึก แตะไอคอนบุ๊กมาร์กมุมการ์ดเพื่อเก็บไว้ในเครื่องนี้",
+    "bookmarkRemoveLabel": "ลบ",
+    "bookmarkUndo": "เลิกทำ",
+    "savedBookmark": "บันทึกไว้ในเครื่องแล้ว",
+    "removedBookmark": "ลบบุ๊กมาร์กแล้ว",
+    "prefsTitle": "การตั้งค่า",
+    "deckLabel": "หมวดหมู่",
+    "cat_all": "ทั้งหมด (110)",
+    "cat_detachment": "ถอยห่างจากตนเอง",
+    "cat_decision": "การตัดสินใจ",
+    "cat_boundary": "ขอบเขตความสัมพันธ์",
+    "cat_creative": "ทางตันสร้างสรรค์",
+    "cat_time": "มุมมองเวลา",
+    "soundLabel": "เสียงพลิกการ์ด",
+    "soundOn": "เปิด",
+    "soundOff": "ปิด",
+    "bilingualLabel": "ภาษาคำถาม",
+    "bilingualSingle": "ภาษาเดียว",
+    "bilingualBoth": "EN + 繁中",
+    "glossNote": "คำถามและกรอบแนวคิดจัดทำเป็นภาษาอังกฤษและจีนตัวเต็ม ส่วนหน้าจอใช้งานรองรับ 18 ภาษา",
+    "guideTitle": "วิธีใช้",
+    "guideShuffle": "กดคำถามถัดไปเพื่อเปิดดูทั้งหมด 110 ใบ (หรือเฉพาะหมวด) แบบสุ่มไม่ซ้ำกัน",
+    "guideBookmark": "บันทึกการ์ดที่ชอบได้จากมุมการ์ด ข้อมูลทั้งหมดเก็บไว้บนเครื่องนี้เท่านั้น",
+    "guideShare": "ปุ่มแชร์จะสร้างลิงก์ #id เพื่อเปิดการ์ดใบเดียวกันโดยตรง",
+    "guideShortcuts": "ปุ่มลัด: Space / → / N ถัดไป, B บันทึก, S แชร์, ? ช่วยเหลือ, Esc ปิด, Ctrl/⌘+S บันทึก HTML",
+    "guidePrivacy": "ไม่ต้องมีบัญชี ไม่อัปโหลดข้อมูล ไม่มี CDN ภายนอก ใช้งานออฟไลน์ได้",
+    "otherApps": "ดูแอปอื่นของ TaiOne ↗",
+    "otherAppsAria": "ดูแอปอื่นของ TaiOne (เปิดแท็บใหม่)",
+    "copied": "คัดลอกลิงก์แล้ว",
+    "shareFailed": "คัดลอกไม่สำเร็จ โปรดคัดลอกจากแถบที่อยู่",
+    "cycleDone": "ครบทั้งสำรับแล้ว — สับใหม่เรียบร้อย",
+    "errorFallback": "เกิดข้อผิดพลาดที่ไม่คาดคิด แต่ข้อมูลที่บันทึกไว้ยังปลอดภัย",
+    "errorReload": "โหลดใหม่",
+    "errorReset": "รีเซ็ตการตั้งค่า",
+    "pastTitle": "ประวัติเวอร์ชัน",
+    "pastCurrent": "เวอร์ชันปัจจุบัน",
+    "pastHint": "เปิดเวอร์ชันเก่าที่ไม่อัปเดตอัตโนมัติในแท็บใหม่โดยแยกการตั้งค่า หรือดาวน์โหลดไฟล์ HTML เวอร์ชันปัจจุบันจะไม่เปลี่ยนแปลง",
+    "openPast": "เปิด",
+    "savePast": "ดาวน์โหลด",
+    "pastAll": "แสดงทุกเวอร์ชัน",
+    "pastLoading": "กำลังโหลด…",
+    "pastEmpty": "ไม่มีเวอร์ชันเก่าให้ใช้",
+    "pastUnavailable": "ตรวจสอบการเชื่อมต่อแล้วเปิดประวัติเวอร์ชันอีกครั้ง",
+    "language": "ภาษา",
+    "auto": "อัตโนมัติ",
+    "help": "วิธีใช้",
+    "close": "ปิด",
+    "installApple": "ใน Safari แตะแชร์ → เพิ่มไปยังหน้าจอโฮม → เพิ่ม",
+    "installAndroid": "ใน Chrome ให้เปิดเมนู ⋮ เลือกติดตั้งหรือเพิ่มลงในหน้าจอหลัก แล้วทำตามคำแนะนำ",
+    "download": "ดาวน์โหลด HTML สำหรับใช้ออฟไลน์",
+    "browserUpdates": "เบราว์เซอร์จะตรวจสอบการอัปเดตทุกครั้งที่เปิด",
+    "updates": "หากต้องการอัปเดตแอปที่ติดตั้ง ให้เลือก “ตรวจสอบและติดตั้งการอัปเดต” เวอร์ชันใหม่จะมีผลเมื่อเปิดครั้งถัดไป",
+    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์ การดาวน์โหลดจะไม่อัปเดตแอปที่ติดตั้ง โปรดดาวน์โหลดไฟล์อีกครั้งหลังอัปเดต",
+    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตอัตโนมัติแม้จะเชื่อมต่ออินเทอร์เน็ต หากต้องการเวอร์ชันใหม่ ให้ดาวน์โหลดอีกครั้ง",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่",
+    "clear": "ล้าง",
+    "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต",
+    "checking": "กำลังตรวจสอบ…",
+    "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
+    "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Curated deck of 110 sharp, non-preachy reframing questions across five categories:
+// detachment (22), decision (22), boundary (22), creative (22), time (22).
+// Every question pairs with a verifiable psychology, philosophy, or decision-making framework.
+// No answers, no lectures, no platitudes — only questions that pivot a stuck mind.
+const REFRAME_PROMPTS = [
+  // --- 1. 自我抽離 / Self-Detachment (22) ---
+  {
+    id: 'friend-advice',
+    category: 'detachment',
+    prompt: {
+      zh: '如果完全相同的處境發生在你最信任的朋友身上，你第一句會問對方什麼？',
+      en: 'If your most trusted friend described this exact situation to you, what is the first question you would ask them?'
+    },
+    frame: { zh: '自我抽離 / 所羅門悖論', en: 'Self-Distancing / Solomon’s Paradox' },
+    source: { zh: 'Igor Grossmann & Ethan Kross, 2014', en: 'Igor Grossmann & Ethan Kross, 2014' },
+    query: '"Solomon\'s paradox" self-distancing Grossmann Kross psychology'
+  },
+  {
+    id: 'third-person-fact',
+    category: 'detachment',
+    prompt: {
+      zh: '把這件事改寫成第三人稱的兩句話，且拿掉所有形容詞，還剩下什麼事實？',
+      en: 'Rewrite what happened in two sentences using third-person pronouns and zero adjectives. What facts remain?'
+    },
+    frame: { zh: '抽離式自我對話', en: 'Distanced Self-Talk' },
+    source: { zh: 'Ethan Kross et al., 2014', en: 'Ethan Kross et al., 2014' },
+    query: '"distanced self-talk" Ethan Kross psychology'
+  },
+  {
+    id: 'courtroom-evidence',
+    category: 'detachment',
+    prompt: {
+      zh: '你現在最篤定的那個壞結論，能通過法庭的「客觀證據」標準嗎？',
+      en: 'Would the worst conclusion you are certain of right now survive as admissible evidence in a courtroom?'
+    },
+    frame: { zh: '蘇格拉底提問法', en: 'Socratic Questioning' },
+    source: { zh: '古希臘哲學／認知行為治療', en: 'Classical philosophy / CBT' },
+    query: '"Socratic questioning" cognitive behavioral therapy evidence'
+  },
+  {
+    id: 'thought-vs-event',
+    category: 'detachment',
+    prompt: {
+      zh: '你正在回應眼前真正發生的事，還是在回應腦中剛播完的一段預測影片？',
+      en: 'Are you reacting to an event that actually happened, or to a trailer your mind just played?'
+    },
+    frame: { zh: '認知解離', en: 'Cognitive Defusion' },
+    source: { zh: '接納與承諾治療（ACT）, Steven Hayes', en: 'Acceptance & Commitment Therapy (ACT), Steven Hayes' },
+    query: '"cognitive defusion" ACT Steven Hayes'
+  },
+  {
+    id: 'label-emotion',
+    category: 'detachment',
+    prompt: {
+      zh: '如果不能用「很煩」或「好累」，此刻最精準的兩個情緒名詞是什麼？',
+      en: 'Without using “stressed” or “tired,” which two exact emotion nouns describe right now?'
+    },
+    frame: { zh: '情緒標記 / 情緒顆粒度', en: 'Affect Labeling / Emotional Granularity' },
+    source: { zh: 'Matthew Lieberman, 2007；Lisa Feldman Barrett', en: 'Matthew Lieberman, 2007; Lisa Feldman Barrett' },
+    query: '"affect labeling" "emotional granularity" Lieberman Barrett'
+  },
+  {
+    id: 'spotlight-count',
+    category: 'detachment',
+    prompt: {
+      zh: '你以為大家都在記住你的那次失誤——上週別人犯的類似失誤，你還記得幾件？',
+      en: 'You assume everyone remembers your slip-up. How many similar slip-ups by other people from last week can you recall?'
+    },
+    frame: { zh: '聚光燈效應', en: 'Spotlight Effect' },
+    source: { zh: 'Thomas Gilovich et al., 2000', en: 'Thomas Gilovich et al., 2000' },
+    query: '"spotlight effect" Thomas Gilovich psychology'
+  },
+  {
+    id: 'control-circle',
+    category: 'detachment',
+    prompt: {
+      zh: '此刻消耗你最多力氣的那一塊，究竟落在「你能行動」還是「只能承受」的區域？',
+      en: 'The part draining the most energy right now — is it in the column of things you can act on, or things you cannot?'
+    },
+    frame: { zh: '控制二分法', en: 'Dichotomy of Control' },
+    source: { zh: '愛比克泰德（Epictetus），斯多葛學派', en: 'Epictetus, Stoic philosophy' },
+    query: '"dichotomy of control" Epictetus Stoicism'
+  },
+  {
+    id: 'middle-ground',
+    category: 'detachment',
+    prompt: {
+      zh: '除了「全對」和「全毀」，還有哪三種平淡無奇的中間結果？',
+      en: 'Between total success and total ruin, what are three unremarkable middle outcomes?'
+    },
+    frame: { zh: '非黑即白思維覺察', en: 'All-or-Nothing Thinking Check' },
+    source: { zh: 'Aaron Beck / David Burns, 認知扭曲清單', en: 'Aaron Beck / David Burns, cognitive distortions' },
+    query: '"all-or-nothing thinking" cognitive distortion CBT'
+  },
+  {
+    id: 'camera-test',
+    category: 'detachment',
+    prompt: {
+      zh: '如果牆上有台沒有配音的監視器，它剛才到底拍到了什麼，沒拍到什麼？',
+      en: 'If a silent security camera recorded that moment, what did it actually capture — and what did it not?'
+    },
+    frame: { zh: '客觀觀察者視角', en: 'Fly-on-the-Wall / Objective Observer' },
+    source: { zh: '正念與認知行為治療技術', en: 'Mindfulness & CBT practice' },
+    query: '"cognitive reappraisal" objective observer camera test'
+  },
+  {
+    id: 'double-standard',
+    category: 'detachment',
+    prompt: {
+      zh: '你對自己開出的這張罰單，套用在任何一個同行或家人身上合理嗎？',
+      en: 'If you issued this exact penalty to a colleague or sibling for the same mistake, would you call it fair?'
+    },
+    frame: { zh: '雙重標準檢驗法', en: 'Double-Standard Technique' },
+    source: { zh: 'David Burns, 《Feeling Good》', en: 'David Burns, Feeling Good' },
+    query: '"double-standard technique" David Burns CBT'
+  },
+  {
+    id: 'body-vs-story',
+    category: 'detachment',
+    prompt: {
+      zh: '拿掉腦中的劇情，只看你的肩膀、呼吸與胃——它們現在在報警，還是只是緊繃？',
+      en: 'Strip away the storyline. Checking only your shoulders, breath, and jaw: is there an active emergency, or just tension?'
+    },
+    frame: { zh: '內感受覺察 / 身體掃描', en: 'Interoceptive Awareness' },
+    source: { zh: '神經科學與正念減壓（MBSR）', en: 'Neuroscience & MBSR' },
+    query: '"interoceptive awareness" stress regulation psychology'
+  },
+  {
+    id: 'attribution-swap',
+    category: 'detachment',
+    prompt: {
+      zh: '如果對方今天表現糟糕是因為情境壓力而不是針對你，你的整個故事會怎麼改寫？',
+      en: 'If their poor reaction came from situational pressure rather than your worth, how does the story change?'
+    },
+    frame: { zh: '基本歸因謬誤', en: 'Fundamental Attribution Error' },
+    source: { zh: 'Lee Ross, 1977', en: 'Lee Ross, 1977' },
+    query: '"fundamental attribution error" Lee Ross'
+  },
+  {
+    id: 'reappraisal-angle',
+    category: 'detachment',
+    prompt: {
+      zh: '在同一組客觀事實下，一個不帶惡意的解釋會長什麼樣子？',
+      en: 'Keeping every objective fact intact, what does a plausible explanation without malice look like?'
+    },
+    frame: { zh: '認知重評', en: 'Cognitive Reappraisal' },
+    source: { zh: 'James Gross, 情緒調節模型', en: 'James Gross, emotion regulation model' },
+    query: '"cognitive reappraisal" James Gross emotion regulation'
+  },
+  {
+    id: 'impostor-ledger',
+    category: 'detachment',
+    prompt: {
+      zh: '你正在害怕別人發現「你沒那麼厲害」，還是你剛踏進一個本來就需要邊學邊做的領域？',
+      en: 'Are you hiding incompetence, or simply operating in territory that requires learning as you go?'
+    },
+    frame: { zh: '冒牌者現象檢驗', en: 'Impostor Phenomenon Check' },
+    source: { zh: 'Pauline Clance & Suzanne Imes, 1978', en: 'Pauline Clance & Suzanne Imes, 1978' },
+    query: '"impostor phenomenon" Clance Imes 1978'
+  },
+  {
+    id: 'confirmation-flip',
+    category: 'detachment',
+    prompt: {
+      zh: '今天有哪些微小的證據，其實與你當前的焦慮相反，只是被你直接滑掉了？',
+      en: 'What small pieces of evidence today actually contradicted your anxious theory, and you scrolled right past them?'
+    },
+    frame: { zh: '確認偏誤', en: 'Confirmation Bias' },
+    source: { zh: 'Peter Wason, 1960', en: 'Peter Wason, 1960' },
+    query: '"confirmation bias" Peter Wason psychology'
+  },
+  {
+    id: 'worst-case-concrete',
+    category: 'detachment',
+    prompt: {
+      zh: '如果最糟的情況真的發生，接下來 72 小時你具體要打的兩通電話或做的兩件事是什麼？',
+      en: 'If the worst case literally happened tomorrow, what are the two concrete phone calls or actions in the next 72 hours?'
+    },
+    frame: { zh: '去災難化 / 負面預演', en: 'Decatastrophizing / Premeditatio Malorum' },
+    source: { zh: '塞內卡（Seneca）與認知行為治療', en: 'Seneca & CBT' },
+    query: '"decatastrophizing" "premeditatio malorum" Stoicism CBT'
+  },
+  {
+    id: 'identity-vs-role',
+    category: 'detachment',
+    prompt: {
+      zh: '這一次搞砸的是一次嘗試、一個角色，還是你整個人生？',
+      en: 'Did an attempt fail, did a role stumble, or did your entire identity actually break?'
+    },
+    frame: { zh: '自我概念複雜度', en: 'Self-Complexity Theory' },
+    source: { zh: 'Patricia Linville, 1985', en: 'Patricia Linville, 1985' },
+    query: '"self-complexity" Patricia Linville psychology'
+  },
+  {
+    id: 'rumination-output',
+    category: 'detachment',
+    prompt: {
+      zh: '把同一件事再重播半小時，會生出任何新的資訊，還是只會增加熟練的痛苦？',
+      en: 'Will replaying this for another 30 minutes produce a single new fact, or just make the hurt better rehearsed?'
+    },
+    frame: { zh: '反芻思考辨識', en: 'Rumination vs. Problem-Solving' },
+    source: { zh: 'Susan Nolen-Hoeksema, 1991', en: 'Susan Nolen-Hoeksema, 1991' },
+    query: '"rumination" problem solving Nolen-Hoeksema'
+  },
+  {
+    id: 'metacog-loop',
+    category: 'detachment',
+    prompt: {
+      zh: '「我現在的腦袋覺得這件事無解」——把「無解」改成「目前想不到解」，語氣變了嗎？',
+      en: 'Replace “there is no solution” with “I do not see a solution yet.” What changed in the sentence?'
+    },
+    frame: { zh: '後設認知監控', en: 'Metacognitive Monitoring' },
+    source: { zh: 'John Flavell, 1979', en: 'John Flavell, 1979' },
+    query: '"metacognition" John Flavell psychology'
+  },
+  {
+    id: 'shame-vs-guilt',
+    category: 'detachment',
+    prompt: {
+      zh: '你此刻在想的是「我做了件糟事」，還是「我就是個糟透的人」？',
+      en: 'Is the sentence in your head “I did something wrong,” or “I am something wrong”?'
+    },
+    frame: { zh: '羞恥與罪惡感的區分', en: 'Guilt vs. Shame Distinction' },
+    source: { zh: 'Helen Block Lewis, 1971；June Tangney', en: 'Helen Block Lewis, 1971; June Tangney' },
+    query: '"shame vs guilt" Helen Block Lewis June Tangney'
+  },
+  {
+    id: 'hungry-tired-check',
+    category: 'detachment',
+    prompt: {
+      zh: '在得出任何重大結論前，你過去 24 小時睡了多久、喝了多少水、多久沒離開椅子？',
+      en: 'Before signing off on any dramatic conclusion: how much sleep, water, and daylight did you get in the last 24 hours?'
+    },
+    frame: { zh: '決策疲勞 / 生理狀態歸因', en: 'Decision Fatigue / Affect-as-Information' },
+    source: { zh: 'Norbert Schwarz & Gerald Clore, 1983', en: 'Norbert Schwarz & Gerald Clore, 1983' },
+    query: '"affect as information" Schwarz Clore psychology'
+  },
+  {
+    id: 'outsider-memo',
+    category: 'detachment',
+    prompt: {
+      zh: '假如一位毫不認識你的顧問只看你的行事曆和帳單，他會怎麼描述你正在煩惱的事？',
+      en: 'If an outsider who didn’t know you only saw your calendar and receipts, how would they describe this problem?'
+    },
+    frame: { zh: '心理距離 / 解釋水平理論', en: 'Construal Level Theory' },
+    source: { zh: 'Nira Liberman & Yaacov Trope, 1998', en: 'Nira Liberman & Yaacov Trope, 1998' },
+    query: '"construal level theory" Trope Liberman'
+  },
+
+  // --- 2. 決策焦慮 / Decision Anxiety (22) ---
+  {
+    id: 'ten-ten-ten',
+    category: 'decision',
+    prompt: {
+      zh: '這個決定在 10 分鐘後、10 個月後、10 年後，分別會怎麼影響你的生活？',
+      en: 'How will this decision look 10 minutes from now, 10 months from now, and 10 years from now?'
+    },
+    frame: { zh: '10-10-10 法則', en: '10-10-10 Rule' },
+    source: { zh: 'Suzy Welch, 2009', en: 'Suzy Welch, 2009' },
+    query: '"10-10-10 rule" Suzy Welch decision making'
+  },
+  {
+    id: 'inversion-guarantee',
+    category: 'decision',
+    prompt: {
+      zh: '如果你想保證這件事徹底失敗，接下來你只要堅持做哪三件蠢事？',
+      en: 'If you wanted to guarantee this project fails completely, which three actions would get you there fastest?'
+    },
+    frame: { zh: '逆向思考', en: 'Inversion' },
+    source: { zh: 'Carl Jacobi / Charlie Munger', en: 'Carl Jacobi / Charlie Munger' },
+    query: '"inversion" mental model Charlie Munger Carl Jacobi'
+  },
+  {
+    id: 'pre-mortem',
+    category: 'decision',
+    prompt: {
+      zh: '假設一年後這個決定宣告慘敗——現在回頭寫驗屍報告，最可能寫著哪條死因？',
+      en: 'Imagine it is one year later and this choice failed badly. What is the single most likely cause listed in the post-mortem?'
+    },
+    frame: { zh: '事前驗屍法', en: 'Pre-Mortem' },
+    source: { zh: 'Gary Klein, 2007', en: 'Gary Klein, 2007' },
+    query: '"premortem" Gary Klein HBR decision making'
+  },
+  {
+    id: 'two-way-door',
+    category: 'decision',
+    prompt: {
+      zh: '這扇門走進去之後真的鎖死回不來，還是其實花兩週就能退回原地？',
+      en: 'Is this truly a one-way door you can never reverse, or a two-way door you could exit within two weeks?'
+    },
+    frame: { zh: '雙向門／單向門決策', en: 'Type 1 vs. Type 2 Decisions' },
+    source: { zh: '可逆性決策框架（Two-Way Door）', en: 'Decision reversibility framework' },
+    query: '"one-way door" "two-way door" Type 1 Type 2 decisions'
+  },
+  {
+    id: 'zero-sunk-cost',
+    category: 'decision',
+    prompt: {
+      zh: '如果今天才是第一天，你沒有投入過任何錢和時間，你還會選擇開始嗎？',
+      en: 'If today were day one and you had already invested zero time or money, would you still choose to start?'
+    },
+    frame: { zh: '沉沒成本謬誤', en: 'Sunk Cost Fallacy' },
+    source: { zh: 'Hal Arkes & Catherine Blumer, 1985', en: 'Hal Arkes & Catherine Blumer, 1985' },
+    query: '"sunk cost fallacy" Arkes Blumer 1985'
+  },
+  {
+    id: 'cost-of-no',
+    category: 'decision',
+    prompt: {
+      zh: '如果答應這件事，它悄悄擠掉的「另一件沒時間做的事」是什麼？',
+      en: 'If you say yes to this, what is the specific other thing that quietly gets pushed off your calendar?'
+    },
+    frame: { zh: '機會成本', en: 'Opportunity Cost' },
+    source: { zh: '經濟學基礎概念', en: 'Foundational economics' },
+    query: '"opportunity cost" decision making psychology'
+  },
+  {
+    id: 'status-quo-cost',
+    category: 'decision',
+    prompt: {
+      zh: '你現在拖著不做決定——「維持現狀」本身其實也是一張選票，它的代價是什麼？',
+      en: 'Postponing the choice is still voting for the status quo. What exact bill are you paying to keep things as they are?'
+    },
+    frame: { zh: '現狀偏誤', en: 'Status Quo Bias' },
+    source: { zh: 'William Samuelson & Richard Zeckhauser, 1988', en: 'William Samuelson & Richard Zeckhauser, 1988' },
+    query: '"status quo bias" Samuelson Zeckhauser'
+  },
+  {
+    id: 'tiny-experiment',
+    category: 'decision',
+    prompt: {
+      zh: '不必賭上整個計畫——有沒有一個成本極低、三天內能跑完的小實驗先測一次？',
+      en: 'Without betting the whole plan, what tiny low-cost experiment could test the riskiest assumption inside three days?'
+    },
+    frame: { zh: '最小可行實驗', en: 'Minimum Viable Experiment' },
+    source: { zh: '精實驗證與探索性決策方法', en: 'Experimental decision-making' },
+    query: '"minimum viable experiment" decision testing'
+  },
+  {
+    id: 'satisfice-bar',
+    category: 'decision',
+    prompt: {
+      zh: '你在找「最完美的那一個」，還是「已經足夠好、可以馬上結案」的選項？',
+      en: 'Are you hunting for the theoretical maximum, or setting a clear “good enough” bar so you can close the loop?'
+    },
+    frame: { zh: '滿足原則', en: 'Satisficing vs. Maximizing' },
+    source: { zh: 'Herbert Simon, 1956', en: 'Herbert Simon, 1956' },
+    query: '"satisficing" Herbert Simon bounded rationality'
+  },
+  {
+    id: 'second-order',
+    category: 'decision',
+    prompt: {
+      zh: '這個選項的第一個效果很吸引人——「然後呢？」第二、第三個連鎖反應是什麼？',
+      en: 'The immediate effect looks appealing — and then what? What are the second- and third-order consequences?'
+    },
+    frame: { zh: '二階思考', en: 'Second-Order Thinking' },
+    source: { zh: '系統思考與 Howard Marks', en: 'Systems thinking / Howard Marks' },
+    query: '"second-order thinking" mental model Howard Marks'
+  },
+  {
+    id: 'loss-vs-gain',
+    category: 'decision',
+    prompt: {
+      zh: '你拒絕的這個機會，是因為實際勝率不夠，還是「怕失去」的痛感放大了風險？',
+      en: 'Are you saying no because the real odds are bad, or because potential loss feels twice as loud as equivalent gain?'
+    },
+    frame: { zh: '前景理論 / 損失厭惡', en: 'Loss Aversion / Prospect Theory' },
+    source: { zh: 'Daniel Kahneman & Amos Tversky, 1979', en: 'Daniel Kahneman & Amos Tversky, 1979' },
+    query: '"loss aversion" "prospect theory" Kahneman Tversky'
+  },
+  {
+    id: 'vanishing-option',
+    category: 'decision',
+    prompt: {
+      zh: '如果眼前的 A 和 B 同時在明天消失，你腦中浮現的第三個選項 C 是什麼？',
+      en: 'If both Option A and Option B vanished tomorrow morning, what Option C would you invent immediately?'
+    },
+    frame: { zh: '消失選項測試', en: 'Vanishing Options Test' },
+    source: { zh: 'Chip Heath & Dan Heath, 《Decisive》, 2013', en: 'Chip Heath & Dan Heath, Decisive, 2013' },
+    query: '"vanishing options test" Heath brothers Decisive'
+  },
+  {
+    id: 'replacement-test',
+    category: 'decision',
+    prompt: {
+      zh: '假設今天剛換上來的繼任者接手你這個位置，他第一週會保留什麼、砍掉什麼？',
+      en: 'If a brand-new replacement walked into your exact seat tomorrow, what would they keep and what would they cut in week one?'
+    },
+    frame: { zh: '旁觀者接手測試', en: 'Outsider Replacement Test' },
+    source: { zh: 'Andy Grove / Intel 轉型決策典故', en: 'Andy Grove / decision reframing case' },
+    query: '"Andy Grove" replacement test Intel decision'
+  },
+  {
+    id: 'base-rate',
+    category: 'decision',
+    prompt: {
+      zh: '先放下你的特殊感覺：過去跟這件事很像的 10 個案例裡，通常有幾個真正發生？',
+      en: 'Set your special case aside: out of ten similar situations in general, how many actually turn out the way you expect?'
+    },
+    frame: { zh: '基準率 / 外部視角', en: 'Base Rate / Outside View' },
+    source: { zh: 'Daniel Kahneman & Amos Tversky', en: 'Daniel Kahneman & Amos Tversky' },
+    query: '"base rate neglect" "outside view" Kahneman'
+  },
+  {
+    id: 'info-value',
+    category: 'decision',
+    prompt: {
+      zh: '多查三天資料，具體要出現什麼答案才會真的翻轉你目前的決定？',
+      en: 'If you research for three more days, what exact finding would actually reverse your decision?'
+    },
+    frame: { zh: '資訊價值評估', en: 'Value of Information (VOI)' },
+    source: { zh: '決策分析理論（Howard, 1966）', en: 'Decision analysis (Ronald Howard, 1966)' },
+    query: '"value of information" decision analysis'
+  },
+  {
+    id: 'margin-safety',
+    category: 'decision',
+    prompt: {
+      zh: '這個計畫如果同時遇到工期多一倍、預算少三成，它會直接斷裂還是還有緩衝？',
+      en: 'If the timeline doubles and the margin shrinks by a third, does this plan snap or absorb the shock?'
+    },
+    frame: { zh: '安全邊際', en: 'Margin of Safety' },
+    source: { zh: 'Benjamin Graham, 1949', en: 'Benjamin Graham, 1949' },
+    query: '"margin of safety" Benjamin Graham mental model'
+  },
+  {
+    id: 'regret-80',
+    category: 'decision',
+    prompt: {
+      zh: '站在 80 歲回看今天，哪一種後悔比較可能久留：試了但沒成，還是連試都沒試？',
+      en: 'Looking back from age 80, which regret stays sharper: trying and failing, or never testing the door?'
+    },
+    frame: { zh: '後悔最小化框架', en: 'Regret Minimization Framework' },
+    source: { zh: '決策心理學 / 時間距離法', en: 'Regret psychology / decision framework' },
+    query: '"regret minimization framework" decision making'
+  },
+  {
+    id: 'one-decision-metric',
+    category: 'decision',
+    prompt: {
+      zh: '如果這次只能保住一個指標（錢、時間、自由、關係、學習），你真正排第一的是哪個？',
+      en: 'If you can optimize for only one variable this round — money, time, autonomy, trust, or learning — which one actually ranks first?'
+    },
+    frame: { zh: '權衡取捨排序', en: 'Trade-Off Explicit Ranking' },
+    source: { zh: '多準則決策分析（MCDA）', en: 'Multi-Criteria Decision Analysis' },
+    query: '"multi-criteria decision analysis" trade-offs'
+  },
+  {
+    id: 'anchor-check',
+    category: 'decision',
+    prompt: {
+      zh: '這個讓你念念不忘的數字或條件，是因為它合理，還是因為它剛好是第一個跳出來的？',
+      en: 'Are you anchored on that number or option because it is fair, or simply because it was mentioned first?'
+    },
+    frame: { zh: '錨定效應', en: 'Anchoring Bias' },
+    source: { zh: 'Amos Tversky & Daniel Kahneman, 1974', en: 'Amos Tversky & Daniel Kahneman, 1974' },
+    query: '"anchoring bias" Tversky Kahneman 1974'
+  },
+  {
+    id: 'hidden-criteria',
+    category: 'decision',
+    prompt: {
+      zh: '如果你此刻完全不用向任何人交代理由，你的直覺會把哪個選項放到桌上？',
+      en: 'If you never had to explain or justify this choice to another person, which option would you quietly put on the table?'
+    },
+    frame: { zh: '社會期許偏誤檢驗', en: 'Social Desirability Check' },
+    source: { zh: '社會心理學概念', en: 'Social psychology concept' },
+    query: '"social desirability bias" decision making'
+  },
+  {
+    id: 'asymmetric-bet',
+    category: 'decision',
+    prompt: {
+      zh: '這次失敗最多只損到什麼邊界，成功卻可能打開多大空間？',
+      en: 'What is the capped downside if this goes wrong, compared with the open upside if it works?'
+    },
+    frame: { zh: '不對稱報酬 / 槓鈴策略', en: 'Asymmetric Payoff / Barbell Strategy' },
+    source: { zh: 'Nassim Nicholas Taleb', en: 'Nassim Nicholas Taleb' },
+    query: '"barbell strategy" asymmetric payoff Taleb'
+  },
+  {
+    id: 'decide-by-noon',
+    category: 'decision',
+    prompt: {
+      zh: '這件事的風險規模，配得上你已經給它的思考時數嗎？',
+      en: 'Does the actual size of the risk justify the hours of thinking you have already spent on it?'
+    },
+    frame: { zh: '貝氏／決策預算比例', en: 'Proportional Decision Effort' },
+    source: { zh: '有限理性與決策衛生原則', en: 'Bounded rationality / decision hygiene' },
+    query: '"bounded rationality" decision hygiene proportional effort'
+  },
+
+  // --- 3. 關係邊界 / Relationship Boundaries (22) ---
+  {
+    id: 'whose-task',
+    category: 'boundary',
+    prompt: {
+      zh: '這個決定最後的後果由誰承擔？你現在正在煩的，是你的課題還是對方的？',
+      en: 'Who ultimately carries the consequence of this choice — and are you worrying about your task or theirs?'
+    },
+    frame: { zh: '課題分離', en: 'Separation of Tasks' },
+    source: { zh: '阿德勒心理學（Adlerian Psychology）', en: 'Adlerian psychology' },
+    query: '"separation of tasks" Adlerian psychology'
+  },
+  {
+    id: 'request-vs-demand',
+    category: 'boundary',
+    prompt: {
+      zh: '如果對方說「不」，你會接受他的拒絕，還是認定他不愛或不在乎你？',
+      en: 'If the other person says no, can you accept it — or would it immediately turn into proof they don’t care?'
+    },
+    frame: { zh: '請求與要求的區分', en: 'Request vs. Demand (NVC)' },
+    source: { zh: 'Marshall Rosenberg, 非暴力溝通', en: 'Marshall Rosenberg, Nonviolent Communication' },
+    query: '"request vs demand" nonviolent communication Rosenberg'
+  },
+  {
+    id: 'observation-vs-eval',
+    category: 'boundary',
+    prompt: {
+      zh: '你準備開口說的那句指控，把「他總是」和形容詞拿掉後，只剩哪一件具體行為？',
+      en: 'Strip “always,” “never,” and judgment words from your complaint. What single observable behavior is left?'
+    },
+    frame: { zh: '觀察與評論分離', en: 'Observation vs. Evaluation' },
+    source: { zh: 'Marshall Rosenberg, 非暴力溝通', en: 'Marshall Rosenberg, Nonviolent Communication' },
+    query: '"observation vs evaluation" NVC Rosenberg'
+  },
+  {
+    id: 'mind-reading',
+    category: 'boundary',
+    prompt: {
+      zh: '對方真的說過「他對你不滿」，還是他回訊息少兩個字而你幫他寫完了劇本？',
+      en: 'Did they actually say they were upset with you, or did you script the rest from a shorter text reply?'
+    },
+    frame: { zh: '讀心術偏誤', en: 'Mind Reading Distortion' },
+    source: { zh: 'Aaron Beck / 認知行為治療', en: 'Aaron Beck / CBT' },
+    query: '"mind reading" cognitive distortion CBT'
+  },
+  {
+    id: 'drama-triangle',
+    category: 'boundary',
+    prompt: {
+      zh: '在這場拉扯裡，你剛才扮演的是「拯救者」、「迫害者」，還是「受害者」？',
+      en: 'In this recurring conflict, which seat did you just step into: rescuer, persecutor, or victim?'
+    },
+    frame: { zh: '卡普曼戲劇三角', en: 'Karpman Drama Triangle' },
+    source: { zh: 'Stephen Karpman, 1968', en: 'Stephen Karpman, 1968' },
+    query: '"Karpman drama triangle" psychology'
+  },
+  {
+    id: 'emotional-contagion',
+    category: 'boundary',
+    prompt: {
+      zh: '房間裡突然變沉的這股情緒，是你自己的，還是你剛替別人扛起來的？',
+      en: 'The heavy mood sitting in your chest right now — did it start inside you, or did you absorb it from someone else?'
+    },
+    frame: { zh: '情緒感染覺察', en: 'Emotional Contagion Check' },
+    source: { zh: 'Elaine Hatfield et al., 1993', en: 'Elaine Hatfield et al., 1993' },
+    query: '"emotional contagion" Elaine Hatfield psychology'
+  },
+  {
+    id: 'unspoken-contract',
+    category: 'boundary',
+    prompt: {
+      zh: '你生氣是因為對方打破了雙方講好的約定，還是他沒猜中你心裡沒簽過的合約？',
+      en: 'Did they break an agreement you both made aloud, or an unspoken contract only you knew about?'
+    },
+    frame: { zh: '隱性契約檢驗', en: 'Covert Contracts' },
+    source: { zh: '人際溝通與界線心理學', en: 'Relational psychology / boundary work' },
+    query: '"covert contract" interpersonal boundaries psychology'
+  },
+  {
+    id: 'empathy-vs-absorption',
+    category: 'boundary',
+    prompt: {
+      zh: '陪伴對方走一段路，是否代表你必須把他的天氣搬進自己的屋子裡？',
+      en: 'Does standing beside someone require moving their storm indoors as your own weather?'
+    },
+    frame: { zh: '自我分化', en: 'Differentiation of Self' },
+    source: { zh: 'Murray Bowen, 家庭系統理論', en: 'Murray Bowen, Family Systems Theory' },
+    query: '"differentiation of self" Murray Bowen'
+  },
+  {
+    id: 'resentment-signal',
+    category: 'boundary',
+    prompt: {
+      zh: '你最近哪一次答應得很痛快，事後卻偷偷冒出一點怨氣？那裡缺了哪條邊界？',
+      en: 'Where did you say yes quickly and feel quiet resentment afterward? What missing boundary lived inside that yes?'
+    },
+    frame: { zh: '怨氣作為邊界訊號', en: 'Resentment as Boundary Signal' },
+    source: { zh: '臨床邊界與自我主張訓練', en: 'Assertiveness & boundary practice' },
+    query: '"assertiveness training" resentment boundaries psychology'
+  },
+  {
+    id: 'fixing-vs-listening',
+    category: 'boundary',
+    prompt: {
+      zh: '此刻對方要的是你遞一把扳手解決問題，還是只是需要你安靜坐兩分鐘？',
+      en: 'Right now, did they ask you for a wrench to fix it, or just two quiet minutes of being heard?'
+    },
+    frame: { zh: '主動傾聽與問題解決切換', en: 'Active Listening vs. Fixing Reflex' },
+    source: { zh: 'Carl Rogers, 當事人中心取向', en: 'Carl Rogers, person-centered approach' },
+    query: '"active listening" Carl Rogers person-centered'
+  },
+  {
+    id: 'fawn-check',
+    category: 'boundary',
+    prompt: {
+      zh: '你立刻道歉或妥協，是真的覺得自己有錯，還是只想趕快把現場的緊張按掉？',
+      en: 'Did you apologize immediately because you see a real fault, or just to turn off the discomfort in the room?'
+    },
+    frame: { zh: '討好反應覺察', en: 'Fawn Response Check' },
+    source: { zh: '壓力與依附適應反應框架', en: 'Stress & attachment response model' },
+    query: '"fawn response" stress psychology'
+  },
+  {
+    id: 'pattern-vs-episode',
+    category: 'boundary',
+    prompt: {
+      zh: '這次衝突是一個偶然的爛日子，還是過去六個月已經反覆上演了第五遍？',
+      en: 'Is this conflict one rough afternoon, or the fifth rerun of the exact same script in six months?'
+    },
+    frame: { zh: '互動模式辨識', en: 'Behavioral Pattern Recognition' },
+    source: { zh: 'John Gottman, 伴侶與衝突研究', en: 'John Gottman, conflict research' },
+    query: '"perpetual problems" John Gottman conflict'
+  },
+  {
+    id: 'repair-willingness',
+    category: 'boundary',
+    prompt: {
+      zh: '爭執過後，你們兩個人都有意願修補裂痕，還是只有一個人在單方面收拾殘局？',
+      en: 'After friction, are both sides making repair attempts, or is only one person sweeping up?'
+    },
+    frame: { zh: '修復嘗試', en: 'Repair Attempts' },
+    source: { zh: 'John Gottman, 1994', en: 'John Gottman, 1994' },
+    query: '"repair attempts" John Gottman relationship'
+  },
+  {
+    id: 'projection-mirror',
+    category: 'boundary',
+    prompt: {
+      zh: '他身上最讓你火大的那一點，如果反過來問：它像不像你平常不准自己做的事？',
+      en: 'The trait that irritates you most in them — does it resemble something you strictly forbid in yourself?'
+    },
+    frame: { zh: '心理投射', en: 'Psychological Projection' },
+    source: { zh: '精神分析／心理動力學概念', en: 'Psychodynamic psychology' },
+    query: '"psychological projection" Freud Jung'
+  },
+  {
+    id: 'curiosity-sentence',
+    category: 'boundary',
+    prompt: {
+      zh: '在反駁對方之前，你能不能先說出「你是擔心⋯⋯」且對方聽完會點頭？',
+      en: 'Before rebutting, could you state what they are protecting in one sentence that would make them nod?'
+    },
+    frame: { zh: '善意詮釋原則', en: 'Principle of Charity / Steelmanning' },
+    source: { zh: '哲學與理性辯論方法', en: 'Philosophy / argumentation' },
+    query: '"principle of charity" "steelmanning" debate'
+  },
+  {
+    id: 'silence-value',
+    category: 'boundary',
+    prompt: {
+      zh: '這則讓你氣炸的訊息，如果明天早上九點再回，世界真的會少掉什麼嗎？',
+      en: 'If you answered that infuriating message at 9 a.m. tomorrow instead of right now, what would actually break?'
+    },
+    frame: { zh: '反應延遲 / 情緒冷卻期', en: 'Response Latency / Reframing Pause' },
+    source: { zh: '情緒調節與溝通心理學', en: 'Emotion regulation psychology' },
+    query: '"flooding" conflict pause Gottman psychology'
+  },
+  {
+    id: 'need-behind-no',
+    category: 'boundary',
+    prompt: {
+      zh: '拒絕這個要求時，你其實是在拒絕「這個人」，還是在保護你明天的工作或體力？',
+      en: 'When you decline this ask, are you rejecting the person — or simply protecting tomorrow’s capacity?'
+    },
+    frame: { zh: '肯定式自我主張', en: 'Assertive Communication' },
+    source: { zh: '行為心理學／自我主張訓練', en: 'Behavioral psychology / assertiveness' },
+    query: '"assertive communication" saying no psychology'
+  },
+  {
+    id: 'need-behind-anger',
+    category: 'boundary',
+    prompt: {
+      zh: '這份憤怒底下藏著的是「被忽略」、「不公平」，還是單純覺得「失控了」？',
+      en: 'Sitting one inch underneath this anger: is it unfairness, feeling unseen, or feeling out of control?'
+    },
+    frame: { zh: '次級情緒覺察', en: 'Primary vs. Secondary Emotions' },
+    source: { zh: '情緒焦點治療（EFT）, Leslie Greenberg', en: 'Emotion-Focused Therapy (EFT), Leslie Greenberg' },
+    query: '"primary vs secondary emotions" Leslie Greenberg EFT'
+  },
+  {
+    id: 'overfunctioning',
+    category: 'boundary',
+    prompt: {
+      zh: '如果你連續兩週不主動補位，對方真的會跌倒，還是其實會自己長出解法？',
+      en: 'If you stopped quietly filling the gap for two weeks, would they truly collapse — or finally learn to handle it?'
+    },
+    frame: { zh: '過度運作／低度運作循環', en: 'Overfunctioning–Underfunctioning' },
+    source: { zh: 'Bowen 系統理論延伸概念', en: 'Bowen systems theory' },
+    query: '"overfunctioning underfunctioning" Bowen family systems'
+  },
+  {
+    id: 'clarity-kind',
+    category: 'boundary',
+    prompt: {
+      zh: '為了怕場面尷尬而講得含糊不清，究竟是體貼，還是把更痛的誤會延後到下個月？',
+      en: 'Is softening a hard truth until it gets blurry really kindness, or just deferring a sharper conflict until next month?'
+    },
+    frame: { zh: '直接溝通與清晰回饋', en: 'Radical Clarity / Direct Feedback' },
+    source: { zh: '組織心理學與溝通研究', en: 'Organizational & communication psychology' },
+    query: '"clear is kind" direct communication feedback psychology'
+  },
+  {
+    id: 'history-vs-today',
+    category: 'boundary',
+    prompt: {
+      zh: '你此刻爆發的力道，有幾成是給眼前的這句話，有幾成是給三年前的另一個人？',
+      en: 'Of the intensity you feel right now, how much belongs to this moment — and how much belongs to an old room from years ago?'
+    },
+    frame: { zh: '移情覺察', en: 'Transference Check' },
+    source: { zh: '心理動力學核心概念', en: 'Psychodynamic psychology' },
+    query: '"transference" psychodynamic psychology meaning'
+  },
+  {
+    id: 'trust-battery',
+    category: 'boundary',
+    prompt: {
+      zh: '把對方說過的話全部遮起來，只看他過去半年的具體行動，這段關係呈現什麼曲線？',
+      en: 'Mute every promise and look only at six months of actions. Is trust quietly rising, flat, or draining?'
+    },
+    frame: { zh: '行為證據評估', en: 'Behavioral Evidence Evaluation' },
+    source: { zh: '人際信任與歸因心理學', en: 'Interpersonal trust research' },
+    query: '"interpersonal trust" behavior consistency psychology'
+  },
+
+  // --- 4. 創作卡關 / Creative Block (22) ---
+  {
+    id: 'ugly-draft',
+    category: 'creative',
+    prompt: {
+      zh: '如果接下來這 15 分鐘你的目標就是做出「一版明顯很難看的垃圾草稿」，你會先畫下哪一筆？',
+      en: 'If your only goal for the next 15 minutes were to produce an obviously bad draft, what mark would you put down first?'
+    },
+    frame: { zh: '低門檻初稿原則', en: 'Minimum Viable / Ugly First Draft' },
+    source: { zh: '寫作與設計迭代實務', en: 'Iterative writing & design practice' },
+    query: '"first draft" perfectionism writer\'s block psychology'
+  },
+  {
+    id: 'add-constraint',
+    category: 'creative',
+    prompt: {
+      zh: '如果強迫自己少掉一半時間、一半篇幅或只用一種材料，這個題目反而會怎麼變清楚？',
+      en: 'If you cut the time, length, or tools in half right now, what suddenly becomes sharper?'
+    },
+    frame: { zh: '限制激發創意', en: 'Creative Constraints' },
+    source: { zh: 'Patricia Stokes, 2006', en: 'Patricia Stokes, 2006' },
+    query: '"creative constraints" Patricia Stokes psychology'
+  },
+  {
+    id: 'via-negativa',
+    category: 'creative',
+    prompt: {
+      zh: '不要再問「還能加什麼」——如果一定要刪掉三樣東西，最該先砍哪三樣？',
+      en: 'Stop asking what to add. If you had to remove three elements today, which three go first?'
+    },
+    frame: { zh: '減法思維', en: 'Via Negativa / Subtraction Bias' },
+    source: { zh: 'Gabrielle Adams et al., Nature, 2021', en: 'Gabrielle Adams et al., Nature, 2021' },
+    query: '"subtraction neglect" Nature 2021 Adams'
+  },
+  {
+    id: 'first-principles',
+    category: 'creative',
+    prompt: {
+      zh: '拿掉所有「別人平常都是這樣做的」之後，這個問題真正無法違背的基本事實只剩什麼？',
+      en: 'Strip away every “this is how it’s usually done.” What irreducible facts are actually left?'
+    },
+    frame: { zh: '第一性原理', en: 'First-Principles Thinking' },
+    source: { zh: '亞里斯多德（Aristotle）', en: 'Aristotle' },
+    query: '"first principles thinking" Aristotle reasoning'
+  },
+  {
+    id: 'feynman-child',
+    category: 'creative',
+    prompt: {
+      zh: '你卡住的那個概念，如果規定不能用任何術語、只能用兩句家常話講清楚，會卡在哪個詞？',
+      en: 'Try explaining the stuck idea aloud using zero jargon in two everyday sentences. Where exactly does your voice trip?'
+    },
+    frame: { zh: '費曼技巧', en: 'Feynman Technique' },
+    source: { zh: 'Richard Feynman 學習法', en: 'Richard Feynman learning method' },
+    query: '"Feynman technique" learning explanation'
+  },
+  {
+    id: 'scamper-reverse',
+    category: 'creative',
+    prompt: {
+      zh: '如果把這個作品的開頭和結尾對調、或者主角與配角互換，會冒出什麼奇怪的可能？',
+      en: 'What appears if you swap the beginning and the ending — or put the background element center stage?'
+    },
+    frame: { zh: 'SCAMPER 奔馳法（重組／逆轉）', en: 'SCAMPER (Rearrange / Reverse)' },
+    source: { zh: 'Bob Eberle, 1971（源自 Alex Osborn）', en: 'Bob Eberle, 1971 (after Alex Osborn)' },
+    query: '"SCAMPER" Bob Eberle creative thinking'
+  },
+  {
+    id: 'oblique-center',
+    category: 'creative',
+    prompt: {
+      zh: '你正在拼命避開的那個不完美或漏洞，如果乾脆把它擺到正中央呢？',
+      en: 'The flaw you are working hardest to hide — what happens if you place it squarely at the center?'
+    },
+    frame: { zh: '斜向策略', en: 'Oblique Strategies' },
+    source: { zh: 'Brian Eno & Peter Schmidt, 1975', en: 'Brian Eno & Peter Schmidt, 1975' },
+    query: '"Oblique Strategies" Brian Eno Peter Schmidt'
+  },
+  {
+    id: 'reverse-brainstorm',
+    category: 'creative',
+    prompt: {
+      zh: '這個作品最讓人看三秒就想關掉的做法是什麼？把每一條反過來讀一遍。',
+      en: 'List three ways to make someone close this within three seconds. Now invert every single item on the list.'
+    },
+    frame: { zh: '反向腦力激盪', en: 'Reverse Brainstorming' },
+    source: { zh: '創意思考與問題解決技術', en: 'Creative problem-solving method' },
+    query: '"reverse brainstorming" creative problem solving'
+  },
+  {
+    id: 'functional-fixedness',
+    category: 'creative',
+    prompt: {
+      zh: '如果這個工具或頁面完全不是拿來做原本用途的，外星人撿到它會怎麼用？',
+      en: 'Forget its label. If someone who had never seen this category picked it up, what would they do with it?'
+    },
+    frame: { zh: '打破功能固著', en: 'Overcoming Functional Fixedness' },
+    source: { zh: 'Karl Duncker, 1945', en: 'Karl Duncker, 1945' },
+    query: '"functional fixedness" Karl Duncker 1945'
+  },
+  {
+    id: 'analogical-transfer',
+    category: 'creative',
+    prompt: {
+      zh: '「一個完全不同領域」（比如廚房、建築、交響樂團）遇到同樣的難題時，都怎麼收尾？',
+      en: 'How would a completely different field — a kitchen line, a bridge engineer, or a string quartet — solve this exact bottleneck?'
+    },
+    frame: { zh: '類比遷移', en: 'Analogical Thinking' },
+    source: { zh: '認知科學類比推理（Dedre Gentner）', en: 'Cognitive science (Dedre Gentner)' },
+    query: '"analogical reasoning" creativity Dedre Gentner'
+  },
+  {
+    id: 'small-unit',
+    category: 'creative',
+    prompt: {
+      zh: '先別管整部作品：明天中午前，哪一個「能獨立成立的最小切片」是你做得完的？',
+      en: 'Forget the whole piece. What is the smallest self-contained slice that works on its own and fits before noon?'
+    },
+    frame: { zh: '問題拆解 / 子目標法', en: 'Subgoal Decomposition' },
+    source: { zh: '問題解決心理學（Newell & Simon）', en: 'Problem-solving theory (Newell & Simon)' },
+    query: '"subgoal decomposition" problem solving psychology'
+  },
+  {
+    id: 'reader-one',
+    category: 'creative',
+    prompt: {
+      zh: '拿掉「大眾」這個模糊集合，只想像唯一一個具體的人——他此刻正為什麼卡住？',
+      en: 'Erase “the audience.” Picture one specific real person — what exact snag are they staring at right now?'
+    },
+    frame: { zh: '具體對象視角（視角轉換）', en: 'Perspective-Taking / Specific Audience' },
+    source: { zh: '設計思考與傳播心理學', en: 'Design thinking & communication' },
+    query: '"perspective taking" creativity design empathy'
+  },
+  {
+    id: 'incubation-walk',
+    category: 'creative',
+    prompt: {
+      zh: '你已經盯著同一個空白螢幕超過 40 分鐘了——換個環境走 10 分鐘，讓背景運算接手嗎？',
+      en: 'You have stared at the same blank canvas for 40 minutes. What happens if you leave it alone for a 10-minute walk?'
+    },
+    frame: { zh: '醞釀效應', en: 'Incubation Effect' },
+    source: { zh: 'Graham Wallas, 1926（創造力四階段）', en: 'Graham Wallas, 1926' },
+    query: '"incubation effect" creativity Graham Wallas'
+  },
+  {
+    id: 'lateral-entry',
+    category: 'creative',
+    prompt: {
+      zh: '假如你必須從第 7 個步驟而不是第 1 個步驟開始動工，那一步會是什麼？',
+      en: 'If you were banned from starting at step one and had to begin at step seven, what would step seven be?'
+    },
+    frame: { zh: '水平思考', en: 'Lateral Thinking' },
+    source: { zh: 'Edward de Bono, 1967', en: 'Edward de Bono, 1967' },
+    query: '"lateral thinking" Edward de Bono'
+  },
+  {
+    id: 'random-stimulus',
+    category: 'creative',
+    prompt: {
+      zh: '隨機挑桌上距離你最近的一件器物，它的哪一個結構原則能借給現在卡住的設計？',
+      en: 'Pick the nearest ordinary object on your desk. Which single structural trait could you borrow for this problem?'
+    },
+    frame: { zh: '隨機刺激輸入法', en: 'Random Entry / Provocation' },
+    source: { zh: 'Edward de Bono, 水平思考工具', en: 'Edward de Bono, lateral thinking' },
+    query: '"random entry" lateral thinking de Bono'
+  },
+  {
+    id: 'taste-gap',
+    category: 'creative',
+    prompt: {
+      zh: '你覺得這版做得很爛，是因為你沒能力，還是你的「審美眼光」剛好已經跑在手速前面？',
+      en: 'Is this draft genuinely hopeless, or is your taste simply outrunning your current hands?'
+    },
+    frame: { zh: '創作落差（能力與鑑賞非同步）', en: 'Taste–Skill Gap' },
+    source: { zh: '創作心理學與精熟曲線觀察', en: 'Mastery & creative psychology' },
+    query: '"taste gap" creative process mastery'
+  },
+  {
+    id: 'what-stays-quiet',
+    category: 'creative',
+    prompt: {
+      zh: '這個頁面或段落裡，有多少東西是因為「不放好像怪怪的」才留在那裡的？',
+      en: 'How many elements on this page exist solely because it felt nervous to leave the space blank?'
+    },
+    frame: { zh: '負空間 / 留白原則', en: 'Negative Space / Cognitive Load' },
+    source: { zh: 'John Sweller, 認知負荷理論, 1988', en: 'John Sweller, Cognitive Load Theory, 1988' },
+    query: '"cognitive load theory" John Sweller minimalism'
+  },
+  {
+    id: 'question-behind-brief',
+    category: 'creative',
+    prompt: {
+      zh: '你解不出這個題目，有沒有可能因為一開始就問錯了問題？重新寫出真正的題目。',
+      en: 'Could you be stuck simply because the brief framed the wrong problem? Rewrite the problem in one sharper line.'
+    },
+    frame: { zh: '問題重構', en: 'Problem Reframing' },
+    source: { zh: 'Donald Schön, 反思實踐, 1983', en: 'Donald Schön, The Reflective Practitioner, 1983' },
+    query: '"problem framing" Donald Schon reflective practitioner'
+  },
+  {
+    id: 'separate-modes',
+    category: 'creative',
+    prompt: {
+      zh: '你是在同一分鐘裡同時踩油門（創作）又踩煞車（評審）嗎？',
+      en: 'Are you pressing the gas pedal (generating) and the brake pedal (judging) during the exact same minute?'
+    },
+    frame: { zh: '發散與收斂分離', en: 'Divergent vs. Convergent Thinking' },
+    source: { zh: 'J. P. Guilford, 1956', en: 'J. P. Guilford, 1956' },
+    query: '"divergent and convergent thinking" Guilford'
+  },
+  {
+    id: 'prototype-question',
+    category: 'creative',
+    prompt: {
+      zh: '你做的這份草稿，究竟想回答哪一個「只有拿去測才知道」的問題？',
+      en: 'Which exact question can this prototype answer that thinking alone never will?'
+    },
+    frame: { zh: '原型思考', en: 'Prototyping to Think' },
+    source: { zh: '設計思考與工程原型法', en: 'Design thinking & iterative prototyping' },
+    query: '"rapid prototyping" design thinking learn'
+  },
+  {
+    id: 'opposite-emotion',
+    category: 'creative',
+    prompt: {
+      zh: '如果你此刻不打算把這件作品做得「宏大或深沉」，改成做得「俐落又好笑」，長什麼樣？',
+      en: 'Instead of trying to make it profound, what would it look like if it only had to be crisp and slightly playful?'
+    },
+    frame: { zh: '預設假設翻轉', en: 'Assumption Reversal' },
+    source: { zh: '創意思考與戲劇重構技術', en: 'Creative assumption reversal' },
+    query: '"assumption reversal" creative problem solving'
+  },
+  {
+    id: 'ship-at-80',
+    category: 'creative',
+    prompt: {
+      zh: '你還在打磨的那最後 5%，使用者或讀者真的看得出來，還是只是你在拖延公開？',
+      en: 'Will the person on the other side actually notice the final 5% you are polishing — or is polishing delaying release?'
+    },
+    frame: { zh: '帕累托法則 / 收益遞減', en: 'Diminishing Returns / Pareto Principle' },
+    source: { zh: 'Vilfredo Pareto / 經濟學邊際效益', en: 'Economics / marginal utility' },
+    query: '"diminishing returns" "Pareto principle" perfectionism'
+  },
+
+  // --- 5. 時間視角 / Time Perspective (22) ---
+  {
+    id: 'five-year-echo',
+    category: 'time',
+    prompt: {
+      zh: '五年後的某個平常週二下午，你還會記得今天讓你睡不著的這個細節嗎？',
+      en: 'On an ordinary Tuesday afternoon five years from now, will you even remember the detail keeping you awake tonight?'
+    },
+    frame: { zh: '時間距離 / 時間視角理論', en: 'Temporal Distancing / Time Perspective' },
+    source: { zh: 'Philip Zimbardo & John Boyd, 1999', en: 'Philip Zimbardo & John Boyd, 1999' },
+    query: '"time perspective theory" Zimbardo Boyd'
+  },
+  {
+    id: 'eisenhower-grid',
+    category: 'time',
+    prompt: {
+      zh: '此刻催你最急的這件事，如果拿掉紅點與提示音，它還算「重要」嗎？',
+      en: 'Remove the red badge and notification chime from what feels urgent right now. Is it still important?'
+    },
+    frame: { zh: '艾森豪矩陣', en: 'Eisenhower Matrix' },
+    source: { zh: 'Dwight D. Eisenhower / 優先排序框架', en: 'Eisenhower prioritization principle' },
+    query: '"Eisenhower matrix" urgent vs important'
+  },
+  {
+    id: 'parkinson-box',
+    category: 'time',
+    prompt: {
+      zh: '這件事真的需要一整週，還是因為你給了它一整週它才膨脹成一整週？',
+      en: 'Does this task honestly require a full week, or did it expand to fill the week you handed it?'
+    },
+    frame: { zh: '帕金森定律', en: 'Parkinson’s Law' },
+    source: { zh: 'C. Northcote Parkinson, 1955', en: 'C. Northcote Parkinson, 1955' },
+    query: '"Parkinson\'s law" 1955 time management'
+  },
+  {
+    id: 'planning-fallacy',
+    category: 'time',
+    prompt: {
+      zh: '撇開理想劇本，上三次做類似規模的事，你實際花了原本預估時間的幾倍？',
+      en: 'Forget the best-case estimate. On the last three tasks of this size, how many times longer did it actually take?'
+    },
+    frame: { zh: '規劃謬誤', en: 'Planning Fallacy' },
+    source: { zh: 'Daniel Kahneman & Amos Tversky, 1979', en: 'Daniel Kahneman & Amos Tversky, 1979' },
+    query: '"planning fallacy" Kahneman Tversky'
+  },
+  {
+    id: 'future-self-bill',
+    category: 'time',
+    prompt: {
+      zh: '你現在省下來的那 10 分鐘舒適，是叫誰來替你付帳？三個月後的自己嗎？',
+      en: 'Who gets billed for the ten minutes of comfort you are borrowing right now — the you three months from today?'
+    },
+    frame: { zh: '未來自我連續性', en: 'Future Self-Continuity' },
+    source: { zh: 'Hal Hershfield, 2011', en: 'Hal Hershfield, 2011' },
+    query: '"future self-continuity" Hal Hershfield psychology'
+  },
+  {
+    id: 'present-bias-swap',
+    category: 'time',
+    prompt: {
+      zh: '把你今天拖延的事直接排進「明年今天」——如果明年也不想做，幹嘛假裝它還在清單上？',
+      en: 'If you wouldn’t want to do this postponed task a year from today either, why keep renting space to it on your list?'
+    },
+    frame: { zh: '現在偏誤檢驗', en: 'Present Bias / Hyperbolic Discounting' },
+    source: { zh: '行為經濟學（George Ainslie / David Laibson）', en: 'Behavioral economics (Ainslie / Laibson)' },
+    query: '"hyperbolic discounting" "present bias" behavioral economics'
+  },
+  {
+    id: 'hedonic-fade',
+    category: 'time',
+    prompt: {
+      zh: '你現在非常害怕失去（或渴望買到）的那樣東西，三個月後會變成空氣一樣的日常背景嗎？',
+      en: 'The thing you crave winning or dread losing — in 90 days, will it still dominate your mood or fade into background?'
+    },
+    frame: { zh: '享樂適應 / 衝擊偏誤', en: 'Impact Bias / Hedonic Adaptation' },
+    source: { zh: 'Daniel Gilbert & Timothy Wilson', en: 'Daniel Gilbert & Timothy Wilson' },
+    query: '"impact bias" affective forecasting Gilbert Wilson'
+  },
+  {
+    id: 'memento-cut',
+    category: 'time',
+    prompt: {
+      zh: '假如今年只剩下最後 90 天能投入創作與見人，清單上哪些「禮貌性忙碌」會立刻劃掉？',
+      en: 'If only 90 days remained in this year, which “polite obligations” would drop off your calendar tonight?'
+    },
+    frame: { zh: '終點視角 / 向死而生', en: 'Memento Mori' },
+    source: { zh: '斯多葛哲學（Seneca / Marcus Aurelius）', en: 'Stoic philosophy (Seneca / Marcus Aurelius)' },
+    query: '"memento mori" Stoicism Seneca time'
+  },
+  {
+    id: 'peak-end-hour',
+    category: 'time',
+    prompt: {
+      zh: '今天不用 100 分完美；哪一個 15 分鐘的小結尾，能讓你在回想今天時覺得「有收斂」？',
+      en: 'Today doesn’t need to be spotless. What single 15-minute ending would make this day feel cleanly closed?'
+    },
+    frame: { zh: '峰終定律', en: 'Peak–End Rule' },
+    source: { zh: 'Daniel Kahneman et al., 1993', en: 'Daniel Kahneman et al., 1993' },
+    query: '"peak-end rule" Kahneman psychology'
+  },
+  {
+    id: 'compound-daily',
+    category: 'time',
+    prompt: {
+      zh: '你現在每天重複的那個不起眼小習慣，如果連續自動乘上 365 次，會把你送到哪裡？',
+      en: 'Multiply today’s unremarkable little habit by 365 quiet repetitions. Where exactly does it drop you off?'
+    },
+    frame: { zh: '複利效應 / 習慣軌跡', en: 'Compounding Effect' },
+    source: { zh: '行為習慣與數學指數增長原理', en: 'Habit research & compounding principle' },
+    query: '"compounding" habits behavioral psychology'
+  },
+  {
+    id: 'lindy-filter',
+    category: 'time',
+    prompt: {
+      zh: '你今天花兩小時追蹤的這則消息，十年前有人在乎嗎？十年後還有人記得嗎？',
+      en: 'Did the news absorbing two hours of your attention matter ten years ago — and will anyone care ten years from now?'
+    },
+    frame: { zh: '林迪效應', en: 'Lindy Effect' },
+    source: { zh: 'Albert Goldman / Benoit Mandelbrot / Nassim Taleb', en: 'Mandelbrot / Taleb' },
+    query: '"Lindy effect" time filter attention'
+  },
+  {
+    id: 'season-label',
+    category: 'time',
+    prompt: {
+      zh: '此刻是人生該「衝刺播種」的季節，還是本來就該「修剪休耕」的季節？',
+      en: 'Are you trying to force harvest output in what is structurally a winter season of pruning and rest?'
+    },
+    frame: { zh: '週期與階段思考', en: 'Cyclical / Seasonal Thinking' },
+    source: { zh: '生態週期與節奏心理學', en: 'Ultradian & seasonal pacing concepts' },
+    query: '"seasonal thinking" burnout pacing psychology'
+  },
+  {
+    id: 'zeigarnik-close',
+    category: 'time',
+    prompt: {
+      zh: '腦袋一直轉不停，是因為事情真的龐大，還是有兩件五分鐘的「未關閉分頁」還沒寫下來？',
+      en: 'Is the mental noise truly huge, or are three five-minute open loops just hogging your working memory?'
+    },
+    frame: { zh: '蔡加尼克效應', en: 'Zeigarnik Effect' },
+    source: { zh: 'Bluma Zeigarnik, 1927', en: 'Bluma Zeigarnik, 1927' },
+    query: '"Zeigarnik effect" open loops working memory'
+  },
+  {
+    id: 'attention-rent',
+    category: 'time',
+    prompt: {
+      zh: '這件事到底值得佔用你未來兩週腦海裡的「多少坪」？',
+      en: 'How many square feet of mental rent inside your head does this problem actually deserve over the next two weeks?'
+    },
+    frame: { zh: '注意力預算 / 有限理性', en: 'Attention Economy / Cognitive Budget' },
+    source: { zh: 'Herbert Simon, 1971（注意力稀缺）', en: 'Herbert Simon, 1971' },
+    query: '"Herbert Simon" attention economy scarcity'
+  },
+  {
+    id: 'retro-past-self',
+    category: 'time',
+    prompt: {
+      zh: '回頭看一年前的自己，那時以為會徹底垮台的那件事，最後實際是怎麼收場的？',
+      en: 'Think back one year to the crisis you swore would ruin everything. How did it actually end?'
+    },
+    frame: { zh: '後設記憶校準 / 經驗回溯', en: 'Calibration via Past Forecast' },
+    source: { zh: '判斷校準與認知行為記錄法', en: 'Forecast calibration / CBT log' },
+    query: '"forecast calibration" worry journal psychology'
+  },
+  {
+    id: 'one-lever-today',
+    category: 'time',
+    prompt: {
+      zh: '今天如果只准做成一件事，做了它能讓剩下五件事自然變簡單或不再必要，那是哪件？',
+      en: 'If you could finish only one domino today that makes five other tasks smaller or obsolete, which one is it?'
+    },
+    frame: { zh: '槓桿點 / 系統焦點', en: 'Leverage Points' },
+    source: { zh: 'Donella Meadows, 系統思考, 1999', en: 'Donella Meadows, 1999' },
+    query: '"leverage points" Donella Meadows systems thinking'
+  },
+  {
+    id: 'cooling-window',
+    category: 'time',
+    prompt: {
+      zh: '把「必須今天解決」改成「明天上午十點審理」——它真的有急到不允許一個晚上嗎？',
+      en: 'Move the verdict from “right now” to “10 a.m. tomorrow.” Is it truly urgent enough to refuse one night of sleep?'
+    },
+    frame: { zh: '延遲判斷窗口', en: 'Deliberate Delay / Cooling-Off Window' },
+    source: { zh: '行為經濟學與衝動調節', en: 'Behavioral economics / impulse regulation' },
+    query: '"cooling-off period" behavioral economics decision'
+  },
+  {
+    id: 'window-open',
+    category: 'time',
+    prompt: {
+      zh: '你現在拖延的是一份枯燥的工作，還是一扇其實明年就關掉的時間窗口？',
+      en: 'Are you stalling on an ordinary chore, or on a brief window that quietly shuts next year?'
+    },
+    frame: { zh: '不可逆時間窗口 / 記憶紅利', en: 'Time-Window Opportunity / Memory Dividends' },
+    source: { zh: '生命週期決策與跨期選擇研究', en: 'Intertemporal choice & life-stage framing' },
+    query: '"intertemporal choice" behavioral economics time'
+  },
+  {
+    id: 'done-list',
+    category: 'time',
+    prompt: {
+      zh: '別只看還沒劃掉的清單——把過去 30 天已經完成的事攤開，你其實推進了哪幾條線？',
+      en: 'Put down the undone list. Looking only at what actually shipped in the last 30 days, which threads moved forward?'
+    },
+    frame: { zh: '回溯盤點 / 進步原則', en: 'The Progress Principle' },
+    source: { zh: 'Teresa Amabile & Steven Kramer, 2011', en: 'Teresa Amabile & Steven Kramer, 2011' },
+    query: '"The Progress Principle" Teresa Amabile'
+  },
+  {
+    id: 'fast-vs-slow-time',
+    category: 'time',
+    prompt: {
+      zh: '這個決定需要「一分鐘的直覺」立刻拍板，還是「三週的觀察」慢慢顯影？',
+      en: 'Does this problem actually need a one-minute gut call, or three weeks of slow observation to reveal itself?'
+    },
+    frame: { zh: '雙系統思考（快思／慢想）', en: 'Dual-Process Theory (System 1 & 2)' },
+    source: { zh: 'Daniel Kahneman, 2011', en: 'Daniel Kahneman, 2011' },
+    query: '"dual process theory" System 1 System 2 Kahneman'
+  },
+  {
+    id: 'energy-vs-clock',
+    category: 'time',
+    prompt: {
+      zh: '你現在缺的真的是「兩小時的空檔」，還是「清醒的兩小時注意力」？',
+      en: 'Are you actually missing two empty hours on your calendar, or two unfragmented hours of energy?'
+    },
+    frame: { zh: '注意力殘留', en: 'Attention Residue' },
+    source: { zh: 'Sophie Leroy, 2009', en: 'Sophie Leroy, 2009' },
+    query: '"attention residue" Sophie Leroy 2009'
+  },
+  {
+    id: 'ten-year-anchor',
+    category: 'time',
+    prompt: {
+      zh: '如果把「明年」換成「十年」，你今天正在緊張的那個小分岔，還看得見嗎？',
+      en: 'Zoom the map out from one year to ten. Is the fork making you tense today even visible at that altitude?'
+    },
+    frame: { zh: '時間遠景縮放', en: 'Zoom-Out Perspective' },
+    source: { zh: '時間心理學與決策宏觀視角', en: 'Temporal construal & perspective framing' },
+    query: '"temporal construal" Trope Liberman psychology'
+  }
+];
+
+if (typeof module !== 'undefined') module.exports = { REFRAME_PROMPTS };
+</script>
+<script>
+'use strict';
+
+// Reframe Ask — minimal index-card deck with full-cycle Fisher-Yates shuffle,
+// optional category filter inside Help, local bookmarks, #id deep linking,
+// crisp cardstock tap sound, and 18-language shell.
+const STORAGE_KEY = 'reframe-ask:state:v1';
+const SCHEMA_VERSION = 1;
+const PROMPTS = typeof REFRAME_PROMPTS !== 'undefined' ? REFRAME_PROMPTS : [];
+const PROMPT_BY_ID = new Map(PROMPTS.map(p => [p.id, p]));
+const CATEGORIES = ['all', 'detachment', 'decision', 'boundary', 'creative', 'time'];
+
+let state = {
+  schemaVersion: SCHEMA_VERSION,
+  lang: '',
+  sound: true,
+  bilingual: false,
+  category: 'all',
+  deck: [],
+  cursor: 0,
+  bookmarks: []
+};
+
+let currentLang = 'en';
+let activePromptId = '';
+let audioCtx = null;
+let toastTimer = null;
+let turnTimer = null;
+let undoAction = null;
+
+function readStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota or restricted private browsing failures.
+  }
+}
+
+function clearStorage() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage access errors.
+  }
+}
+
+function poolForCategory(cat) {
+  if (!cat || cat === 'all') return PROMPTS;
+  const filtered = PROMPTS.filter(p => p.category === cat);
+  return filtered.length ? filtered : PROMPTS;
+}
+
+function shuffledIds(cat, avoidFirstId) {
+  const arr = poolForCategory(cat).map(p => p.id);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (avoidFirstId && arr.length > 1 && arr[0] === avoidFirstId) {
+    const swap = 1 + Math.floor(Math.random() * (arr.length - 1));
+    [arr[0], arr[swap]] = [arr[swap], arr[0]];
+  }
+  return arr;
+}
+
+function sanitizeDeck(deck, cat) {
+  const expectedPool = poolForCategory(cat);
+  if (!Array.isArray(deck) || deck.length !== expectedPool.length) return null;
+  const allowed = new Set(expectedPool.map(p => p.id));
+  const seen = new Set();
+  for (const id of deck) {
+    if (!allowed.has(id) || seen.has(id)) return null;
+    seen.add(id);
+  }
+  return deck.slice();
+}
+
+function loadState() {
+  const saved = readStorage();
+  if (saved) {
+    if (typeof saved.lang === 'string' && (!saved.lang || Object.hasOwn(messages, saved.lang))) {
+      state.lang = saved.lang;
+    }
+    if (typeof saved.sound === 'boolean') state.sound = saved.sound;
+    if (typeof saved.bilingual === 'boolean') state.bilingual = saved.bilingual;
+    if (typeof saved.category === 'string' && CATEGORIES.includes(saved.category)) {
+      state.category = saved.category;
+    }
+    if (Array.isArray(saved.bookmarks)) {
+      const unique = [];
+      const seen = new Set();
+      for (const id of saved.bookmarks) {
+        if (typeof id === 'string' && PROMPT_BY_ID.has(id) && !seen.has(id)) {
+          seen.add(id);
+          unique.push(id);
+        }
+      }
+      state.bookmarks = unique;
+    }
+    const cleanDeck = sanitizeDeck(saved.deck, state.category);
+    if (cleanDeck) {
+      state.deck = cleanDeck;
+      if (Number.isInteger(saved.cursor) && saved.cursor >= 0 && saved.cursor < cleanDeck.length) {
+        state.cursor = saved.cursor;
+      }
+    }
+  }
+  if (!state.deck.length && PROMPTS.length) {
+    state.deck = shuffledIds(state.category);
+    state.cursor = 0;
+  }
+}
+
+function resolveLanguage() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = matchLanguage(params.get('lang'));
+  if (urlLang) return urlLang;
+  if (state.lang && Object.hasOwn(messages, state.lang)) return state.lang;
+  return detectLanguage(navigator.languages, navigator.language);
+}
+
+function glossKey(lang) {
+  return lang === 'zh-TW' || lang === 'zh-CN' ? 'zh' : 'en';
+}
+
+function pad3(n) {
+  return String(n).padStart(3, '0');
+}
+
+function showToast(text, onUndo) {
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  const undoBtn = document.getElementById('toastUndo');
+  if (!toast || !toastText) return;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastText.textContent = text;
+  undoAction = typeof onUndo === 'function' ? onUndo : null;
+  if (undoBtn) {
+    undoBtn.hidden = !undoAction;
+    undoBtn.textContent = messages[currentLang].bookmarkUndo;
+  }
+  toast.hidden = false;
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+    undoAction = null;
+  }, undoAction ? 3600 : 1900);
+}
+
+// Crisp index-card flick: short low wood tap + filtered cardstock brush (no silent keep-alive audio).
+function playCardSound() {
+  if (!state.sound) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  try {
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    const now = audioCtx.currentTime;
+
+    // Layer 1: subtle damped desk tap for heavier cardstock feel
+    const osc = audioCtx.createOscillator();
+    const tapGain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(245, now);
+    osc.frequency.exponentialRampToValueAtTime(92, now + 0.042);
+    tapGain.gain.setValueAtTime(0.001, now);
+    tapGain.gain.linearRampToValueAtTime(0.095, now + 0.004);
+    tapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+    osc.connect(tapGain);
+    tapGain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.052);
+
+    // Layer 2: brief crisp cardstock slide noise
+    const duration = 0.052;
+    const sampleRate = audioCtx.sampleRate;
+    const frameCount = Math.max(1, Math.floor(sampleRate * duration));
+    const buffer = audioCtx.createBuffer(1, frameCount, sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < frameCount; i++) {
+      const env = Math.pow(1 - i / frameCount, 1.8);
+      data[i] = (Math.random() * 2 - 1) * env * 0.24;
+    }
+    const source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 2650;
+    filter.Q.value = 1.4;
+
+    const brushGain = audioCtx.createGain();
+    brushGain.gain.setValueAtTime(0.001, now);
+    brushGain.gain.linearRampToValueAtTime(0.11, now + 0.007);
+    brushGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    source.connect(filter);
+    filter.connect(brushGain);
+    brushGain.connect(audioCtx.destination);
+    source.start(now);
+    source.stop(now + duration + 0.008);
+  } catch {
+    // Softly ignore autoplay or audio hardware errors.
+  }
+}
+
+function closeAudioQuietly() {
+  if (!audioCtx) return;
+  try {
+    if (audioCtx.state !== 'closed') audioCtx.close().catch(() => {});
+  } catch {}
+  audioCtx = null;
+}
+
+function updateFeedbackLink() {
+  const feedback = document.getElementById('feedback');
+  if (!feedback) return;
+  const rel = typeof RELEASE === 'string' ? RELEASE : 'v001';
+  feedback.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&v=' +
+    encodeURIComponent(rel) + '&lang=' + encodeURIComponent(currentLang));
+}
+
+function ensurePromptVisibleInDeck(prompt) {
+  if (!prompt) return;
+  const idx = state.deck.indexOf(prompt.id);
+  if (idx >= 0) {
+    state.cursor = idx;
+    return;
+  }
+  state.category = 'all';
+  state.deck = shuffledIds('all');
+  const newIdx = state.deck.indexOf(prompt.id);
+  state.cursor = newIdx >= 0 ? newIdx : 0;
+  const filterSelect = document.getElementById('deckFilter');
+  if (filterSelect) filterSelect.value = 'all';
+  writeStorage();
+}
+
+function renderCard(prompt, animate) {
+  if (!prompt) return;
+  const card = document.getElementById('card');
+  const apply = () => {
+    activePromptId = prompt.id;
+    const t = messages[currentLang];
+    const gk = glossKey(currentLang);
+    const altKey = gk === 'zh' ? 'en' : 'zh';
+    const deckPos = state.deck.indexOf(prompt.id);
+    const idxNum = deckPos >= 0 ? deckPos + 1 : 1;
+
+    document.getElementById('cardIndex').textContent = pad3(idxNum) + ' / ' + pad3(state.deck.length);
+    document.getElementById('cardTag').textContent = t['cat_' + prompt.category] || '';
+    document.getElementById('askText').textContent = prompt.prompt[gk];
+
+    const altEl = document.getElementById('askTextAlt');
+    if (state.bilingual) {
+      altEl.textContent = prompt.prompt[altKey];
+      altEl.hidden = false;
+    } else {
+      altEl.hidden = true;
+      altEl.textContent = '';
+    }
+
+    document.getElementById('frameName').textContent = prompt.frame[gk];
+    document.getElementById('frameSource').textContent = prompt.source[gk] || '';
+
+    const searchBtn = document.getElementById('searchBtn');
+    if (searchBtn) {
+      searchBtn.setAttribute('href', 'https://www.google.com/search?q=' + encodeURIComponent(prompt.query));
+    }
+
+    const isSaved = state.bookmarks.includes(prompt.id);
+    const bmBtn = document.getElementById('bookmarkBtn');
+    if (bmBtn) {
+      bmBtn.setAttribute('aria-pressed', String(isSaved));
+      bmBtn.setAttribute('aria-label', isSaved ? t.bookmarkRemove : t.bookmarkAdd);
+    }
+  };
+
+  const reduceMotion = typeof matchMedia === 'function' &&
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!animate || !card || reduceMotion) {
+    apply();
+    return;
+  }
+  if (turnTimer) clearTimeout(turnTimer);
+  card.classList.add('is-turning');
+  turnTimer = setTimeout(() => {
+    apply();
+    card.classList.remove('is-turning');
+  }, 105);
+}
+
+function renderBookmarks() {
+  const list = document.getElementById('bookmarkList');
+  const empty = document.getElementById('bookmarkEmpty');
+  const count = document.getElementById('bookmarkCount');
+  if (!list || !empty || !count) return;
+
+  const t = messages[currentLang];
+  const gk = glossKey(currentLang);
+  count.textContent = String(state.bookmarks.length);
+  empty.hidden = state.bookmarks.length > 0;
+  list.replaceChildren();
+
+  for (const id of state.bookmarks) {
+    const prompt = PROMPT_BY_ID.get(id);
+    if (!prompt) continue;
+    const li = document.createElement('li');
+    li.className = 'bookmark-item';
+
+    const jump = document.createElement('button');
+    jump.type = 'button';
+    jump.className = 'bookmark-jump';
+    const title = document.createElement('strong');
+    title.textContent = prompt.prompt[gk];
+    const sub = document.createElement('span');
+    sub.textContent = (t['cat_' + prompt.category] || '') + ' · ' + prompt.frame[gk];
+    jump.append(title, sub);
+    jump.addEventListener('click', () => {
+      ensurePromptVisibleInDeck(prompt);
+      writeStorage();
+      renderCard(prompt, true);
+      updateHash(id);
+      const dlg = document.getElementById('helpDialog');
+      if (dlg?.open) dlg.close();
+    });
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'bookmark-del';
+    del.textContent = '×';
+    del.setAttribute('aria-label', t.bookmarkRemoveLabel + ' ' + prompt.frame[gk]);
+    del.addEventListener('click', () => removeBookmark(id));
+
+    li.append(jump, del);
+    list.append(li);
+  }
+}
+
+function updatePrefsUI() {
+  const t = messages[currentLang];
+  const soundBtn = document.getElementById('soundToggle');
+  if (soundBtn) {
+    soundBtn.setAttribute('aria-pressed', String(state.sound));
+    soundBtn.textContent = state.sound ? t.soundOn : t.soundOff;
+  }
+  const biBtn = document.getElementById('bilingualToggle');
+  if (biBtn) {
+    biBtn.setAttribute('aria-pressed', String(state.bilingual));
+    biBtn.textContent = state.bilingual ? t.bilingualBoth : t.bilingualSingle;
+  }
+  const filterSelect = document.getElementById('deckFilter');
+  if (filterSelect) {
+    filterSelect.setAttribute('aria-label', t.deckLabel);
+    filterSelect.value = state.category;
+  }
+}
+
+function applyLanguage(lang) {
+  currentLang = Object.hasOwn(messages, lang) ? lang : 'en';
+  const t = messages[currentLang];
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.appName;
+
+  const titleEl = document.getElementById('appTitle');
+  if (titleEl) titleEl.textContent = t.appName;
+
+  const versionEl = document.getElementById('version');
+  if (versionEl && typeof RELEASE === 'string') {
+    versionEl.textContent = RELEASE + ' · Beta';
+  }
+
+  for (const el of document.querySelectorAll('[data-text]')) {
+    const key = el.dataset.text;
+    if (key && Object.hasOwn(t, key)) {
+      el.textContent = t[key];
+    }
+  }
+
+  const langSelect = document.getElementById('language');
+  if (langSelect) {
+    langSelect.setAttribute('aria-label', t.language);
+    langSelect.value = state.lang;
+  }
+  const helpBtn = document.getElementById('help');
+  if (helpBtn) helpBtn.setAttribute('aria-label', t.help);
+  const closeBtn = document.getElementById('close');
+  if (closeBtn) closeBtn.setAttribute('aria-label', t.close);
+  const otherApps = document.getElementById('otherApps');
+  if (otherApps) otherApps.setAttribute('aria-label', t.otherAppsAria);
+
+  updateFeedbackLink();
+  updatePrefsUI();
+  renderBookmarks();
+
+  const currentPrompt = PROMPT_BY_ID.get(activePromptId) || PROMPT_BY_ID.get(state.deck[state.cursor]) || PROMPTS[0];
+  renderCard(currentPrompt, false);
+}
+
+function populateLanguageSelect() {
+  const select = document.getElementById('language');
+  if (!select) return;
+  select.replaceChildren();
+  const autoOpt = document.createElement('option');
+  autoOpt.value = '';
+  autoOpt.dataset.text = 'auto';
+  autoOpt.textContent = messages[currentLang].auto;
+  select.append(autoOpt);
+  for (const [code, dict] of Object.entries(messages)) {
+    const opt = document.createElement('option');
+    opt.value = code;
+    opt.textContent = dict.name;
+    select.append(opt);
+  }
+}
+
+function updateHash(id) {
+  if (!id || !PROMPT_BY_ID.has(id)) return;
+  try {
+    if (location.protocol !== 'file:') {
+      history.replaceState(history.state, '', '#' + encodeURIComponent(id));
+    } else {
+      location.hash = encodeURIComponent(id);
+    }
+  } catch {
+    // Ignore history restrictions.
+  }
+}
+
+function drawNext() {
+  if (!state.deck.length) return;
+  const lastId = activePromptId || state.deck[state.cursor];
+  let nextCursor = state.cursor + 1;
+  if (nextCursor >= state.deck.length) {
+    state.deck = shuffledIds(state.category, lastId);
+    nextCursor = 0;
+    showToast(messages[currentLang].cycleDone);
+  }
+  state.cursor = nextCursor;
+  const nextPrompt = PROMPT_BY_ID.get(state.deck[state.cursor]) || PROMPTS[0];
+  writeStorage();
+  playCardSound();
+  renderCard(nextPrompt, true);
+  updateHash(nextPrompt.id);
+}
+
+function switchCategory(cat) {
+  const nextCat = CATEGORIES.includes(cat) ? cat : 'all';
+  if (nextCat === state.category && sanitizeDeck(state.deck, nextCat)) return;
+  state.category = nextCat;
+  state.deck = shuffledIds(nextCat, activePromptId);
+  state.cursor = 0;
+  const nextPrompt = PROMPT_BY_ID.get(state.deck[0]) || PROMPTS[0];
+  writeStorage();
+  renderCard(nextPrompt, true);
+  if (nextPrompt) updateHash(nextPrompt.id);
+}
+
+function toggleBookmark() {
+  if (!activePromptId || !PROMPT_BY_ID.has(activePromptId)) return;
+  const idx = state.bookmarks.indexOf(activePromptId);
+  if (idx >= 0) {
+    removeBookmark(activePromptId);
+  } else {
+    state.bookmarks.unshift(activePromptId);
+    writeStorage();
+    renderBookmarks();
+    renderCard(PROMPT_BY_ID.get(activePromptId), false);
+    showToast(messages[currentLang].savedBookmark);
+  }
+}
+
+function removeBookmark(id) {
+  const idx = state.bookmarks.indexOf(id);
+  if (idx < 0) return;
+  state.bookmarks.splice(idx, 1);
+  writeStorage();
+  renderBookmarks();
+  if (activePromptId === id) {
+    renderCard(PROMPT_BY_ID.get(activePromptId), false);
+  }
+  showToast(messages[currentLang].removedBookmark, () => {
+    if (!state.bookmarks.includes(id) && PROMPT_BY_ID.has(id)) {
+      state.bookmarks.splice(Math.min(idx, state.bookmarks.length), 0, id);
+      writeStorage();
+      renderBookmarks();
+      if (activePromptId === id) {
+        renderCard(PROMPT_BY_ID.get(activePromptId), false);
+      }
+    }
+  });
+}
+
+function copyFallback(text) {
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function buildShareURL(prompt) {
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const url = new URL(location.href);
+    url.hash = encodeURIComponent(prompt.id);
+    return url.href;
+  }
+  return 'https://peterkuo.github.io/reframe-ask/#' + encodeURIComponent(prompt.id);
+}
+
+async function shareCurrentCard() {
+  const prompt = PROMPT_BY_ID.get(activePromptId);
+  if (!prompt) return;
+  updateHash(prompt.id);
+  const url = buildShareURL(prompt);
+  const gk = glossKey(currentLang);
+  const text = prompt.prompt[gk] + ' — ' + prompt.frame[gk];
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: messages[currentLang].appName, text, url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(messages[currentLang].copied);
+      return;
+    } catch {
+      // Fall through to execCommand fallback.
+    }
+  }
+  if (copyFallback(url)) {
+    showToast(messages[currentLang].copied);
+  } else {
+    showToast(messages[currentLang].shareFailed);
+  }
+}
+
+function readHashPrompt() {
+  try {
+    const raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+    if (raw && PROMPT_BY_ID.has(raw)) return PROMPT_BY_ID.get(raw);
+  } catch {
+    // Ignore malformed hash.
+  }
+  return null;
+}
+
+function showErrorEscape() {
+  const banner = document.getElementById('errorBanner');
+  if (banner) banner.hidden = false;
+}
+
+function bindEvents() {
+  document.getElementById('nextBtn')?.addEventListener('click', drawNext);
+  document.getElementById('shareBtn')?.addEventListener('click', shareCurrentCard);
+  document.getElementById('bookmarkBtn')?.addEventListener('click', toggleBookmark);
+
+  document.getElementById('help')?.addEventListener('click', () => {
+    renderBookmarks();
+    const dlg = document.getElementById('helpDialog');
+    if (dlg && !dlg.open) dlg.showModal();
+  });
+
+  document.getElementById('helpDialog')?.addEventListener('click', event => {
+    const dlg = event.currentTarget;
+    if (event.target === dlg) dlg.close();
+  });
+
+  document.getElementById('language')?.addEventListener('change', event => {
+    const chosen = event.currentTarget.value;
+    state.lang = chosen && Object.hasOwn(messages, chosen) ? chosen : '';
+    writeStorage();
+    applyLanguage(resolveLanguage());
+  });
+
+  document.getElementById('deckFilter')?.addEventListener('change', event => {
+    switchCategory(event.currentTarget.value);
+  });
+
+  document.getElementById('soundToggle')?.addEventListener('click', () => {
+    state.sound = !state.sound;
+    writeStorage();
+    updatePrefsUI();
+    if (state.sound) playCardSound();
+  });
+
+  document.getElementById('bilingualToggle')?.addEventListener('click', () => {
+    state.bilingual = !state.bilingual;
+    writeStorage();
+    updatePrefsUI();
+    const prompt = PROMPT_BY_ID.get(activePromptId);
+    if (prompt) renderCard(prompt, false);
+  });
+
+  document.getElementById('toastUndo')?.addEventListener('click', () => {
+    if (typeof undoAction === 'function') {
+      const fn = undoAction;
+      undoAction = null;
+      if (toastTimer) clearTimeout(toastTimer);
+      document.getElementById('toast').hidden = true;
+      fn();
+    }
+  });
+
+  document.getElementById('errorReload')?.addEventListener('click', () => location.assign(location.href));
+  document.getElementById('errorReset')?.addEventListener('click', () => {
+    clearStorage();
+    location.assign(location.href);
+  });
+
+  window.addEventListener('hashchange', () => {
+    const target = readHashPrompt();
+    if (target && target.id !== activePromptId) {
+      ensurePromptVisibleInDeck(target);
+      writeStorage();
+      renderCard(target, true);
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && audioCtx && audioCtx.state === 'running') {
+      audioCtx.suspend().catch(() => {});
+    }
+  });
+
+  window.addEventListener('pagehide', closeAudioQuietly);
+
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    const tag = event.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const dlg = document.getElementById('helpDialog');
+
+    if (event.key === '?' || (event.shiftKey && event.key === '/')) {
+      event.preventDefault();
+      if (dlg?.open) dlg.close();
+      else { renderBookmarks(); dlg?.showModal(); }
+      return;
+    }
+    if (dlg?.open) return;
+
+    if (event.key === 'ArrowRight' || event.key === ' ') {
+      if (tag === 'BUTTON' || tag === 'A') return;
+      event.preventDefault();
+      drawNext();
+    } else if (event.key === 'n' || event.key === 'N') {
+      event.preventDefault();
+      drawNext();
+    } else if (event.key === 'b' || event.key === 'B') {
+      event.preventDefault();
+      toggleBookmark();
+    } else if (event.key === 's' || event.key === 'S') {
+      event.preventDefault();
+      shareCurrentCard();
+    }
+  });
+
+  window.addEventListener('error', showErrorEscape);
+  window.addEventListener('unhandledrejection', showErrorEscape);
+}
+
+function init() {
+  loadState();
+  currentLang = resolveLanguage();
+  populateLanguageSelect();
+
+  const hashed = readHashPrompt();
+  if (hashed) {
+    ensurePromptVisibleInDeck(hashed);
+    activePromptId = hashed.id;
+  } else {
+    activePromptId = state.deck[state.cursor] || PROMPTS[0]?.id || '';
+  }
+
+  applyLanguage(currentLang);
+  bindEvents();
+}
+
+init();
+</script>
+</body>
+</html>

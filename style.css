@@ -193,10 +193,11 @@ body {
 .card-index {
   font-family: var(--font-mono);
   font-size: 0.84rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .card-meta {
@@ -204,6 +205,7 @@ body {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex: 0 1 auto;
 }
 
 .card-tag {
@@ -215,6 +217,9 @@ body {
   border-radius: 999px;
   padding: 2px 10px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(190px, 44vw);
 }
 
 .bookmark-btn {

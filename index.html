@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#eef1f4">
-  <meta name="description" content="Reframe Ask — 110 sharp, non-preachy questions paired with psychology and decision frameworks on one quiet index card. Offline-ready with zero uploads.">
+  <meta name="description" content="Reframe Ask — 1,000 sharp, non-preachy questions paired with psychology, philosophy, and decision frameworks on one quiet index card. Offline-ready with zero uploads.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Reframe Ask">
-  <meta property="og:description" content="No answers, no lectures — 110 sharp questions that interrupt rumination and pivot a stuck mind. Works offline with zero uploads.">
+  <meta property="og:description" content="No answers, no lectures — 1,000 sharp questions across ten themes that interrupt rumination and pivot a stuck mind. Works offline with zero uploads.">
   <title>Reframe Ask</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -29,7 +29,7 @@
     <header class="topbar">
       <div class="brand-group">
         <strong id="appTitle" class="app-title">Reframe Ask</strong>
-        <span class="version-line" dir="ltr"><small id="version">v001 · Beta</small> <span class="byline">by TaiOne</span></span>
+        <span class="version-line" dir="ltr"><small id="version">v002 · Beta</small> <span class="byline">by TaiOne</span></span>
       </div>
       <div class="top-controls">
         <select id="language" aria-label="Language"></select>
@@ -40,7 +40,7 @@
     <main class="stage">
       <article id="card" class="paper-card" aria-live="polite" aria-atomic="true">
         <div class="card-head">
-          <span id="cardIndex" class="card-index" dir="ltr">001 / 110</span>
+          <span id="cardIndex" class="card-index" dir="ltr">0001 / 1000</span>
           <div class="card-meta">
             <span id="cardTag" class="card-tag"></span>
             <button id="bookmarkBtn" type="button" class="bookmark-btn" aria-label="Save bookmark" aria-pressed="false">
@@ -120,12 +120,17 @@
       <div class="pref-row">
         <label for="deckFilter" data-text="deckLabel">Deck focus</label>
         <select id="deckFilter" class="pref-select" aria-label="Deck focus">
-          <option value="all" data-text="cat_all">All (110)</option>
+          <option value="all" data-text="cat_all">All (1,000)</option>
           <option value="detachment" data-text="cat_detachment">Self-detachment</option>
           <option value="decision" data-text="cat_decision">Decision anxiety</option>
           <option value="boundary" data-text="cat_boundary">Boundaries</option>
           <option value="creative" data-text="cat_creative">Creative block</option>
           <option value="time" data-text="cat_time">Time perspective</option>
+          <option value="anxiety" data-text="cat_anxiety">Anxiety unpacking</option>
+          <option value="priority" data-text="cat_priority">Work priorities</option>
+          <option value="body" data-text="cat_body">Body &amp; rest</option>
+          <option value="money" data-text="cat_money">Money &amp; values</option>
+          <option value="regret" data-text="cat_regret">Relationships &amp; regret</option>
         </select>
       </div>
       <div class="pref-row">
@@ -175,7 +180,7 @@
     <footer class="dialog-footer">
       <p class="muted-small" data-text="author"></p>
       <div class="footer-links">
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&amp;v=v001&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&amp;v=v002&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore other apps by TaiOne ↗</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>

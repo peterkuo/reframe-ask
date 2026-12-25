@@ -13,31 +13,52 @@ const { messages, detectLanguage } = req('../locales.js');
 const { REFRAME_PROMPTS } = req('../prompts.js');
 const read = file => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
 
-test('reframe-ask dataset has >= 100 unique sharp questions across 5 balanced categories', () => {
-  assert.ok(Array.isArray(REFRAME_PROMPTS) && REFRAME_PROMPTS.length === 110);
+test('reframe-ask dataset has >= 1000 unique sharp questions across 10 balanced categories', () => {
+  assert.ok(Array.isArray(REFRAME_PROMPTS) && REFRAME_PROMPTS.length === 1000);
   const ids = new Set();
   const zhPrompts = new Set();
   const enPrompts = new Set();
-  const counts = { detachment: 0, decision: 0, boundary: 0, creative: 0, time: 0 };
-  const forbiddenSimplified = /[个换这说为还时学发经开]/;
+  const framesZh = new Set();
+  const counts = {
+    detachment: 0, decision: 0, boundary: 0, creative: 0, time: 0,
+    anxiety: 0, priority: 0, body: 0, money: 0, regret: 0
+  };
+  const forbiddenSimplified = /[个换这说为还时学发经开观见让给对没门问进应种实关现从长线图题网脑气无义动总处区专与东两乐习书买乱争亏亚亲亿仅仓价众优伙伟传伤伦伪]/;
+  const forbiddenTerms = /舍不得|接触|脱掉|怎么|小数|烦人|让你|钱里|相信自己|一切都會好|你已經很棒|最好的安排|做最好的自己|擁抱不確定|愛自己|活在當下就好|你值得被愛/;
   for (const p of REFRAME_PROMPTS) {
     assert.match(p.id, /^[a-z0-9-]+$/);
     assert.ok(!ids.has(p.id), 'Duplicate id: ' + p.id);
     assert.ok(!zhPrompts.has(p.prompt.zh), 'Duplicate zh prompt: ' + p.id);
     assert.ok(!enPrompts.has(p.prompt.en.toLowerCase()), 'Duplicate en prompt: ' + p.id);
+    assert.ok(!framesZh.has(p.frame.zh), 'Duplicate zh frame: ' + p.id + ' (' + p.frame.zh + ')');
     ids.add(p.id);
     zhPrompts.add(p.prompt.zh);
     enPrompts.add(p.prompt.en.toLowerCase());
+    framesZh.add(p.frame.zh);
     assert.ok(Object.hasOwn(counts, p.category), 'Invalid category: ' + p.id);
     counts[p.category]++;
     assert.ok(p.prompt?.zh?.trim() && p.prompt?.en?.trim(), p.id + ' prompt');
     assert.ok(p.frame?.zh?.trim() && p.frame?.en?.trim(), p.id + ' frame');
     assert.ok(p.source?.zh?.trim() && p.source?.en?.trim(), p.id + ' source');
     assert.ok(p.query?.trim(), p.id + ' query');
-    assert.ok(!forbiddenSimplified.test(p.prompt.zh + p.frame.zh + p.source.zh), 'Simplified char leaked in ' + p.id);
+    const zhBlob = p.prompt.zh + p.frame.zh + p.source.zh;
+    assert.ok(!forbiddenSimplified.test(zhBlob), 'Simplified char leaked in ' + p.id);
+    assert.ok(!forbiddenTerms.test(zhBlob), 'Forbidden term/cliche in ' + p.id);
   }
   for (const [cat, n] of Object.entries(counts)) {
-    assert.equal(n, 22, `Expected 22 prompts in ${cat}, got ${n}`);
+    assert.equal(n, 100, `Expected 100 prompts in ${cat}, got ${n}`);
+  }
+  const legacyAnchors = [
+    [0, 'friend-advice'],
+    [21, 'outsider-memo'],
+    [22, 'ten-ten-ten'],
+    [44, 'whose-task'],
+    [66, 'ugly-draft'],
+    [88, 'five-year-echo'],
+    [109, 'ten-year-anchor']
+  ];
+  for (const [idx, expectedId] of legacyAnchors) {
+    assert.equal(REFRAME_PROMPTS[idx].id, expectedId, `Legacy index ${idx} shifted`);
   }
   for (const required of ['ten-ten-ten', 'courtroom-evidence', 'inversion-guarantee', 'pre-mortem', 'whose-task']) {
     assert.ok(ids.has(required), 'Missing required prompt: ' + required);
@@ -98,7 +119,7 @@ test('cache and home screen assets are local', () => {
   const files = new Set();
   const self = { registration: { scope: 'https://example.org/reframe-ask/' }, addEventListener() {} };
   runInNewContext(read('sw.js') + '\nfor (const f of files) seen.add(f);',
-    { self, seen: files, importScripts() {}, RELEASE: 'v001' });
+    { self, seen: files, importScripts() {}, RELEASE: 'v002' });
   for (const f of files) assert.ok(f.startsWith('./') && existsSync(f), f);
   for (const [, url] of read('index.html').matchAll(/(?:href|src)="(\.\/[^"]+)"/g)) assert.ok(files.has(url), url);
   const manifest = JSON.parse(read('manifest.webmanifest'));
@@ -221,7 +242,7 @@ test('preview server allows every local asset referenced by index.html and sw.js
   const files = new Set();
   const self = { registration: { scope: 'https://example.org/reframe-ask/' }, addEventListener() {} };
   runInNewContext(read('sw.js') + '\nfor (const f of files) seen.add(f);',
-    { self, seen: files, importScripts() {}, RELEASE: 'v001' });
+    { self, seen: files, importScripts() {}, RELEASE: 'v002' });
   for (const [, url] of read('index.html').matchAll(/(?:href|src)="(\.\/[^"]+)"/g)) files.add(url);
   for (const f of files) {
     if (f === './') continue;

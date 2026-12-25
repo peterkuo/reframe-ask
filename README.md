@@ -2,20 +2,20 @@
 
 **Live site:** https://peterkuo.github.io/reframe-ask/
 **Public directory:** https://peterkuo.github.io/webApps/
-**Status:** `v001 · Beta`
+**Status:** `v002 · Beta`
 
-No answers. No lectures. Just **110 sharp, non-preachy questions** on one quiet index card — crafted to interrupt rumination and pivot a stuck mind across five themes: self-detachment, decision anxiety, relationship boundaries, creative block, and time perspective.
+No answers. No lectures. Just **1,000 sharp, non-preachy questions** on one quiet index card — crafted to interrupt rumination and pivot a stuck mind across **ten balanced themes** (100 prompts each): self-detachment, decision anxiety, relationship boundaries, creative block, time perspective, anxiety unpacking, work priorities, body & rest, money & values, and relationships & regret.
 
-Each prompt names the verifiable psychology, philosophy, or decision-making framework behind it (such as the *10-10-10 Rule*, *Socratic Questioning*, *Inversion*, *Pre-Mortem*, and *Separation of Tasks*), paired with a one-tap **Explore on Google ↗** link to dig deeper into the method itself.
+Each prompt names a distinct, verifiable psychology, philosophy, behavioral economics, systems, or decision-making framework (such as the *10-10-10 Rule*, *Socratic Questioning*, *Inversion*, *Pre-Mortem*, *Separation of Tasks*, *Intolerance of Uncertainty*, *Theory of Constraints*, *Body-Budgeting*, *Pain of Paying*, and *Ideal-Self vs. Ought-Self Regret*), paired with a one-tap **Explore on Google ↗** link to dig deeper into the method itself.
 
 ## Features
 
-- **Minimal index card:** Monospace card counter (`001 / 110`), subtle category pill, sharp question, hairline divider, framework name, and concise source attribution.
+- **Minimal index card:** 4-digit monospace tabular card counter (`0001 / 1000` / `0042 / 1000`), subtle category pill, sharp question, hairline divider, framework name, and concise source attribution.
 - **One-hand bottom action dock:**
-  - **Next question** — full-deck Fisher-Yates shuffle without repeats until every prompt in the current deck has appeared, with a subtle optional cardstock flick sound.
-  - **Explore on Google ↗** — opens a curated search query for the underlying psychology or decision framework in a new tab.
-  - **Share prompt** — locks a `#prompt-id` URL hash so anyone opening the link lands directly on the exact same question.
-- **Local bookmarks & category focus inside `?`:** Save favorites from the card corner, jump back to them anytime, remove them with Undo, and optionally focus the deck on a single category (`All`, `Self-detachment`, `Decision anxiety`, `Boundaries`, `Creative block`, `Time perspective`). Opening a `#id` link automatically switches back to `All` if needed so shared links always resolve.
+  - **Next question** — full-deck Fisher-Yates shuffle without repeats until all 1,000 prompts (or the focused 100-card category) have appeared, with a subtle optional cardstock flick sound.
+  - **Explore on Google ↗** — opens a curated search query for the underlying framework in a new tab.
+  - **Share prompt** — locks a `#prompt-id` URL hash so anyone opening the link lands directly on the exact same question (all original 110 `#id` links keep their exact original positions).
+- **Local bookmarks & 10-category deck focus inside `?`:** Save favorites from the card corner, jump back to them anytime, remove them with Undo, and optionally focus the deck on any of ten balanced categories. Opening a `#id` link automatically switches back to `All (1,000)` if needed so shared links always resolve.
 - **Preferences inside `?`:** Toggle the synthesized cardstock tap sound and switch between single-language and bilingual `EN + 繁中` question display.
 - **Languages:** Prompts and framework notes are curated in Traditional Chinese (`zh-TW`) and English (`en`); interface controls, Help, sharing, and install guidance are localized in **18 languages** (including RTL Arabic).
 - **Offline & portable:** Service Worker caching with separate browser/installed update modes, plus a single-file portable `offline.html` download (`Ctrl+S` / `⌘S`).

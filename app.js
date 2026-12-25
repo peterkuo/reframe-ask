@@ -7,7 +7,10 @@ const STORAGE_KEY = 'reframe-ask:state:v1';
 const SCHEMA_VERSION = 1;
 const PROMPTS = typeof REFRAME_PROMPTS !== 'undefined' ? REFRAME_PROMPTS : [];
 const PROMPT_BY_ID = new Map(PROMPTS.map(p => [p.id, p]));
-const CATEGORIES = ['all', 'detachment', 'decision', 'boundary', 'creative', 'time'];
+const CATEGORIES = [
+  'all', 'detachment', 'decision', 'boundary', 'creative', 'time',
+  'anxiety', 'priority', 'body', 'money', 'regret'
+];
 
 let state = {
   schemaVersion: SCHEMA_VERSION,
@@ -134,8 +137,8 @@ function glossKey(lang) {
   return lang === 'zh-TW' || lang === 'zh-CN' ? 'zh' : 'en';
 }
 
-function pad3(n) {
-  return String(n).padStart(3, '0');
+function pad4(n) {
+  return String(n).padStart(4, '0');
 }
 
 function showToast(text, onUndo) {
@@ -227,7 +230,7 @@ function closeAudioQuietly() {
 function updateFeedbackLink() {
   const feedback = document.getElementById('feedback');
   if (!feedback) return;
-  const rel = typeof RELEASE === 'string' ? RELEASE : 'v001';
+  const rel = typeof RELEASE === 'string' ? RELEASE : 'v002';
   feedback.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&v=' +
     encodeURIComponent(rel) + '&lang=' + encodeURIComponent(currentLang));
 }
@@ -259,7 +262,7 @@ function renderCard(prompt, animate) {
     const deckPos = state.deck.indexOf(prompt.id);
     const idxNum = deckPos >= 0 ? deckPos + 1 : 1;
 
-    document.getElementById('cardIndex').textContent = pad3(idxNum) + ' / ' + pad3(state.deck.length);
+    document.getElementById('cardIndex').textContent = pad4(idxNum) + ' / ' + pad4(state.deck.length);
     document.getElementById('cardTag').textContent = t['cat_' + prompt.category] || '';
     document.getElementById('askText').textContent = prompt.prompt[gk];
 

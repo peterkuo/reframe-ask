@@ -200,8 +200,44 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   min-height: var(--tap-min);
+}
+
+.card-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.card-prev-btn {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  margin-inline-start: -10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.card-prev-btn:hover:not(:disabled) {
+  color: var(--ink);
+  background-color: rgba(24, 32, 40, 0.05);
+}
+
+.card-prev-btn:disabled {
+  opacity: 0.24;
+  cursor: default;
+}
+
+[dir="rtl"] .card-prev-btn svg {
+  transform: scaleX(-1);
 }
 
 .card-index {
@@ -217,23 +253,43 @@ body {
 .card-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   flex: 0 1 auto;
 }
 
 .card-tag {
+  font-family: inherit;
   font-size: 0.74rem;
   font-weight: 500;
+  line-height: 1.3;
   color: var(--accent);
   border: 1px solid rgba(37, 75, 98, 0.24);
   background-color: rgba(37, 75, 98, 0.06);
   border-radius: 999px;
-  padding: 2px 10px;
+  padding: 5px 11px;
+  min-height: 30px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: min(190px, 44vw);
+  max-width: min(190px, 42vw);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.card-tag:hover {
+  border-color: rgba(37, 75, 98, 0.45);
+  background-color: rgba(37, 75, 98, 0.12);
+}
+
+.card-tag.is-filtered {
+  border-color: var(--accent);
+  background-color: rgba(37, 75, 98, 0.14);
+  font-weight: 600;
+}
+
+.card-tag:empty {
+  display: none;
 }
 
 .bookmark-btn {
@@ -310,6 +366,12 @@ body {
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--accent);
+}
+
+.frame-name-alt {
+  font-weight: 400;
+  font-size: 0.9em;
+  color: var(--ink-muted);
 }
 
 .frame-source {
@@ -390,8 +452,12 @@ body {
 /* --- Non-shifting Toast --- */
 .toast {
   position: fixed;
+  top: auto;
+  right: auto;
   left: 50%;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+  margin: 0;
+  border: 0;
   transform: translateX(-50%);
   background-color: var(--ink);
   color: var(--surface);
@@ -542,10 +608,12 @@ dialog::backdrop {
 .bookmark-list {
   list-style: none;
   margin: 8px 0 0;
-  padding: 0;
+  padding: 0 2px 0 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
 }
 
 .bookmark-item {
@@ -855,7 +923,7 @@ dialog details pre {
 
 /* --- Respect Reduced Motion --- */
 @media (prefers-reduced-motion: reduce) {
-  .paper-card, .btn, .icon-btn, .bookmark-btn {
+  .paper-card, .btn, .icon-btn, .bookmark-btn, .card-prev-btn, .card-tag {
     transition: none;
   }
   .paper-card.is-turning {
@@ -869,7 +937,7 @@ dialog details pre {
     <header class="topbar">
       <div class="brand-group">
         <strong id="appTitle" class="app-title">Reframe Ask</strong>
-        <span class="version-line" dir="ltr"><small id="version">v002 · Beta</small> <span class="byline">by TaiOne</span></span>
+        <span class="version-line" dir="ltr"><small id="version">v003 · Beta</small> <span class="byline">by TaiOne</span></span>
       </div>
       <div class="top-controls">
         <select id="language" aria-label="Language"></select>
@@ -880,9 +948,16 @@ dialog details pre {
     <main class="stage">
       <article id="card" class="paper-card" aria-live="polite" aria-atomic="true">
         <div class="card-head">
-          <span id="cardIndex" class="card-index" dir="ltr">0001 / 1000</span>
+          <div class="card-nav">
+            <button id="prevBtn" type="button" class="card-prev-btn" aria-label="Previous question" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </button>
+            <span id="cardIndex" class="card-index" dir="ltr"></span>
+          </div>
           <div class="card-meta">
-            <span id="cardTag" class="card-tag"></span>
+            <button id="cardTag" type="button" class="card-tag" aria-label="Deck focus"></button>
             <button id="bookmarkBtn" type="button" class="bookmark-btn" aria-label="Save bookmark" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6.5 4.5h11a1 1 0 0 1 1 1v14l-6.5-4-6.5 4v-14a1 1 0 0 1 1-1Z"></path>
@@ -892,11 +967,11 @@ dialog details pre {
         </div>
 
         <div class="card-body">
-          <h1 id="askText" class="ask-text" dir="auto">How will this decision look 10 minutes from now, 10 months from now, and 10 years from now?</h1>
+          <h1 id="askText" class="ask-text" dir="auto"></h1>
           <p id="askTextAlt" class="ask-text-alt" dir="auto" hidden></p>
           <div class="hairline" aria-hidden="true"></div>
-          <p id="frameName" class="frame-name" dir="auto">10-10-10 Rule</p>
-          <p id="frameSource" class="frame-source" dir="auto">Suzy Welch, 2009</p>
+          <p id="frameName" class="frame-name" dir="auto"></p>
+          <p id="frameSource" class="frame-source" dir="auto"></p>
         </div>
       </article>
     </main>
@@ -927,7 +1002,7 @@ dialog details pre {
     </nav>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual" hidden>
     <span id="toastText"></span>
     <button id="toastUndo" type="button" class="toast-undo" hidden data-text="bookmarkUndo">Undo</button>
   </div>
@@ -945,15 +1020,6 @@ dialog details pre {
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" class="icon-btn" aria-label="Close">×</button>
     </form>
-
-    <section class="dialog-section">
-      <div class="section-head">
-        <h3 data-text="bookmarkTitle">Saved questions</h3>
-        <span id="bookmarkCount" class="count-pill" dir="ltr">0</span>
-      </div>
-      <p id="bookmarkEmpty" class="muted-text" data-text="bookmarkEmpty"></p>
-      <ul id="bookmarkList" class="bookmark-list"></ul>
-    </section>
 
     <section class="dialog-section">
       <h3 data-text="prefsTitle">Preferences</h3>
@@ -985,6 +1051,15 @@ dialog details pre {
     </section>
 
     <section class="dialog-section">
+      <div class="section-head">
+        <h3 data-text="bookmarkTitle">Saved questions</h3>
+        <span id="bookmarkCount" class="count-pill" dir="ltr">0</span>
+      </div>
+      <p id="bookmarkEmpty" class="muted-text" data-text="bookmarkEmpty"></p>
+      <ul id="bookmarkList" class="bookmark-list"></ul>
+    </section>
+
+    <section class="dialog-section">
       <h3 data-text="guideTitle">How to use</h3>
       <p class="guide-p" data-text="guideShuffle"></p>
       <p class="guide-p" data-text="guideBookmark"></p>
@@ -998,7 +1073,7 @@ dialog details pre {
     <footer class="dialog-footer">
       <p class="muted-small" data-text="author"></p>
       <div class="footer-links">
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&amp;v=v002&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&amp;v=v003&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore other apps by TaiOne ↗</a>
         <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
 
@@ -1025,7 +1100,7 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1070,11 +1145,11 @@ const messages = {
     "guideShuffle": "Tap Next question to move through all 1,000 prompts (or a single category) in a shuffled deck with no repeats until every card has appeared.",
     "guideBookmark": "Bookmark favorites on the card corner and revisit them anytime right here. Everything stays only on this device.",
     "guideShare": "Share prompt locks a link with #id so anyone opening it lands directly on the exact same question.",
-    "guideShortcuts": "Keyboard: Space / → / N draws next, B toggles bookmark, S shares, ? opens Help, Esc closes, Ctrl/⌘+S saves offline HTML.",
+    "guideShortcuts": "Keyboard: Space / → / N draws next, ← / P goes back, B toggles bookmark, S shares, ? opens Help, Esc closes, Ctrl/⌘+S saves offline HTML.",
     "guidePrivacy": "Zero accounts, zero tracking of saved cards or clicks, zero external CDNs. Works offline anytime.",
     "otherApps": "Explore other apps by TaiOne ↗",
     "otherAppsAria": "Explore other apps by TaiOne (opens in a new tab)",
-    "copied": "Link copied.",
+    "copied": "Prompt and link copied.",
     "shareFailed": "Could not copy link. Copy the address bar URL instead.",
     "cycleDone": "Deck complete — freshly shuffled.",
     "errorFallback": "Something unexpected happened. Your saved questions remain untouched.",
@@ -1107,7 +1182,10 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "prevCard": "Previous question",
+    "filterActive": "Filtered",
+    "switchedCategory": "Switched to: {cat} ({count})"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1148,11 +1226,11 @@ const messages = {
     "guideShuffle": "按「抽下一問」會以整副洗牌順序閱讀全部 1,000 則提問（或單一類別），抽完一輪前絕不重複。",
     "guideBookmark": "輕點卡片右上角的書籤即可收藏，所有書籤都在這裡管理，隨時點選即可跳回原卡。",
     "guideShare": "「分享這一問」會將目前問句鎖定在網址 #id，對方打開就能直接看見同一張問句卡。",
-    "guideShortcuts": "鍵盤快捷鍵：空白鍵 / → / N 抽下一問、B 收藏、S 分享、? 開啟說明、Esc 關閉、Ctrl/⌘+S 下載離線版。",
+    "guideShortcuts": "鍵盤快捷鍵：空白鍵 / → / N 抽下一問、← / P 回上一問、B 收藏、S 分享、? 開啟說明、Esc 關閉、Ctrl/⌘+S 下載離線版。",
     "guidePrivacy": "零帳號、零上傳、零外部 CDN，不追蹤你的閱讀與書籤，斷網也能完整使用。",
     "otherApps": "查看 TaiOne 的其他應用程式 ↗",
     "otherAppsAria": "查看 TaiOne 的其他應用程式（另開分頁）",
-    "copied": "已複製該問專屬連結。",
+    "copied": "已複製提問與連結。",
     "shareFailed": "無法自動複製，請直接複製網址列。",
     "cycleDone": "一輪抽完，已重新洗牌。",
     "errorFallback": "發生非預期錯誤，你的書籤與資料仍然安全。",
@@ -1185,7 +1263,10 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "prevCard": "上一問",
+    "filterActive": "篩選中",
+    "switchedCategory": "已切換至：{cat}（{count} 則）"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1226,11 +1307,11 @@ const messages = {
     "guideShuffle": "点击“抽下一问”，按洗牌顺序浏览全部 1,000 则提问（或单一分类），一轮内不重复。",
     "guideBookmark": "点击卡片右上角书签即可收藏，全部书签仅保存于本机。",
     "guideShare": "“分享这一问”会以 #id 锁定当前卡片，打开即可直达。",
-    "guideShortcuts": "快捷键：空格 / → / N 下一问、B 收藏、S 分享、? 帮助、Esc 关闭、Ctrl/⌘+S 下载离线版。",
+    "guideShortcuts": "快捷键：空格 / → / N 下一问、← / P 上一问、B 收藏、S 分享、? 帮助、Esc 关闭、Ctrl/⌘+S 下载离线版。",
     "guidePrivacy": "无账号、零上传、无外部 CDN，离线即可完整使用。",
     "otherApps": "查看 TaiOne 的其他应用 ↗",
     "otherAppsAria": "查看 TaiOne 的其他应用（在新标签页打开）",
-    "copied": "已复制该问链接。",
+    "copied": "已复制提问与链接。",
     "shareFailed": "无法自动复制，请复制地址栏链接。",
     "cycleDone": "一轮已看完，已重新洗牌。",
     "errorFallback": "发生意外错误，你的书签仍安全保存在本机。",
@@ -1263,7 +1344,10 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "prevCard": "上一问",
+    "filterActive": "筛选中",
+    "switchedCategory": "已切换至：{cat}（{count} 则）"
   },
   "ja": {
     "name": "日本語",
@@ -1304,11 +1388,11 @@ const messages = {
     "guideShuffle": "「次の問い」で全1,000問（または選択カテゴリ）を重複なくシャッフル順にめくれます。",
     "guideBookmark": "カード右上のしおりで保存し、ここからいつでも見返せます。保存先は端末内のみです。",
     "guideShare": "「この問いを共有」は #id 付きURLで同じカードに直接開けるリンクを作ります。",
-    "guideShortcuts": "Space / → / N 次へ、B しおり、S 共有、? ヘルプ、Esc 閉じる、Ctrl/⌘+S オフライン保存。",
+    "guideShortcuts": "キーボード：Space / → / N で次へ、← / P で戻る、B でブックマーク、S で共有、? でヘルプ、Esc で閉じる、Ctrl/⌘+S でオフラインHTML保存。",
     "guidePrivacy": "アカウント不要・送信ゼロ・外部CDNなし。オフラインでも動作します。",
     "otherApps": "TaiOne の他のアプリを見る ↗",
     "otherAppsAria": "TaiOne の他のアプリを見る（新しいタブで開く）",
-    "copied": "リンクをコピーしました。",
+    "copied": "質問とリンクをコピーしました。",
     "shareFailed": "コピーできませんでした。アドレスバーからコピーしてください。",
     "cycleDone": "全問を表示したためシャッフルし直しました。",
     "errorFallback": "予期しないエラーが発生しましたが、保存データは安全です。",
@@ -1341,7 +1425,10 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "prevCard": "前の質問",
+    "filterActive": "絞り込み中",
+    "switchedCategory": "切り替えました：{cat}（{count}件）"
   },
   "ko": {
     "name": "한국어",
@@ -1382,11 +1469,11 @@ const messages = {
     "guideShuffle": "‘다음 질문’으로 1,000개 질문(또는 선택 분류)을 중복 없이 셔플 순서대로 봅니다.",
     "guideBookmark": "카드 오른쪽 위 북마크에 저장하고 여기서 언제든 다시 열 수 있습니다.",
     "guideShare": "‘이 질문 공유’는 #id 링크로 같은 카드를 바로 열 수 있게 해 줍니다.",
-    "guideShortcuts": "단축키: Space / → / N 다음, B 북마크, S 공유, ? 도움말, Esc 닫기, Ctrl/⌘+S 오프라인 저장.",
+    "guideShortcuts": "단축키: Space / → / N 다음 질문, ← / P 이전 질문, B 북마크, S 공유, ? 도움말, Esc 닫기, Ctrl/⌘+S 오프라인 HTML 저장.",
     "guidePrivacy": "계정 없음, 업로드 없음, 외부 CDN 없음. 오프라인에서도 작동합니다.",
     "otherApps": "TaiOne의 다른 앱 보기 ↗",
     "otherAppsAria": "TaiOne의 다른 앱 보기 (새 탭에서 열림)",
-    "copied": "링크를 복사했습니다.",
+    "copied": "질문과 링크를 복사했습니다.",
     "shareFailed": "복사하지 못했습니다. 주소창의 URL을 복사하세요.",
     "cycleDone": "모든 질문을 보았습니다. 다시 섞었습니다.",
     "errorFallback": "예상치 못한 오류가 발생했지만 저장한 질문은 안전합니다.",
@@ -1419,7 +1506,10 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "prevCard": "이전 질문",
+    "filterActive": "필터됨",
+    "switchedCategory": "전환됨: {cat} ({count}개)"
   },
   "es": {
     "name": "Español",
@@ -1460,11 +1550,11 @@ const messages = {
     "guideShuffle": "Pulsa Siguiente pregunta para recorrer las 1.000 entradas barajadas (o una categoría) sin repetir.",
     "guideBookmark": "Guarda favoritas en la esquina de la tarjeta. Todo permanece solo en tu dispositivo.",
     "guideShare": "Compartir crea un enlace con #id para abrir directamente la misma pregunta.",
-    "guideShortcuts": "Atajos: Espacio / → / N siguiente, B marcador, S compartir, ? ayuda, Esc cerrar, Ctrl/⌘+S guardar HTML.",
+    "guideShortcuts": "Teclado: Espacio / → / N siguiente, ← / P anterior, B marcador, S compartir, ? ayuda, Esc cerrar, Ctrl/⌘+S guardar HTML sin conexión.",
     "guidePrivacy": "Sin cuentas, sin envíos ni CDN externos. Funciona sin conexión.",
     "otherApps": "Ver otras apps de TaiOne ↗",
     "otherAppsAria": "Ver otras apps de TaiOne (abre una nueva pestaña)",
-    "copied": "Enlace copiado.",
+    "copied": "Pregunta y enlace copiados.",
     "shareFailed": "No se pudo copiar. Copia la dirección del navegador.",
     "cycleDone": "Mazo completado: barajado de nuevo.",
     "errorFallback": "Ocurrió un error inesperado, pero tus preguntas guardadas siguen intactas.",
@@ -1497,7 +1587,10 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "prevCard": "Pregunta anterior",
+    "filterActive": "Filtrado",
+    "switchedCategory": "Cambiado a: {cat} ({count})"
   },
   "pt": {
     "name": "Português",
@@ -1538,11 +1631,11 @@ const messages = {
     "guideShuffle": "Toque em Próxima pergunta para percorrer as 1.000 perguntas embaralhadas (ou uma categoria) sem repetir.",
     "guideBookmark": "Salve suas preferidas no canto do cartão. Tudo fica somente neste aparelho.",
     "guideShare": "Compartilhar cria um link #id que abre exatamente o mesmo cartão.",
-    "guideShortcuts": "Atalhos: Espaço / → / N próxima, B favorito, S compartilhar, ? ajuda, Esc fechar, Ctrl/⌘+S salvar HTML.",
+    "guideShortcuts": "Teclado: Espaço / → / N próxima, ← / P anterior, B favorito, S compartilhar, ? ajuda, Esc fechar, Ctrl/⌘+S salvar HTML offline.",
     "guidePrivacy": "Sem conta, sem envio de dados e sem CDNs externos. Funciona offline.",
     "otherApps": "Ver outros apps de TaiOne ↗",
     "otherAppsAria": "Ver outros apps de TaiOne (abre nova aba)",
-    "copied": "Link copiado.",
+    "copied": "Pergunta e link copiados.",
     "shareFailed": "Não foi possível copiar. Copie o endereço manualmente.",
     "cycleDone": "Ciclo completo — embaralhado novamente.",
     "errorFallback": "Algo inesperado aconteceu, mas seus favoritos estão seguros.",
@@ -1575,7 +1668,10 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "prevCard": "Pergunta anterior",
+    "filterActive": "Filtrado",
+    "switchedCategory": "Alterado para: {cat} ({count})"
   },
   "fr": {
     "name": "Français",
@@ -1616,11 +1712,11 @@ const messages = {
     "guideShuffle": "Touchez Question suivante pour parcourir les 1 000 questions mélangées (ou une catégorie) sans doublon.",
     "guideBookmark": "Ajoutez vos coups de cœur depuis le coin de la carte. Tout reste localement sur l’appareil.",
     "guideShare": "Partager crée un lien #id ouvrant directement la même carte.",
-    "guideShortcuts": "Clavier : Espace / → / N suivant, B signet, S partager, ? aide, Échap fermer, Ctrl/⌘+S enregistrer HTML.",
+    "guideShortcuts": "Clavier : Espace / → / N suivante, ← / P précédente, B favori, S partager, ? aide, Esc fermer, Ctrl/⌘+S enregistrer le HTML hors ligne.",
     "guidePrivacy": "Sans compte, sans envoi de données ni CDN externe. Utilisable hors ligne.",
     "otherApps": "Voir les autres apps de TaiOne ↗",
     "otherAppsAria": "Voir les autres apps de TaiOne (nouvel onglet)",
-    "copied": "Lien copié.",
+    "copied": "Question et lien copiés.",
     "shareFailed": "Copie impossible. Copiez l’URL depuis la barre d’adresse.",
     "cycleDone": "Paquet terminé — mélangé de nouveau.",
     "errorFallback": "Une erreur inattendue est survenue, vos favoris restent intacts.",
@@ -1653,7 +1749,10 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "prevCard": "Question précédente",
+    "filterActive": "Filtré",
+    "switchedCategory": "Passé à : {cat} ({count})"
   },
   "de": {
     "name": "Deutsch",
@@ -1694,11 +1793,11 @@ const messages = {
     "guideShuffle": "Tippe auf Nächste Frage, um alle 1.000 Fragen (oder eine Kategorie) gemischt und ohne Wiederholung zu lesen.",
     "guideBookmark": "Speichere Favoriten direkt an der Karte. Alles bleibt ausschließlich auf diesem Gerät.",
     "guideShare": "Teilen erzeugt einen Link mit #id, der genau diese Karte öffnet.",
-    "guideShortcuts": "Tasten: Leertaste / → / N weiter, B Lesezeichen, S teilen, ? Hilfe, Esc schließen, Strg/⌘+S offline speichern.",
+    "guideShortcuts": "Tastatur: Leertaste / → / N nächste, ← / P zurück, B Lesezeichen, S teilen, ? Hilfe, Esc schließen, Ctrl/⌘+S Offline-HTML speichern.",
     "guidePrivacy": "Ohne Konto, ohne Uploads, ohne externe CDNs. Funktioniert offline.",
     "otherApps": "Weitere Apps von TaiOne ↗",
     "otherAppsAria": "Weitere Apps von TaiOne (neuer Tab)",
-    "copied": "Link kopiert.",
+    "copied": "Frage und Link kopiert.",
     "shareFailed": "Kopieren fehlgeschlagen. Kopiere die URL aus der Adressleiste.",
     "cycleDone": "Durchlauf beendet – neu gemischt.",
     "errorFallback": "Ein unerwarteter Fehler ist aufgetreten; deine Lesezeichen bleiben erhalten.",
@@ -1731,7 +1830,10 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "prevCard": "Vorherige Frage",
+    "filterActive": "Gefiltert",
+    "switchedCategory": "Gewechselt zu: {cat} ({count})"
   },
   "it": {
     "name": "Italiano",
@@ -1772,11 +1874,11 @@ const messages = {
     "guideShuffle": "Tocca Prossima domanda per sfogliare tutte le 1.000 domande mescolate (o una categoria) senza ripetizioni.",
     "guideBookmark": "Salva le preferite nell’angolo della scheda. Tutto resta solo su questo dispositivo.",
     "guideShare": "Condividi crea un link #id che apre esattamente la stessa scheda.",
-    "guideShortcuts": "Tasti: Spazio / → / N avanti, B segnalibro, S condividi, ? guida, Esc chiudi, Ctrl/⌘+S salva HTML.",
+    "guideShortcuts": "Tastiera: Spazio / → / N successiva, ← / P precedente, B segnalibro, S condividi, ? guida, Esc chiudi, Ctrl/⌘+S salva HTML offline.",
     "guidePrivacy": "Zero account, zero invii dati, zero CDN esterni. Funziona offline.",
     "otherApps": "Scopri altre app di TaiOne ↗",
     "otherAppsAria": "Scopri altre app di TaiOne (nuova scheda)",
-    "copied": "Link copiato.",
+    "copied": "Domanda e link copiati.",
     "shareFailed": "Impossibile copiare. Copia l’indirizzo dalla barra.",
     "cycleDone": "Mazzo completato: rimescolato.",
     "errorFallback": "Si è verificato un errore imprevisto; i segnalibri sono al sicuro.",
@@ -1809,7 +1911,10 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "prevCard": "Domanda precedente",
+    "filterActive": "Filtrato",
+    "switchedCategory": "Passato a: {cat} ({count})"
   },
   "ru": {
     "name": "Русский",
@@ -1850,11 +1955,11 @@ const messages = {
     "guideShuffle": "Нажимайте «Следующий вопрос», чтобы пройти все 1 000 карточек (или одну категорию) без повторов.",
     "guideBookmark": "Сохраняйте понравившиеся карточки — данные хранятся только на этом устройстве.",
     "guideShare": "Кнопка «Поделиться» закрепляет ссылку через #id на текущей карточке.",
-    "guideShortcuts": "Клавиши: Пробел / → / N далее, B закладка, S поделиться, ? справка, Esc закрыть, Ctrl/⌘+S скачать HTML.",
+    "guideShortcuts": "Клавиши: Пробел / → / N следующий, ← / P назад, B закладка, S поделиться, ? справка, Esc закрыть, Ctrl/⌘+S сохранить офлайн-HTML.",
     "guidePrivacy": "Без аккаунтов, отправки данных и внешних CDN. Работает офлайн.",
     "otherApps": "Другие приложения TaiOne ↗",
     "otherAppsAria": "Другие приложения TaiOne (новая вкладка)",
-    "copied": "Ссылка скопирована.",
+    "copied": "Вопрос и ссылка скопированы.",
     "shareFailed": "Не удалось скопировать. Скопируйте адрес вручную.",
     "cycleDone": "Колода пройдена и перемешана заново.",
     "errorFallback": "Произошла ошибка, но ваши закладки в безопасности.",
@@ -1887,7 +1992,10 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас уже последняя версия.",
     "updated": "Обновление вступит в силу при следующем открытии.",
-    "updateFailed": "Не удалось обновить. Проверьте соединение и повторите."
+    "updateFailed": "Не удалось обновить. Проверьте соединение и повторите.",
+    "prevCard": "Предыдущий вопрос",
+    "filterActive": "Фильтр",
+    "switchedCategory": "Выбрано: {cat} ({count})"
   },
   "tr": {
     "name": "Türkçe",
@@ -1928,11 +2036,11 @@ const messages = {
     "guideShuffle": "Sonraki soru ile 1.000 kartı (veya seçili kategoriyi) tekrar etmeden karıştırılmış sırayla okuyun.",
     "guideBookmark": "Favori kartları köşedeki simgeyle kaydedin; tüm kayıtlar yalnızca bu cihazda kalır.",
     "guideShare": "Paylaş seçeneği aynı kartı doğrudan açan #id bağlantısı oluşturur.",
-    "guideShortcuts": "Kısayollar: Boşluk / → / N sonraki, B yer imi, S paylaş, ? yardım, Esc kapat, Ctrl/⌘+S HTML kaydet.",
+    "guideShortcuts": "Klavye: Boşluk / → / N sonraki, ← / P önceki, B yer imi, S paylaş, ? yardım, Esc kapat, Ctrl/⌘+S çevrimdışı HTML indir.",
     "guidePrivacy": "Hesap yok, veri gönderimi yok, harici CDN yok. Çevrimdışı çalışır.",
     "otherApps": "TaiOne’ın diğer uygulamaları ↗",
     "otherAppsAria": "TaiOne’ın diğer uygulamaları (yeni sekmede açılır)",
-    "copied": "Bağlantı kopyalandı.",
+    "copied": "Soru ve bağlantı kopyalandı.",
     "shareFailed": "Kopyalanamadı. Adres çubuğundan kopyalayın.",
     "cycleDone": "Deste tamamlandı — yeniden karıştırıldı.",
     "errorFallback": "Beklenmeyen bir hata oluştu; kayıtlı sorularınız güvende.",
@@ -1965,7 +2073,10 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Zaten güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncellenemedi. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncellenemedi. Bağlantıyı kontrol edip tekrar deneyin.",
+    "prevCard": "Önceki soru",
+    "filterActive": "Filtreli",
+    "switchedCategory": "Geçildi: {cat} ({count})"
   },
   "ar": {
     "name": "العربية",
@@ -2006,11 +2117,11 @@ const messages = {
     "guideShuffle": "اضغط على السؤال التالي لتصفح جميع الأسئلة الـ 1,000 (أو تصنيف واحد) بترتيب عشوائي دون تكرار.",
     "guideBookmark": "احفظ البطاقات المفضلة في زاوية البطاقة. تبقى جميع البيانات على جهازك فقط.",
     "guideShare": "تنشئ المشاركة رابطاً يتضمن #id لفتح البطاقة نفسها مباشرة.",
-    "guideShortcuts": "الاختصارات: Space / → / N التالي، B حفظ، S مشاركة، ? مساعدة، Esc إغلاق، Ctrl/⌘+S تنزيل HTML.",
+    "guideShortcuts": "لوحة المفاتيح: مسافة / → / N التالي، ← / P السابق، B إشارة مرجعية، S مشاركة، ? مساعدة، Esc إغلاق، Ctrl/⌘+S حفظ HTML دون اتصال.",
     "guidePrivacy": "بلا حسابات، وبلا رفع بيانات، وبلا CDN خارجية. يعمل دون اتصال.",
     "otherApps": "تطبيقات أخرى من TaiOne ↗",
     "otherAppsAria": "تطبيقات أخرى من TaiOne (يفتح في تبويب جديد)",
-    "copied": "تم نسخ الرابط.",
+    "copied": "تم نسخ السؤال والرابط.",
     "shareFailed": "تعذر النسخ. انسخ الرابط من شريط العنوان.",
     "cycleDone": "انتهت المجموعة وتمت إعادة الخلط.",
     "errorFallback": "حدث خطأ غير متوقع، لكن محفوظاتك ما زالت آمنة.",
@@ -2043,7 +2154,10 @@ const messages = {
     "checking": "جارٍ التحقق…",
     "latest": "لديك أحدث إصدار بالفعل.",
     "updated": "سيُطبّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذر التحديث. تحقق من الاتصال وحاول مجدداً."
+    "updateFailed": "تعذر التحديث. تحقق من الاتصال وحاول مجدداً.",
+    "prevCard": "السؤال السابق",
+    "filterActive": "مصفّى",
+    "switchedCategory": "تم التبديل إلى: {cat} ({count})"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2084,11 +2198,11 @@ const messages = {
     "guideShuffle": "‘अगला सवाल’ दबाकर सभी 1,000 सवाल (या एक श्रेणी) बिना दोहराव के फेरबदल क्रम में देखें।",
     "guideBookmark": "कार्ड के कोने से पसंदीदा सहेजें। सब कुछ केवल आपके डिवाइस पर रहता है।",
     "guideShare": "साझा करें बटन #id लिंक बनाता है जो सीधे उसी कार्ड को खोलता है।",
-    "guideShortcuts": "शॉर्टकट: Space / → / N अगला, B बुकमार्क, S शेयर, ? मदद, Esc बंद, Ctrl/⌘+S HTML सहेजें।",
+    "guideShortcuts": "कीबोर्ड: Space / → / N अगला, ← / P पिछला, B बुकमार्क, S साझा करें, ? सहायता, Esc बंद करें, Ctrl/⌘+S ऑफ़लाइन HTML सहेजें।",
     "guidePrivacy": "कोई खाता नहीं, कोई डेटा अपलोड नहीं, कोई बाहरी CDN नहीं। ऑफ़लाइन काम करता है।",
     "otherApps": "TaiOne के अन्य ऐप देखें ↗",
     "otherAppsAria": "TaiOne के अन्य ऐप देखें (नए टैब में खुलता है)",
-    "copied": "लिंक कॉपी हो गया।",
+    "copied": "प्रश्न और लिंक कॉपी हो गए।",
     "shareFailed": "कॉपी नहीं हो सका। पता बार से लिंक कॉपी करें।",
     "cycleDone": "डेक पूरा हुआ — फिर से मिला दिया गया।",
     "errorFallback": "अनपेक्षित त्रुटि हुई, लेकिन आपके सहेजे गए सवाल सुरक्षित हैं।",
@@ -2121,7 +2235,10 @@ const messages = {
     "checking": "जाँचा जा रहा है…",
     "latest": "यह नवीनतम संस्करण है।",
     "updated": "नया संस्करण अगली बार खोलने पर लागू होगा।",
-    "updateFailed": "अपडेट विफल रहा। कनेक्शन जाँचें और फिर प्रयास करें।"
+    "updateFailed": "अपडेट विफल रहा। कनेक्शन जाँचें और फिर प्रयास करें।",
+    "prevCard": "पिछला प्रश्न",
+    "filterActive": "फ़िल्टर किया गया",
+    "switchedCategory": "बदला गया: {cat} ({count})"
   },
   "bn": {
     "name": "বাংলা",
@@ -2162,11 +2279,11 @@ const messages = {
     "guideShuffle": "‘পরের প্রশ্ন’ চেপে ১,০০০টি প্রশ্ন (বা একটি বিভাগ) পুনরাবৃত্তি ছাড়াই এলোমেলো ক্রমে পড়ুন।",
     "guideBookmark": "কার্ডের কোণ থেকে প্রিয় প্রশ্ন সংরক্ষণ করুন। সবকিছু কেবল এই ডিভাইসেই থাকে।",
     "guideShare": "শেয়ার বাটন #id লিংক তৈরি করে যা সরাসরি একই কার্ড খোলে।",
-    "guideShortcuts": "শর্টকাট: Space / → / N পরেরটি, B বুকমার্ক, S শেয়ার, ? সাহায্য, Esc বন্ধ, Ctrl/⌘+S HTML সংরক্ষণ।",
+    "guideShortcuts": "কিবোর্ড: Space / → / N পরেরটি, ← / P আগেরটি, B বুকমার্ক, S শেয়ার, ? সহায়তা, Esc বন্ধ, Ctrl/⌘+S অফলাইন HTML সংরক্ষণ।",
     "guidePrivacy": "অ্যাকাউন্ট নেই, ডেটা আপলোড নেই, বাহ্যিক CDN নেই। অফলাইনে কাজ করে।",
     "otherApps": "TaiOne-এর অন্যান্য অ্যাপ দেখুন ↗",
     "otherAppsAria": "TaiOne-এর অন্যান্য অ্যাপ দেখুন (নতুন ট্যাবে খুলবে)",
-    "copied": "লিংক কপি হয়েছে।",
+    "copied": "প্রশ্ন ও লিংক কপি হয়েছে।",
     "shareFailed": "কপি করা যায়নি। অ্যাড্রেস বার থেকে কপি করুন।",
     "cycleDone": "সব কার্ড শেষ — আবার সাজানো হয়েছে।",
     "errorFallback": "অপ্রত্যাশিত ত্রুটি হয়েছে, তবে আপনার সংরক্ষিত প্রশ্ন নিরাপদ আছে।",
@@ -2199,7 +2316,10 @@ const messages = {
     "checking": "পরীক্ষা হচ্ছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট ব্যর্থ হয়েছে। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট ব্যর্থ হয়েছে। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "prevCard": "আগের প্রশ্ন",
+    "filterActive": "ফিল্টার করা",
+    "switchedCategory": "পরিবর্তন করা হয়েছে: {cat} ({count})"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2240,11 +2360,11 @@ const messages = {
     "guideShuffle": "Ketuk Pertanyaan berikutnya untuk membaca 1.000 kartu (atau satu kategori) secara acak tanpa pengulangan.",
     "guideBookmark": "Simpan favorit di sudut kartu. Semua data hanya tersimpan di perangkat ini.",
     "guideShare": "Bagikan membuat tautan #id yang langsung membuka kartu yang sama.",
-    "guideShortcuts": "Pintasan: Space / → / N berikutnya, B markah, S bagikan, ? bantuan, Esc tutup, Ctrl/⌘+S simpan HTML.",
+    "guideShortcuts": "Keyboard: Spasi / → / N berikutnya, ← / P sebelumnya, B markah, S bagikan, ? bantuan, Esc tutup, Ctrl/⌘+S simpan HTML luring.",
     "guidePrivacy": "Tanpa akun, tanpa unggah data, tanpa CDN eksternal. Berfungsi offline.",
     "otherApps": "Lihat aplikasi TaiOne lainnya ↗",
     "otherAppsAria": "Lihat aplikasi TaiOne lainnya (tab baru)",
-    "copied": "Tautan disalin.",
+    "copied": "Pertanyaan dan tautan disalin.",
     "shareFailed": "Gagal menyalin. Salin alamat dari bilah browser.",
     "cycleDone": "Dek selesai — diacak kembali.",
     "errorFallback": "Terjadi kesalahan tak terduga, namun markah Anda tetap aman.",
@@ -2277,7 +2397,10 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Sudah versi terbaru.",
     "updated": "Pembaruan berlaku saat aplikasi dibuka berikutnya.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi lalu coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi lalu coba lagi.",
+    "prevCard": "Pertanyaan sebelumnya",
+    "filterActive": "Difilter",
+    "switchedCategory": "Beralih ke: {cat} ({count})"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2318,11 +2441,11 @@ const messages = {
     "guideShuffle": "Nhấn Câu tiếp theo để xem ngẫu nhiên cả 1.000 thẻ (hoặc một danh mục) không lặp lại.",
     "guideBookmark": "Lưu thẻ yêu thích ở góc thẻ. Mọi dữ liệu chỉ nằm trên thiết bị này.",
     "guideShare": "Chia sẻ tạo liên kết #id mở trực tiếp đúng thẻ này.",
-    "guideShortcuts": "Phím tắt: Space / → / N tiếp, B lưu, S chia sẻ, ? hướng dẫn, Esc đóng, Ctrl/⌘+S lưu HTML.",
+    "guideShortcuts": "Phím tắt: Space / → / N tiếp theo, ← / P quay lại, B đánh dấu, S chia sẻ, ? trợ giúp, Esc đóng, Ctrl/⌘+S lưu HTML ngoại tuyến.",
     "guidePrivacy": "Không tài khoản, không gửi dữ liệu, không CDN ngoài. Dùng được khi ngoại tuyến.",
     "otherApps": "Xem ứng dụng khác của TaiOne ↗",
     "otherAppsAria": "Xem ứng dụng khác của TaiOne (tab mới)",
-    "copied": "Đã sao chép liên kết.",
+    "copied": "Đã sao chép câu hỏi và liên kết.",
     "shareFailed": "Không thể sao chép. Hãy sao chép từ thanh địa chỉ.",
     "cycleDone": "Đã hết bộ — đã xáo lại.",
     "errorFallback": "Đã xảy ra lỗi ngoài ý muốn, nhưng dữ liệu đã lưu vẫn an toàn.",
@@ -2355,7 +2478,10 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng bản mới nhất.",
     "updated": "Bản cập nhật sẽ áp dụng ở lần mở tiếp theo.",
-    "updateFailed": "Cập nhật thất bại. Kiểm tra kết nối và thử lại."
+    "updateFailed": "Cập nhật thất bại. Kiểm tra kết nối và thử lại.",
+    "prevCard": "Câu hỏi trước",
+    "filterActive": "Đang lọc",
+    "switchedCategory": "Đã chuyển sang: {cat} ({count})"
   },
   "th": {
     "name": "ไทย",
@@ -2396,11 +2522,11 @@ const messages = {
     "guideShuffle": "กดคำถามถัดไปเพื่อเปิดดูทั้งหมด 1,000 ใบ (หรือเฉพาะหมวด) แบบสุ่มไม่ซ้ำกัน",
     "guideBookmark": "บันทึกการ์ดที่ชอบได้จากมุมการ์ด ข้อมูลทั้งหมดเก็บไว้บนเครื่องนี้เท่านั้น",
     "guideShare": "ปุ่มแชร์จะสร้างลิงก์ #id เพื่อเปิดการ์ดใบเดียวกันโดยตรง",
-    "guideShortcuts": "ปุ่มลัด: Space / → / N ถัดไป, B บันทึก, S แชร์, ? ช่วยเหลือ, Esc ปิด, Ctrl/⌘+S บันทึก HTML",
+    "guideShortcuts": "คีย์บอร์ด: Space / → / N ถัดไป, ← / P ย้อนกลับ, B บุ๊กมาร์ก, S แชร์, ? วิธีใช้, Esc ปิด, Ctrl/⌘+S บันทึก HTML ออฟไลน์",
     "guidePrivacy": "ไม่ต้องมีบัญชี ไม่อัปโหลดข้อมูล ไม่มี CDN ภายนอก ใช้งานออฟไลน์ได้",
     "otherApps": "ดูแอปอื่นของ TaiOne ↗",
     "otherAppsAria": "ดูแอปอื่นของ TaiOne (เปิดแท็บใหม่)",
-    "copied": "คัดลอกลิงก์แล้ว",
+    "copied": "คัดลอกคำถามและลิงก์แล้ว",
     "shareFailed": "คัดลอกไม่สำเร็จ โปรดคัดลอกจากแถบที่อยู่",
     "cycleDone": "ครบทั้งสำรับแล้ว — สับใหม่เรียบร้อย",
     "errorFallback": "เกิดข้อผิดพลาดที่ไม่คาดคิด แต่ข้อมูลที่บันทึกไว้ยังปลอดภัย",
@@ -2433,7 +2559,10 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "prevCard": "คำถามก่อนหน้า",
+    "filterActive": "กรองอยู่",
+    "switchedCategory": "เปลี่ยนเป็น: {cat} ({count})"
   }
 };
 
@@ -3496,6 +3625,8 @@ let state = {
 
 let currentLang = 'en';
 let activePromptId = '';
+let historyStack = [];
+const MAX_HISTORY = 200;
 let audioCtx = null;
 let toastTimer = null;
 let turnTimer = null;
@@ -3612,6 +3743,15 @@ function pad4(n) {
   return String(n).padStart(4, '0');
 }
 
+function hideToast() {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  try {
+    if (toast.matches(':popover-open')) toast.hidePopover();
+  } catch {}
+  toast.hidden = true;
+}
+
 function showToast(text, onUndo) {
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
@@ -3625,8 +3765,13 @@ function showToast(text, onUndo) {
     undoBtn.textContent = messages[currentLang].bookmarkUndo;
   }
   toast.hidden = false;
+  try {
+    if (typeof toast.showPopover === 'function' && !toast.matches(':popover-open')) {
+      toast.showPopover();
+    }
+  } catch {}
   toastTimer = setTimeout(() => {
-    toast.hidden = true;
+    hideToast();
     undoAction = null;
   }, undoAction ? 3600 : 1900);
 }
@@ -3701,9 +3846,20 @@ function closeAudioQuietly() {
 function updateFeedbackLink() {
   const feedback = document.getElementById('feedback');
   if (!feedback) return;
-  const rel = typeof RELEASE === 'string' ? RELEASE : 'v002';
+  const rel = typeof RELEASE === 'string' ? RELEASE : 'v003';
   feedback.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&v=' +
     encodeURIComponent(rel) + '&lang=' + encodeURIComponent(currentLang));
+}
+
+function pushHistory(id) {
+  if (!id || !PROMPT_BY_ID.has(id)) return;
+  if (historyStack[historyStack.length - 1] === id) return;
+  historyStack.push(id);
+  if (historyStack.length > MAX_HISTORY) historyStack.shift();
+}
+
+function canGoPrev() {
+  return historyStack.length > 0 || state.cursor > 0;
 }
 
 function ensurePromptVisibleInDeck(prompt) {
@@ -3734,7 +3890,22 @@ function renderCard(prompt, animate) {
     const idxNum = deckPos >= 0 ? deckPos + 1 : 1;
 
     document.getElementById('cardIndex').textContent = pad4(idxNum) + ' / ' + pad4(state.deck.length);
-    document.getElementById('cardTag').textContent = t['cat_' + prompt.category] || '';
+
+    const prevBtn = document.getElementById('prevBtn');
+    if (prevBtn) {
+      prevBtn.disabled = !canGoPrev();
+      prevBtn.setAttribute('aria-label', t.prevCard || 'Previous question');
+    }
+
+    const tagEl = document.getElementById('cardTag');
+    if (tagEl) {
+      const catLabel = t['cat_' + prompt.category] || '';
+      const isFiltered = state.category !== 'all';
+      tagEl.textContent = isFiltered && t.filterActive ? catLabel + ' · ' + t.filterActive : catLabel;
+      tagEl.classList.toggle('is-filtered', isFiltered);
+      tagEl.setAttribute('aria-label', (t.deckLabel || 'Deck focus') + ': ' + catLabel);
+    }
+
     document.getElementById('askText').textContent = prompt.prompt[gk];
 
     const altEl = document.getElementById('askTextAlt');
@@ -3746,7 +3917,16 @@ function renderCard(prompt, animate) {
       altEl.textContent = '';
     }
 
-    document.getElementById('frameName').textContent = prompt.frame[gk];
+    const frameEl = document.getElementById('frameName');
+    if (frameEl) {
+      frameEl.replaceChildren(document.createTextNode(prompt.frame[gk]));
+      if (state.bilingual && prompt.frame[altKey] && prompt.frame[altKey] !== prompt.frame[gk]) {
+        const altSpan = document.createElement('span');
+        altSpan.className = 'frame-name-alt';
+        altSpan.textContent = ' · ' + prompt.frame[altKey];
+        frameEl.append(altSpan);
+      }
+    }
     document.getElementById('frameSource').textContent = prompt.source[gk] || '';
 
     const searchBtn = document.getElementById('searchBtn');
@@ -3803,6 +3983,7 @@ function renderBookmarks() {
     sub.textContent = (t['cat_' + prompt.category] || '') + ' · ' + prompt.frame[gk];
     jump.append(title, sub);
     jump.addEventListener('click', () => {
+      if (activePromptId && activePromptId !== id) pushHistory(activePromptId);
       ensurePromptVisibleInDeck(prompt);
       writeStorage();
       renderCard(prompt, true);
@@ -3917,6 +4098,7 @@ function updateHash(id) {
 function drawNext() {
   if (!state.deck.length) return;
   const lastId = activePromptId || state.deck[state.cursor];
+  pushHistory(lastId);
   let nextCursor = state.cursor + 1;
   if (nextCursor >= state.deck.length) {
     state.deck = shuffledIds(state.category, lastId);
@@ -3931,16 +4113,48 @@ function drawNext() {
   updateHash(nextPrompt.id);
 }
 
+function drawPrev() {
+  if (!canGoPrev()) return;
+  let prevPrompt = null;
+  while (historyStack.length > 0) {
+    const prevId = historyStack.pop();
+    if (prevId && prevId !== activePromptId && PROMPT_BY_ID.has(prevId)) {
+      prevPrompt = PROMPT_BY_ID.get(prevId);
+      break;
+    }
+  }
+  if (prevPrompt) {
+    ensurePromptVisibleInDeck(prevPrompt);
+  } else if (state.cursor > 0) {
+    state.cursor -= 1;
+    prevPrompt = PROMPT_BY_ID.get(state.deck[state.cursor]) || null;
+  }
+  if (!prevPrompt) return;
+  writeStorage();
+  playCardSound();
+  renderCard(prevPrompt, true);
+  updateHash(prevPrompt.id);
+}
+
 function switchCategory(cat) {
   const nextCat = CATEGORIES.includes(cat) ? cat : 'all';
   if (nextCat === state.category && sanitizeDeck(state.deck, nextCat)) return;
   state.category = nextCat;
   state.deck = shuffledIds(nextCat, activePromptId);
   state.cursor = 0;
+  historyStack = [];
   const nextPrompt = PROMPT_BY_ID.get(state.deck[0]) || PROMPTS[0];
   writeStorage();
   renderCard(nextPrompt, true);
   if (nextPrompt) updateHash(nextPrompt.id);
+  const dlg = document.getElementById('helpDialog');
+  if (dlg?.open) dlg.close();
+  const t = messages[currentLang];
+  const label = t['cat_' + nextCat] || nextCat;
+  const msg = (t.switchedCategory || '{cat} ({count})')
+    .replace('{cat}', label)
+    .replace('{count}', String(state.deck.length));
+  showToast(msg);
 }
 
 function toggleBookmark() {
@@ -4011,6 +4225,9 @@ async function shareCurrentCard() {
   const url = buildShareURL(prompt);
   const gk = glossKey(currentLang);
   const text = prompt.prompt[gk] + ' — ' + prompt.frame[gk];
+  const clipboardText = gk === 'zh'
+    ? '「' + prompt.prompt[gk] + '」\n—— ' + prompt.frame[gk] + '\n' + url
+    : '\u201C' + prompt.prompt[gk] + '\u201D\n— ' + prompt.frame[gk] + '\n' + url;
 
   if (navigator.share) {
     try {
@@ -4022,14 +4239,14 @@ async function shareCurrentCard() {
   }
   if (navigator.clipboard?.writeText) {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(clipboardText);
       showToast(messages[currentLang].copied);
       return;
     } catch {
       // Fall through to execCommand fallback.
     }
   }
-  if (copyFallback(url)) {
+  if (copyFallback(clipboardText)) {
     showToast(messages[currentLang].copied);
   } else {
     showToast(messages[currentLang].shareFailed);
@@ -4046,15 +4263,33 @@ function readHashPrompt() {
   return null;
 }
 
-function showErrorEscape() {
+function isExternalExtensionError(event) {
+  const extPattern = /^(?:chrome-extension|moz-extension|safari-extension|safari-web-extension):/i;
+  if (event?.filename && extPattern.test(event.filename)) return true;
+  if (event?.message === 'Script error.' && !event?.filename) return true;
+  const stack = event?.error?.stack || event?.reason?.stack || '';
+  if (stack && extPattern.test(stack) && !stack.includes(location.origin)) return true;
+  return false;
+}
+
+function showErrorEscape(event) {
+  if (isExternalExtensionError(event)) return;
   const banner = document.getElementById('errorBanner');
   if (banner) banner.hidden = false;
 }
 
 function bindEvents() {
   document.getElementById('nextBtn')?.addEventListener('click', drawNext);
+  document.getElementById('prevBtn')?.addEventListener('click', drawPrev);
   document.getElementById('shareBtn')?.addEventListener('click', shareCurrentCard);
   document.getElementById('bookmarkBtn')?.addEventListener('click', toggleBookmark);
+
+  document.getElementById('cardTag')?.addEventListener('click', () => {
+    renderBookmarks();
+    const dlg = document.getElementById('helpDialog');
+    if (dlg && !dlg.open) dlg.showModal();
+    document.getElementById('deckFilter')?.focus();
+  });
 
   document.getElementById('help')?.addEventListener('click', () => {
     renderBookmarks();
@@ -4098,7 +4333,7 @@ function bindEvents() {
       const fn = undoAction;
       undoAction = null;
       if (toastTimer) clearTimeout(toastTimer);
-      document.getElementById('toast').hidden = true;
+      hideToast();
       fn();
     }
   });
@@ -4144,9 +4379,16 @@ function bindEvents() {
       if (tag === 'BUTTON' || tag === 'A') return;
       event.preventDefault();
       drawNext();
+    } else if (event.key === 'ArrowLeft') {
+      if (tag === 'BUTTON' || tag === 'A') return;
+      event.preventDefault();
+      drawPrev();
     } else if (event.key === 'n' || event.key === 'N') {
       event.preventDefault();
       drawNext();
+    } else if (event.key === 'p' || event.key === 'P') {
+      event.preventDefault();
+      drawPrev();
     } else if (event.key === 'b' || event.key === 'B') {
       event.preventDefault();
       toggleBookmark();

@@ -25,6 +25,8 @@ let state = {
 
 let currentLang = 'en';
 let activePromptId = '';
+let historyStack = [];
+const MAX_HISTORY = 200;
 let audioCtx = null;
 let toastTimer = null;
 let turnTimer = null;
@@ -141,6 +143,15 @@ function pad4(n) {
   return String(n).padStart(4, '0');
 }
 
+function hideToast() {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  try {
+    if (toast.matches(':popover-open')) toast.hidePopover();
+  } catch {}
+  toast.hidden = true;
+}
+
 function showToast(text, onUndo) {
   const toast = document.getElementById('toast');
   const toastText = document.getElementById('toastText');
@@ -154,8 +165,13 @@ function showToast(text, onUndo) {
     undoBtn.textContent = messages[currentLang].bookmarkUndo;
   }
   toast.hidden = false;
+  try {
+    if (typeof toast.showPopover === 'function' && !toast.matches(':popover-open')) {
+      toast.showPopover();
+    }
+  } catch {}
   toastTimer = setTimeout(() => {
-    toast.hidden = true;
+    hideToast();
     undoAction = null;
   }, undoAction ? 3600 : 1900);
 }
@@ -230,9 +246,20 @@ function closeAudioQuietly() {
 function updateFeedbackLink() {
   const feedback = document.getElementById('feedback');
   if (!feedback) return;
-  const rel = typeof RELEASE === 'string' ? RELEASE : 'v002';
+  const rel = typeof RELEASE === 'string' ? RELEASE : 'v003';
   feedback.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&v=' +
     encodeURIComponent(rel) + '&lang=' + encodeURIComponent(currentLang));
+}
+
+function pushHistory(id) {
+  if (!id || !PROMPT_BY_ID.has(id)) return;
+  if (historyStack[historyStack.length - 1] === id) return;
+  historyStack.push(id);
+  if (historyStack.length > MAX_HISTORY) historyStack.shift();
+}
+
+function canGoPrev() {
+  return historyStack.length > 0 || state.cursor > 0;
 }
 
 function ensurePromptVisibleInDeck(prompt) {
@@ -263,7 +290,22 @@ function renderCard(prompt, animate) {
     const idxNum = deckPos >= 0 ? deckPos + 1 : 1;
 
     document.getElementById('cardIndex').textContent = pad4(idxNum) + ' / ' + pad4(state.deck.length);
-    document.getElementById('cardTag').textContent = t['cat_' + prompt.category] || '';
+
+    const prevBtn = document.getElementById('prevBtn');
+    if (prevBtn) {
+      prevBtn.disabled = !canGoPrev();
+      prevBtn.setAttribute('aria-label', t.prevCard || 'Previous question');
+    }
+
+    const tagEl = document.getElementById('cardTag');
+    if (tagEl) {
+      const catLabel = t['cat_' + prompt.category] || '';
+      const isFiltered = state.category !== 'all';
+      tagEl.textContent = isFiltered && t.filterActive ? catLabel + ' · ' + t.filterActive : catLabel;
+      tagEl.classList.toggle('is-filtered', isFiltered);
+      tagEl.setAttribute('aria-label', (t.deckLabel || 'Deck focus') + ': ' + catLabel);
+    }
+
     document.getElementById('askText').textContent = prompt.prompt[gk];
 
     const altEl = document.getElementById('askTextAlt');
@@ -275,7 +317,16 @@ function renderCard(prompt, animate) {
       altEl.textContent = '';
     }
 
-    document.getElementById('frameName').textContent = prompt.frame[gk];
+    const frameEl = document.getElementById('frameName');
+    if (frameEl) {
+      frameEl.replaceChildren(document.createTextNode(prompt.frame[gk]));
+      if (state.bilingual && prompt.frame[altKey] && prompt.frame[altKey] !== prompt.frame[gk]) {
+        const altSpan = document.createElement('span');
+        altSpan.className = 'frame-name-alt';
+        altSpan.textContent = ' · ' + prompt.frame[altKey];
+        frameEl.append(altSpan);
+      }
+    }
     document.getElementById('frameSource').textContent = prompt.source[gk] || '';
 
     const searchBtn = document.getElementById('searchBtn');
@@ -332,6 +383,7 @@ function renderBookmarks() {
     sub.textContent = (t['cat_' + prompt.category] || '') + ' · ' + prompt.frame[gk];
     jump.append(title, sub);
     jump.addEventListener('click', () => {
+      if (activePromptId && activePromptId !== id) pushHistory(activePromptId);
       ensurePromptVisibleInDeck(prompt);
       writeStorage();
       renderCard(prompt, true);
@@ -446,6 +498,7 @@ function updateHash(id) {
 function drawNext() {
   if (!state.deck.length) return;
   const lastId = activePromptId || state.deck[state.cursor];
+  pushHistory(lastId);
   let nextCursor = state.cursor + 1;
   if (nextCursor >= state.deck.length) {
     state.deck = shuffledIds(state.category, lastId);
@@ -460,16 +513,48 @@ function drawNext() {
   updateHash(nextPrompt.id);
 }
 
+function drawPrev() {
+  if (!canGoPrev()) return;
+  let prevPrompt = null;
+  while (historyStack.length > 0) {
+    const prevId = historyStack.pop();
+    if (prevId && prevId !== activePromptId && PROMPT_BY_ID.has(prevId)) {
+      prevPrompt = PROMPT_BY_ID.get(prevId);
+      break;
+    }
+  }
+  if (prevPrompt) {
+    ensurePromptVisibleInDeck(prevPrompt);
+  } else if (state.cursor > 0) {
+    state.cursor -= 1;
+    prevPrompt = PROMPT_BY_ID.get(state.deck[state.cursor]) || null;
+  }
+  if (!prevPrompt) return;
+  writeStorage();
+  playCardSound();
+  renderCard(prevPrompt, true);
+  updateHash(prevPrompt.id);
+}
+
 function switchCategory(cat) {
   const nextCat = CATEGORIES.includes(cat) ? cat : 'all';
   if (nextCat === state.category && sanitizeDeck(state.deck, nextCat)) return;
   state.category = nextCat;
   state.deck = shuffledIds(nextCat, activePromptId);
   state.cursor = 0;
+  historyStack = [];
   const nextPrompt = PROMPT_BY_ID.get(state.deck[0]) || PROMPTS[0];
   writeStorage();
   renderCard(nextPrompt, true);
   if (nextPrompt) updateHash(nextPrompt.id);
+  const dlg = document.getElementById('helpDialog');
+  if (dlg?.open) dlg.close();
+  const t = messages[currentLang];
+  const label = t['cat_' + nextCat] || nextCat;
+  const msg = (t.switchedCategory || '{cat} ({count})')
+    .replace('{cat}', label)
+    .replace('{count}', String(state.deck.length));
+  showToast(msg);
 }
 
 function toggleBookmark() {
@@ -540,6 +625,9 @@ async function shareCurrentCard() {
   const url = buildShareURL(prompt);
   const gk = glossKey(currentLang);
   const text = prompt.prompt[gk] + ' — ' + prompt.frame[gk];
+  const clipboardText = gk === 'zh'
+    ? '「' + prompt.prompt[gk] + '」\n—— ' + prompt.frame[gk] + '\n' + url
+    : '\u201C' + prompt.prompt[gk] + '\u201D\n— ' + prompt.frame[gk] + '\n' + url;
 
   if (navigator.share) {
     try {
@@ -551,14 +639,14 @@ async function shareCurrentCard() {
   }
   if (navigator.clipboard?.writeText) {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(clipboardText);
       showToast(messages[currentLang].copied);
       return;
     } catch {
       // Fall through to execCommand fallback.
     }
   }
-  if (copyFallback(url)) {
+  if (copyFallback(clipboardText)) {
     showToast(messages[currentLang].copied);
   } else {
     showToast(messages[currentLang].shareFailed);
@@ -575,15 +663,33 @@ function readHashPrompt() {
   return null;
 }
 
-function showErrorEscape() {
+function isExternalExtensionError(event) {
+  const extPattern = /^(?:chrome-extension|moz-extension|safari-extension|safari-web-extension):/i;
+  if (event?.filename && extPattern.test(event.filename)) return true;
+  if (event?.message === 'Script error.' && !event?.filename) return true;
+  const stack = event?.error?.stack || event?.reason?.stack || '';
+  if (stack && extPattern.test(stack) && !stack.includes(location.origin)) return true;
+  return false;
+}
+
+function showErrorEscape(event) {
+  if (isExternalExtensionError(event)) return;
   const banner = document.getElementById('errorBanner');
   if (banner) banner.hidden = false;
 }
 
 function bindEvents() {
   document.getElementById('nextBtn')?.addEventListener('click', drawNext);
+  document.getElementById('prevBtn')?.addEventListener('click', drawPrev);
   document.getElementById('shareBtn')?.addEventListener('click', shareCurrentCard);
   document.getElementById('bookmarkBtn')?.addEventListener('click', toggleBookmark);
+
+  document.getElementById('cardTag')?.addEventListener('click', () => {
+    renderBookmarks();
+    const dlg = document.getElementById('helpDialog');
+    if (dlg && !dlg.open) dlg.showModal();
+    document.getElementById('deckFilter')?.focus();
+  });
 
   document.getElementById('help')?.addEventListener('click', () => {
     renderBookmarks();
@@ -627,7 +733,7 @@ function bindEvents() {
       const fn = undoAction;
       undoAction = null;
       if (toastTimer) clearTimeout(toastTimer);
-      document.getElementById('toast').hidden = true;
+      hideToast();
       fn();
     }
   });
@@ -673,9 +779,16 @@ function bindEvents() {
       if (tag === 'BUTTON' || tag === 'A') return;
       event.preventDefault();
       drawNext();
+    } else if (event.key === 'ArrowLeft') {
+      if (tag === 'BUTTON' || tag === 'A') return;
+      event.preventDefault();
+      drawPrev();
     } else if (event.key === 'n' || event.key === 'N') {
       event.preventDefault();
       drawNext();
+    } else if (event.key === 'p' || event.key === 'P') {
+      event.preventDefault();
+      drawPrev();
     } else if (event.key === 'b' || event.key === 'B') {
       event.preventDefault();
       toggleBookmark();

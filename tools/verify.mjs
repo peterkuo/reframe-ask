@@ -119,7 +119,7 @@ test('cache and home screen assets are local', () => {
   const files = new Set();
   const self = { registration: { scope: 'https://example.org/reframe-ask/' }, addEventListener() {} };
   runInNewContext(read('sw.js') + '\nfor (const f of files) seen.add(f);',
-    { self, seen: files, importScripts() {}, RELEASE: 'v002' });
+    { self, seen: files, importScripts() {}, RELEASE: 'v003' });
   for (const f of files) assert.ok(f.startsWith('./') && existsSync(f), f);
   for (const [, url] of read('index.html').matchAll(/(?:href|src)="(\.\/[^"]+)"/g)) assert.ok(files.has(url), url);
   const manifest = JSON.parse(read('manifest.webmanifest'));
@@ -242,7 +242,7 @@ test('preview server allows every local asset referenced by index.html and sw.js
   const files = new Set();
   const self = { registration: { scope: 'https://example.org/reframe-ask/' }, addEventListener() {} };
   runInNewContext(read('sw.js') + '\nfor (const f of files) seen.add(f);',
-    { self, seen: files, importScripts() {}, RELEASE: 'v002' });
+    { self, seen: files, importScripts() {}, RELEASE: 'v003' });
   for (const [, url] of read('index.html').matchAll(/(?:href|src)="(\.\/[^"]+)"/g)) files.add(url);
   for (const f of files) {
     if (f === './') continue;
@@ -264,4 +264,19 @@ test('interactive controls with ids in index.html are wired in scripts', () => {
     const wired = new RegExp(`(['"\`#])${escaped}\\b`).test(scripts);
     assert.ok(wired, `Orphan <${tag} id="${id}"> in index.html is never referenced by any script`);
   }
+});
+
+test('v003 card deck polish: prev history, clickable category pill, bilingual frame, share quote', () => {
+  const html = read('index.html');
+  const app = read('app.js');
+  assert.match(html, /<button id="prevBtn"[^>]*class="card-prev-btn"/);
+  assert.match(html, /<button id="cardTag"[^>]*class="card-tag"/);
+  assert.doesNotMatch(html, /10-10-10 Rule/);
+  assert.ok(html.indexOf('data-text="prefsTitle"') < html.indexOf('data-text="bookmarkTitle"'),
+    'Preferences should appear above Saved questions inside Help dialog');
+  assert.match(app, /function drawPrev\(/);
+  assert.match(app, /historyStack/);
+  assert.match(app, /ArrowLeft/);
+  assert.match(app, /frame-name-alt/);
+  assert.match(app, /clipboardText/);
 });

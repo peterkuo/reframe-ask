@@ -2,7 +2,7 @@
 
 **Live site:** https://peterkuo.github.io/reframe-ask/
 **Public directory:** https://peterkuo.github.io/webApps/
-**Status:** `v002 · Beta`
+**Status:** `v003 · Beta`
 
 No answers. No lectures. Just **1,000 sharp, non-preachy questions** on one quiet index card — crafted to interrupt rumination and pivot a stuck mind across **ten balanced themes** (100 prompts each): self-detachment, decision anxiety, relationship boundaries, creative block, time perspective, anxiety unpacking, work priorities, body & rest, money & values, and relationships & regret.
 
@@ -23,6 +23,7 @@ Each prompt names a distinct, verifiable psychology, philosophy, behavioral econ
 ## Keyboard Shortcuts
 
 - `Space` / `→` / `N` — Next question
+- `←` / `P` — Previous question (history stack)
 - `B` — Toggle bookmark
 - `S` — Share current question
 - `?` — Open / close Help, Bookmarks & Deck Focus

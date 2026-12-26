@@ -29,7 +29,7 @@
     <header class="topbar">
       <div class="brand-group">
         <strong id="appTitle" class="app-title">Reframe Ask</strong>
-        <span class="version-line" dir="ltr"><small id="version">v002 · Beta</small> <span class="byline">by TaiOne</span></span>
+        <span class="version-line" dir="ltr"><small id="version">v003 · Beta</small> <span class="byline">by TaiOne</span></span>
       </div>
       <div class="top-controls">
         <select id="language" aria-label="Language"></select>
@@ -40,9 +40,16 @@
     <main class="stage">
       <article id="card" class="paper-card" aria-live="polite" aria-atomic="true">
         <div class="card-head">
-          <span id="cardIndex" class="card-index" dir="ltr">0001 / 1000</span>
+          <div class="card-nav">
+            <button id="prevBtn" type="button" class="card-prev-btn" aria-label="Previous question" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </button>
+            <span id="cardIndex" class="card-index" dir="ltr"></span>
+          </div>
           <div class="card-meta">
-            <span id="cardTag" class="card-tag"></span>
+            <button id="cardTag" type="button" class="card-tag" aria-label="Deck focus"></button>
             <button id="bookmarkBtn" type="button" class="bookmark-btn" aria-label="Save bookmark" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6.5 4.5h11a1 1 0 0 1 1 1v14l-6.5-4-6.5 4v-14a1 1 0 0 1 1-1Z"></path>
@@ -52,11 +59,11 @@
         </div>
 
         <div class="card-body">
-          <h1 id="askText" class="ask-text" dir="auto">How will this decision look 10 minutes from now, 10 months from now, and 10 years from now?</h1>
+          <h1 id="askText" class="ask-text" dir="auto"></h1>
           <p id="askTextAlt" class="ask-text-alt" dir="auto" hidden></p>
           <div class="hairline" aria-hidden="true"></div>
-          <p id="frameName" class="frame-name" dir="auto">10-10-10 Rule</p>
-          <p id="frameSource" class="frame-source" dir="auto">Suzy Welch, 2009</p>
+          <p id="frameName" class="frame-name" dir="auto"></p>
+          <p id="frameSource" class="frame-source" dir="auto"></p>
         </div>
       </article>
     </main>
@@ -87,7 +94,7 @@
     </nav>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual" hidden>
     <span id="toastText"></span>
     <button id="toastUndo" type="button" class="toast-undo" hidden data-text="bookmarkUndo">Undo</button>
   </div>
@@ -105,15 +112,6 @@
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" class="icon-btn" aria-label="Close">×</button>
     </form>
-
-    <section class="dialog-section">
-      <div class="section-head">
-        <h3 data-text="bookmarkTitle">Saved questions</h3>
-        <span id="bookmarkCount" class="count-pill" dir="ltr">0</span>
-      </div>
-      <p id="bookmarkEmpty" class="muted-text" data-text="bookmarkEmpty"></p>
-      <ul id="bookmarkList" class="bookmark-list"></ul>
-    </section>
 
     <section class="dialog-section">
       <h3 data-text="prefsTitle">Preferences</h3>
@@ -142,6 +140,15 @@
         <button id="bilingualToggle" type="button" class="chip-btn" aria-pressed="false">Single</button>
       </div>
       <p class="muted-small" data-text="glossNote"></p>
+    </section>
+
+    <section class="dialog-section">
+      <div class="section-head">
+        <h3 data-text="bookmarkTitle">Saved questions</h3>
+        <span id="bookmarkCount" class="count-pill" dir="ltr">0</span>
+      </div>
+      <p id="bookmarkEmpty" class="muted-text" data-text="bookmarkEmpty"></p>
+      <ul id="bookmarkList" class="bookmark-list"></ul>
     </section>
 
     <section class="dialog-section">
@@ -180,7 +187,7 @@
     <footer class="dialog-footer">
       <p class="muted-small" data-text="author"></p>
       <div class="footer-links">
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&amp;v=v002&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=reframe-ask&amp;v=v003&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore other apps by TaiOne ↗</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>

@@ -70,3 +70,5 @@ node ../webapp-kit/tools/stability-smoke.mjs reframe-ask
 ## 已知限制與下一步
 - 提問內文採 `zh-TW` 與 `en` 雙語精撰；其餘 16 語系顯示英文提問並完整在地化所有系統控制與 10 大分類。
 - 後續若要移除 `Beta` 轉正，須先通過 5 角色黑盒假人驗貨（Persona QA）。
+
+- 2026-12-27 (v004): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。
